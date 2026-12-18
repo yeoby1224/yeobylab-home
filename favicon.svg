@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="여비랩 YeobyLab">
+  <defs>
+    <clipPath id="sq"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="64" height="64" fill="#16130f"/>
+    <!-- 세 갈래 정보가 한곳으로 모이는 Y 모양 -->
+    <path d="M18 17 L32 33" stroke="#e8452c" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M46 17 L32 33" stroke="#9a63cf" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M32 33 L32 48" stroke="#1fa3b7" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="18" cy="17" r="4.6" fill="#e8452c"/>
+    <circle cx="46" cy="17" r="4.6" fill="#9a63cf"/>
+    <circle cx="32" cy="49" r="4.6" fill="#1fa3b7"/>
+    <!-- 골드 밑줄 -->
+    <rect x="14" y="56.5" width="36" height="3.4" rx="1.7" fill="#b98a2e"/>
+  </g>
+</svg>
