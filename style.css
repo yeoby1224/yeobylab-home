@@ -1,6 +1,6 @@
 /* 여비랩 YeobyLab — 루트 대문 공통 스타일
    팔레트: 종이(#f7f2e7) 위 잉크(#16130f), 여비랩 레드(#d2260f) · 골드(#b98a2e)
-   서비스 구분색: 세일모아 레드 · 문화모아 퍼플 · 낚시지도 틸 · 기타 연습 브라스 */
+   서비스 구분색: 세일모아 레드 · 문화모아 퍼플 · 낚시지도 틸 · 기타 연습 브라스 · 태양계 지도 스카이 블루 */
 
 :root {
   --paper: #f7f2e7;
@@ -16,6 +16,7 @@
   --purple: #7b3ba8;
   --teal: #0a6b7c;
   --brass: #a8621b;
+  --sky: #2f6fd8;
   --link: #b3260f;
   --shadow: 0 1px 0 rgba(22, 19, 15, .06), 0 12px 28px -20px rgba(22, 19, 15, .55);
   --radius: 16px;
@@ -39,6 +40,7 @@
     --purple: #c79bf0;
     --teal: #3fc4d6;
   --brass: #f0b25e;
+    --sky: #7db4ff;
     --link: #ff8a70;
     --shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 14px 30px -20px rgba(0, 0, 0, .9);
   }
@@ -279,7 +281,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, #d2260f 0 25%, #7b3ba8 25% 50%, #0a6b7c 50% 75%, #a8621b 75% 100%);
+  background: linear-gradient(90deg, #d2260f 0 20%, #7b3ba8 20% 40%, #0a6b7c 40% 60%, #a8621b 60% 80%, #2f6fd8 80% 100%);
 }
 
 .panel-label {
@@ -323,6 +325,7 @@ a { color: inherit; }
 .mini-culture { --c: var(--purple); }
 .mini-fishing { --c: var(--teal); }
 .mini-guitar { --c: var(--brass); }
+.mini-solar { --c: var(--sky); }
 
 .mini .stamp {
   flex: none;
@@ -394,7 +397,8 @@ a { color: inherit; }
 
 .svc-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 5개 서비스: 위 줄 3개(정보 모음) + 아래 줄 2개(도구 앱) = 3+2 배치 */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
   margin-top: 24px;
 }
@@ -402,6 +406,7 @@ a { color: inherit; }
 .svc {
   --c: var(--red);
   --c-soft: #fae0da;
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -416,12 +421,15 @@ a { color: inherit; }
 .svc-culture { --c: #7b3ba8; --c-soft: #efe2f7; }
 .svc-fishing { --c: #0a6b7c; --c-soft: #d8eef2; }
 .svc-guitar { --c: #a8621b; --c-soft: #f7e7cf; }
+.svc-solar { --c: #2f6fd8; --c-soft: #dfe9fb; }
+.svc:nth-child(4), .svc:nth-child(5) { grid-column: span 3; }
 
 @media (prefers-color-scheme: dark) {
   .svc-sale { --c: #ff6a50; --c-soft: #3a1d14; }
   .svc-culture { --c: #c79bf0; --c-soft: #2d1f3a; }
   .svc-fishing { --c: #3fc4d6; --c-soft: #11313a; }
   .svc-guitar { --c: #f0b25e; --c-soft: #3a2a16; }
+  .svc-solar { --c: #7db4ff; --c-soft: #16243f; }
 }
 
 .svc-top {
@@ -747,6 +755,7 @@ a { color: inherit; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc, .svc:nth-child(4), .svc:nth-child(5) { grid-column: auto; }
   .prin-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
