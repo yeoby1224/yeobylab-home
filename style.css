@@ -1,6 +1,6 @@
 /* 여비랩 YeobyLab — 루트 대문 공통 스타일
    팔레트: 종이(#f7f2e7) 위 잉크(#16130f), 여비랩 레드(#d2260f) · 골드(#b98a2e)
-   서비스 구분색: 세일모아 레드 · 문화모아 퍼플 · 낚시지도 틸 */
+   서비스 구분색: 세일모아 레드 · 문화모아 퍼플 · 낚시지도 틸 · 기타 연습 브라스 */
 
 :root {
   --paper: #f7f2e7;
@@ -15,6 +15,7 @@
   --gold-soft: #f0e2bd;
   --purple: #7b3ba8;
   --teal: #0a6b7c;
+  --brass: #a8621b;
   --link: #b3260f;
   --shadow: 0 1px 0 rgba(22, 19, 15, .06), 0 12px 28px -20px rgba(22, 19, 15, .55);
   --radius: 16px;
@@ -37,6 +38,7 @@
     --gold-soft: #3a2f16;
     --purple: #c79bf0;
     --teal: #3fc4d6;
+  --brass: #f0b25e;
     --link: #ff8a70;
     --shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 14px 30px -20px rgba(0, 0, 0, .9);
   }
@@ -277,7 +279,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, #d2260f 0 33.3%, #7b3ba8 33.3% 66.6%, #0a6b7c 66.6% 100%);
+  background: linear-gradient(90deg, #d2260f 0 25%, #7b3ba8 25% 50%, #0a6b7c 50% 75%, #a8621b 75% 100%);
 }
 
 .panel-label {
@@ -320,6 +322,7 @@ a { color: inherit; }
 .mini-sale { --c: var(--red); }
 .mini-culture { --c: var(--purple); }
 .mini-fishing { --c: var(--teal); }
+.mini-guitar { --c: var(--brass); }
 
 .mini .stamp {
   flex: none;
@@ -391,7 +394,7 @@ a { color: inherit; }
 
 .svc-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 24px;
 }
@@ -412,11 +415,13 @@ a { color: inherit; }
 .svc-sale { --c: #d2260f; --c-soft: #fae0da; }
 .svc-culture { --c: #7b3ba8; --c-soft: #efe2f7; }
 .svc-fishing { --c: #0a6b7c; --c-soft: #d8eef2; }
+.svc-guitar { --c: #a8621b; --c-soft: #f7e7cf; }
 
 @media (prefers-color-scheme: dark) {
   .svc-sale { --c: #ff6a50; --c-soft: #3a1d14; }
   .svc-culture { --c: #c79bf0; --c-soft: #2d1f3a; }
   .svc-fishing { --c: #3fc4d6; --c-soft: #11313a; }
+  .svc-guitar { --c: #f0b25e; --c-soft: #3a2a16; }
 }
 
 .svc-top {
@@ -438,6 +443,7 @@ a { color: inherit; }
 }
 .svc-fresh { font-size: 11.5px; font-weight: 600; color: var(--ink-faint); }
 
+.svc-emoji { margin-right: 6px; font-size: .82em; vertical-align: 2px; }
 .svc h3 {
   margin: 14px 0 0;
   font-family: var(--font-display);
