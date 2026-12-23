@@ -196,8 +196,8 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
         <div class="sci-sub" id="ringTag">대기</div>
       </div>
       <div class="sci-box">
-        <div class="sci-lbl">F1 평탄도 (비음 경향)</div>
-        <div class="sci-val" id="flatVal">--</div>
+        <div class="sci-lbl">비음 지수 (저역−구강)</div>
+        <div class="sci-val" id="flatVal">-- dB</div>
         <div class="sci-sub" id="flatTag">대기</div>
       </div>
     </div>
@@ -261,7 +261,7 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
     <div class="meter-grid" id="meterList"></div>
 
     <p class="small-note">
-      * 참고 지표: Sundberg·Herbst·Elbarougy(<b>H1−H2</b> 성대 접촉·레지스터), Titze(<b>2~4kHz / 0~1kHz</b> 울림 비율 및 비음 <b>F1 평탄화</b>). <b>음높이 가중치(hz&gt;280)는 제거</b>해 고음에서도 목을 조이면 성대·목 뒤로 뜨게 수정했습니다. 단일 마이크 특성상 비음 정밀 측정은 연구용 Nasometer(코/입 분리 마이크) 대비 근사치입니다.
+      * 참고 지표: Sundberg·Herbst·Elbarougy(<b>H1−H2</b> 성대 접촉·레지스터), Titze(<b>2~4kHz / 0~1kHz</b> 울림 비율), 비음 지수(<b>200~350Hz 허밍 − 800~1600Hz 구강</b> dB 차이 — 입을 닫은 "응~"·"음~"에서 크게 상승). 음높이 가중치는 없습니다.
     </p>
   </div>
 </div>
@@ -332,7 +332,7 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
   let audioCtx = null, analyser = null, micStream = null, freqBuf = null, timeBuf = null, micOn = false;
   let baseline = null; // { h1h2, ring, flat }
   let calActive = false, calStart = 0, calAcc = null, calCnt = 0;
-  let emaH1H2 = 0, emaRing = -15, emaFlat = 0.5;
+  let emaH1H2 = 0, emaRing = -15, emaNasal = 0;
 
   let targetVals = makeTargetMap(activeKey), targetCur = makeTargetMap(activeKey);
   let meGoal = {}, meCur = {}; ZONES.forEach(z => { meGoal[z.key] = 4; meCur[z.key] = 4; });
@@ -435,17 +435,11 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
     let s = 0, c = 0; for (let i = i0; i <= i1; i++) { s += Math.pow(10, dbArr[i] / 20); c++; }
     return c > 0 ? s / c : 1e-6;
   }
-  function f1Flatness(dbArr, sr) {
-    const binHz = sr / (dbArr.length * 2);
-    const i0 = Math.max(0, Math.floor(350 / binHz));
-    const i1 = Math.min(dbArr.length - 1, Math.ceil(950 / binHz));
-    let geo = 0, arith = 0, c = 0;
-    for (let i = i0; i <= i1; i++) {
-      const p = Math.max(1e-6, Math.pow(10, dbArr[i] / 20));
-      geo += Math.log(p); arith += p; c++;
-    }
-    if (c === 0) return 0;
-    return Math.exp(geo / c) / (arith / c); // 0=sharp peak(oral), 1=flat damped(nasal)
+  function nasalMurmurDb(dbArr, sr) {
+    // Real nasalization index: low nasal murmur (200-350Hz) vs oral cavity vowel energy (800-1600Hz)
+    const eHum = meanLinBand(dbArr, sr, 200, 350);
+    const eOral = meanLinBand(dbArr, sr, 800, 1600);
+    return 20 * Math.log10(Math.max(1e-5, eHum / eOral));
   }
 
   const cv = document.getElementById('spec'), ctx = cv.getContext('2d');
@@ -504,19 +498,19 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
         const eLow  = meanLinBand(freqBuf, sr, 240, 1000);
         const ringDb = 20 * Math.log10(Math.max(1e-5, eRing / eLow));
 
-        // 3) F1 Spectral Flatness (350–950 Hz damping heuristic for nasality)
-        const flat = f1Flatness(freqBuf, sr);
+        // 3) Nasal Murmur Index (200–350 Hz hum minus 800–1600 Hz oral energy, in dB)
+        const nasalDb = nasalMurmurDb(freqBuf, sr);
 
         emaH1H2 += (h1h2 - emaH1H2) * 0.22;
         emaRing += (ringDb - emaRing) * 0.22;
-        emaFlat += (flat - emaFlat) * 0.22;
+        emaNasal += (nasalDb - emaNasal) * 0.22;
 
         if (calActive) {
-          calAcc.h1h2 += h1h2; calAcc.ring += ringDb; calAcc.flat += flat; calCnt++;
+          calAcc.h1h2 += h1h2; calAcc.ring += ringDb; calAcc.flat += nasalDb; calCnt++;
           if (performance.now() - calStart >= 2000) {
             calActive = false;
             if (calCnt >= 10) {
-              baseline = { h1h2: calAcc.h1h2/calCnt, ring: calAcc.ring/calCnt, flat: calAcc.flat/calCnt };
+              baseline = { h1h2: calAcc.h1h2/calCnt, ring: calAcc.ring/calCnt, nasal: calAcc.flat/calCnt };
               calBtn.textContent = '✓ 다시 학습'; calBtn.classList.add('done');
               calInfo.innerHTML = '<b>기준선 저장 완료!</b> 이제 편한 "아~" 대비 상대 변화로 더 정확히 잡아요.';
             } else {
@@ -531,22 +525,22 @@ canvas#spec { width: 100%; height: 52px; display: block; border-radius: 10px; ba
         document.getElementById('h1h2Tag').textContent = emaH1H2 < 0 ? '성대 조임(Pressed)' : emaH1H2 < 5 ? '보통 접촉(Modal)' : '가벼움(Head/Flow)';
         document.getElementById('ringVal').textContent = `${emaRing.toFixed(1)} dB`;
         document.getElementById('ringTag').textContent = emaRing > -10 ? '밝음·마스크 강함' : emaRing > -18 ? '중간 울림' : '어두움·부드러움';
-        document.getElementById('flatVal').textContent = emaFlat.toFixed(2);
-        document.getElementById('flatTag').textContent = emaFlat > 0.62 ? '비음 경향 높음' : emaFlat > 0.45 ? '약한 비음' : '구강(또렷)';
+        document.getElementById('flatVal').textContent = `${emaNasal >= 0 ? '+' : ''}${emaNasal.toFixed(1)} dB`;
+        document.getElementById('flatTag').textContent = emaNasal > 8 ? '비음 강함(응~/음~)' : emaNasal > 2 ? '중간 비음' : '구강(아~)';
 
-        // Relative deltas if calibrated, otherwise neutral literature centers
+        // Relative deltas if calibrated, otherwise neutral centers ("아~" ≈ 2dB, "응~" ≈ 12-20dB)
         const dH = baseline ? (emaH1H2 - baseline.h1h2) : (emaH1H2 - 2.0);
         const dR = baseline ? (emaRing - baseline.ring) : (emaRing + 15.0);
-        const dF = baseline ? (emaFlat - baseline.flat) : (emaFlat - 0.50);
+        const dN = baseline ? (emaNasal - baseline.nasal) : (emaNasal - 4.0);
 
-        // ZERO pitch bias! Strictly acoustic features!
-        const headScore        = clamp01(0.25 + dH * 0.08 + dR * 0.055);
-        const nasalFrontScore  = clamp01(0.20 + dF * 2.2  + dR * 0.045);
-        const nasalBackScore   = clamp01(0.20 + dF * 2.1  - dR * 0.045);
-        const palateFrontScore = clamp01(0.32 - dF * 1.4  + dR * 0.05);
-        const palateBackScore  = clamp01(0.32 - dF * 1.2  - dR * 0.035);
-        const pharynxScore     = clamp01(0.22 - dH * 0.065 - dR * 0.045);
-        const larynxScore      = clamp01(0.22 - dH * 0.085);
+        // ZERO pitch bias! Clean nasal vs oral separation!
+        const headScore        = clamp01(0.22 + dH * 0.08 + dR * 0.055);
+        const nasalFrontScore  = clamp01(0.18 + dN * 0.085 + dR * 0.055);
+        const nasalBackScore   = clamp01(0.18 + dN * 0.080 - dR * 0.045);
+        const palateFrontScore = clamp01(0.28 - dN * 0.060 + dR * 0.050);
+        const palateBackScore  = clamp01(0.28 - dN * 0.050 - dR * 0.040);
+        const pharynxScore     = clamp01(0.20 - dH * 0.065 - dR * 0.045);
+        const larynxScore      = clamp01(0.20 - dH * 0.085);
 
         const raw = { head: headScore, nasal_front: nasalFrontScore, nasal_back: nasalBackScore, palate_front: palateFrontScore, palate_back: palateBackScore, pharynx: pharynxScore, larynx: larynxScore };
         const mx = Math.max(0.05, ...Object.values(raw));
