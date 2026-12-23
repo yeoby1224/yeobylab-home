@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>보컬 공명 모니터 (실시간 마이크)</title>
+<style>
+:root {
+  --bg: #070d16;
+  --panel: rgba(14, 24, 38, 0.92);
+  --line: rgba(130, 180, 220, 0.22);
+  --text: #eef6ff;
+  --muted: #8ea9c4;
+  --chest: #ff6b4a;
+  --throat: #ffbe3d;
+  --oral: #5ef2b6;
+  --nasal: #c084ff;
+  --head: #38d6ff;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; min-height: 100%;
+  background: radial-gradient(circle at 50% 16%, #102136 0%, #070d16 68%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+.wrap { max-width: 820px; margin: 0 auto; padding: 12px 12px calc(28px + env(safe-area-inset-bottom)); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.top h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+.badge {
+  font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: rgba(94, 242, 182, 0.14); color: #7af5c5;
+  border: 1px solid rgba(94, 242, 182, 0.38);
+}
+
+.mode-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: rgba(255,255,255,0.05); padding: 5px; border-radius: 14px;
+  border: 1px solid var(--line); margin-bottom: 11px;
+}
+.mtab {
+  border: 0; border-radius: 10px; padding: 10px 8px;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 44px;
+}
+.mtab.active {
+  background: rgba(56, 214, 255, 0.18); color: #eaf8ff;
+  box-shadow: inset 0 0 0 1px rgba(56,214,255,0.45);
+}
+
+.stage {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+  padding: 12px 10px; margin-bottom: 11px;
+}
+.match-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 14px; margin-bottom: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+}
+.match-left { font-size: 12.5px; font-weight: 700; color: #dbeeff; }
+.match-score { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; color: #5ef2b6; }
+
+.dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dual-grid.single { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+.face-card {
+  background: rgba(7, 14, 24, 0.68); border: 1px solid rgba(130, 180, 220, 0.18);
+  border-radius: 16px; padding: 8px 6px 6px;
+}
+.face-card.target-card { border-color: rgba(192, 132, 255, 0.45); }
+.face-card.me-card { border-color: rgba(94, 242, 182, 0.45); }
+.face-head { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 2px; font-size: 11.5px; font-weight: 800; }
+.tag-t { color: #d9b3ff; } .tag-m { color: #7af5c5; }
+.hz-sm { font-size: 10.5px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.anat-svg { width: 100%; height: auto; display: block; }
+.anat-hint { font-size: 9px; fill: #9ec0df; font-weight: 600; pointer-events: none; }
+.cav-mini-pct { font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.spec-wrap { margin-top: 8px; }
+canvas#spec { width: 100%; height: 58px; display: block; border-radius: 10px; background: rgba(0,0,0,0.32); }
+.spec-axis { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+
+.mic-row { display: flex; gap: 8px; margin-top: 10px; }
+.mic-btn {
+  flex: 1; border: 0; border-radius: 13px; padding: 14px 10px;
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  background: linear-gradient(135deg, #38d6ff, #5ef2b6); color: #051622; min-height: 50px;
+}
+.mic-btn.on { background: linear-gradient(135deg, #ff6b4a, #ffbe3d); color: #1d0c05; }
+.err-box {
+  margin-top: 8px; padding: 9px 11px; border-radius: 11px;
+  background: rgba(255, 107, 74, 0.14); border: 1px solid rgba(255, 107, 74, 0.4);
+  font-size: 12px; color: #ffd4ca; line-height: 1.45;
+}
+.hidden { display: none !important; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 13px; }
+.sec-title { font-size: 12.5px; font-weight: 800; color: #cbe2f7; margin: 0 0 8px; }
+.preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
+@media (max-width: 420px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+.pbtn {
+  text-align: left; padding: 9px 10px; border-radius: 13px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+  color: var(--text); font-family: inherit; cursor: pointer; min-height: 50px;
+}
+.pbtn.active { background: rgba(192,132,255,0.16); border-color: #c084ff; }
+.pbtn b { display: block; font-size: 12.5px; margin-bottom: 1px; }
+.pbtn span { font-size: 10px; color: var(--muted); }
+
+.coach-card {
+  padding: 11px 12px; border-radius: 15px; margin-bottom: 12px;
+  background: rgba(192, 132, 255, 0.08); border: 1px solid rgba(192, 132, 255, 0.34); line-height: 1.48;
+}
+.coach-head { font-size: 13.5px; font-weight: 800; margin-bottom: 5px; }
+.coach-step { font-size: 12px; color: #e8f3ff; margin: 4px 0; }
+.coach-step b { color: #ffe28a; }
+.coach-tip { font-size: 11px; color: #b8d3eb; margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.14); }
+
+.meter-list { display: flex; flex-direction: column; gap: 7px; }
+.mrow-head { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 2px; font-weight: 600; }
+.mtrack { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.mfill { height: 100%; border-radius: 99px; transition: width 0.14s ease; }
+
+.small-note { font-size: 11px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>🎤 보컬 공명 모니터</h1>
+    <span class="badge" id="micBadge">실시간 마이크 준비</span>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mtab active" id="tabGuide">1. 따라 해보기 (2인 비교)</button>
+    <button class="mtab" id="tabLive">2. 내 목소리만 보기</button>
+  </div>
+
+  <div class="stage">
+    <div class="match-bar" id="matchBar">
+      <div class="match-left" id="matchMsg">목표(비강·비성)를 따라 내 보세요</div>
+      <div class="match-score" id="matchScore">--%</div>
+    </div>
+
+    <div class="dual-grid" id="dualGrid">
+      <div class="face-card target-card" id="targetCard">
+        <div class="face-head">
+          <span class="tag-t">🎯 목표 위치</span>
+          <span class="hz-sm" id="tNote">G4</span>
+        </div>
+        <svg class="anat-svg" id="svgTarget" viewBox="0 0 260 360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="face-card me-card" id="meCard">
+        <div class="face-head">
+          <span class="tag-m">🎤 내 목소리</span>
+          <span class="hz-sm" id="mNote">대기</span>
+        </div>
+        <svg class="anat-svg" id="svgMe" viewBox="0 0 260 360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <div class="spec-wrap">
+      <canvas id="spec" width="640" height="100"></canvas>
+      <div class="spec-axis"><span>80Hz</span><span>300Hz (허밍)</span><span>1kHz</span><span>2.5kHz (마스크)</span><span>5kHz</span></div>
+    </div>
+
+    <div class="mic-row">
+      <button class="mic-btn" id="micBtn">🎙 실제 마이크 켜기</button>
+    </div>
+    <div class="err-box hidden" id="errBox"></div>
+  </div>
+
+  <div class="panel">
+    <div id="guideControls">
+      <div class="sec-title">1. 연습할 목표 부위 고르기</div>
+      <div class="preset-grid" id="presetGrid"></div>
+      <div class="coach-card" id="coachCard">
+        <div class="coach-head" id="coachTitle"></div>
+        <div class="coach-step" id="coachWhat"></div>
+        <div class="coach-step" id="coachTry"></div>
+        <div class="coach-tip" id="coachTip"></div>
+      </div>
+    </div>
+
+    <div class="sec-title">내 목소리 부위별 울림 비율 (실시간 추정)</div>
+    <div class="meter-list" id="meterList"></div>
+
+    <p class="small-note">
+      * 음성은 서버로 전송되지 않고 기기 안에서 실시간 주파수(FFT·포먼트)로만 분석됩니다. 주변 소음이 적은 곳에서 마이크에 20~30cm 거리로 소리 내 보세요.
+    </p>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const PRESETS = [
+    {
+      id:'nasal', cav:'nasal', label:'비강·비성 (응~)', sub:'코 뒤 울림',
+      note:'G4', vals:{ head:26, nasal:92, oral:22, throat:18, chest:18 },
+      title:'💜 비강·비성 — 코 뒤 공간 쓰기',
+      what:'<b>쉽게 말하면:</b> 입을 살짝 다물고 콧소리로 내는 울림이에요.',
+      try:'<b>직접 해보기:</b> 입을 다물고 <b>"응~"</b> 허밍해 보세요. 콧등이나 코 옆이 <b>찌릿하게 떨리면</b> 오른쪽 내 얼굴도 보라색으로 따라 올라와요!',
+      tip:'팁: 코를 손가락으로 살짝 막았을 때 소리가 먹먹해지면 성공이에요.'
+    },
+    {
+      id:'oral', cav:'oral', label:'구강·입안 (아~)', sub:'입 안 울림',
+      note:'C4', vals:{ head:18, nasal:22, oral:90, throat:30, chest:44 },
+      title:'💚 구강·입안 — 입을 편하게 열어 소리내기',
+      what:'<b>쉽게 말하면:</b> 입안 공간을 넓게 열어 소리를 키우는 울림이에요.',
+      try:'<b>직접 해보기:</b> 하품할 때처럼 목구멍을 편안히 열고 <b>"아~"</b> 해 보세요. 혀 힘을 빼고 바닥에 두세요.',
+      tip:'팁: 턱 힘을 빼면 가장 듣기 좋은 중음이 나와요.'
+    },
+    {
+      id:'chest', cav:'chest', label:'흉성·가슴 (어~)', sub:'저음 울림',
+      note:'G2', vals:{ head:10, nasal:14, oral:34, throat:28, chest:94 },
+      title:'🧡 흉성·가슴 — 묵직한 저음 울림',
+      what:'<b>쉽게 말하면:</b> 낮고 편하게 말할 때 가슴이 울리는 소리예요.',
+      try:'<b>직접 해보기:</b> 쇄골 아래 가슴 중앙에 손을 대고 낮은 <b>"어~"</b> 해 보세요. 손바닥이 웅웅 떨리면 성공이에요!',
+      tip:'팁: 저음에서 힘이 빠지지 않게 받쳐 주는 기본 발성이에요.'
+    },
+    {
+      id:'head', cav:'head', label:'두성·이마 (이~)', sub:'고음 울림',
+      note:'C5', vals:{ head:94, nasal:48, oral:26, throat:18, chest:12 },
+      title:'💙 두성·이마 — 맑고 가벼운 고음',
+      what:'<b>쉽게 말하면:</b> 목이 아니라 이마·광대 쪽으로 뻗는 높은 울림이에요.',
+      try:'<b>직접 해보기:</b> 가성처럼 가볍게 <b>"우~"</b>나 <b>"이~"</b>로 높은 음을 내 보세요. 앞이마가 밝게 울리는 느낌이 와요.',
+      tip:'팁: 고음에서 목에 힘을 주지 말고 숨을 가볍게 밀어 올려 보세요.'
+    },
+    {
+      id:'throat', cav:'throat', label:'목·성대 조임', sub:'주의 비교용',
+      note:'A4', vals:{ head:16, nasal:14, oral:28, throat:92, chest:26 },
+      title:'💛 목·성대 — 힘이 과하게 들어간 상태',
+      what:'<b>쉽게 말하면:</b> 쇄골 위 가운데(성대)를 쥐어짜는 소리예요.',
+      try:'<b>체크해 보기:</b> 목이 뻣뻣하고 금방 쉬면 여기(노란 네모)가 과하게 켜진 거예요.',
+      tip:'팁: 하품하듯 목을 내리고 "응~" 허밍으로 힘을 먼저 빼 보세요.'
+    },
+    {
+      id:'mix', cav:'head', label:'믹스 보이스', sub:'균형 발성',
+      note:'G4', vals:{ head:68, nasal:58, oral:50, throat:20, chest:56 },
+      title:'✨ 믹스 보이스 — 목 힘 빼고 고르게 잇기',
+      what:'<b>쉽게 말하면:</b> 흉성 + 비강 + 두성이 자연스럽게 섞인 소리예요.',
+      try:'<b>직접 해보기:</b> 낮은 <b>"응~"</b> 허밍에서 힘을 주지 말고 높은 음까지 미끄러지듯 올려 보세요.',
+      tip:'팁: 노란색(목 힘)만 낮고 나머지가 고르게 켜지면 이상적이에요.'
+    }
+  ];
+
+  const CAVS = [
+    { key:'head',   name:'두성·이마', color:'#38d6ff', cx:132, cy:68,  baseR:32 },
+    { key:'nasal',  name:'비강·비성', color:'#c084ff', cx:160, cy:120, baseR:28 },
+    { key:'oral',   name:'구강·입안', color:'#5ef2b6', cx:150, cy:154, baseR:28 },
+    { key:'throat', name:'목·성대',   color:'#ffbe3d', cx:124, cy:214, baseR:26 },
+    { key:'chest',  name:'흉성·가슴', color:'#ff6b4a', cx:126, cy:298, baseR:40 }
+  ];
+
+  function buildAnatomySvg(svgEl, prefix) {
+    svgEl.innerHTML = `
+      <defs>
+        ${CAVS.map(c => `
+          <radialGradient id="${prefix}_g_${c.key}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${c.color}" stop-opacity="0.96"/>
+            <stop offset="60%" stop-color="${c.color}" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="${c.color}" stop-opacity="0"/>
+          </radialGradient>
+        `).join('')}
+        <linearGradient id="${prefix}_skin" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#5b8eb8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#19334d" stop-opacity="0.16"/>
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(160,210,250,0.22)" stroke-width="2">
+        <line x1="98" y1="184" x2="98" y2="256" stroke-dasharray="3 5"/>
+        <line x1="93" y1="196" x2="102" y2="196"/><line x1="93" y1="212" x2="102" y2="212"/>
+        <line x1="93" y1="228" x2="102" y2="228"/><line x1="93" y1="244" x2="102" y2="244"/>
+      </g>
+      <path d="M 68 350 L 68 272 C 68 250, 84 238, 90 222 L 90 174 C 62 162, 46 132, 46 96 C 46 52, 80 24, 120 24 C 156 24, 178 48, 178 84 C 178 94, 176 102, 180 110 C 186 118, 198 126, 195 134 C 192 139, 182 139, 180 144 C 180 149, 187 151, 183 158 C 180 163, 174 163, 174 169 C 176 175, 175 186, 164 190 C 154 192, 144 190, 140 202 L 140 234 C 140 248, 146 256, 156 264 C 174 276, 190 288, 192 312 L 192 350 Z"
+            fill="url(#${prefix}_skin)" stroke="rgba(155,215,255,0.62)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 172 130 C 156 124, 138 124, 126 136 C 120 146, 120 176, 122 204 C 123 238, 124 270, 125 304"
+            fill="none" stroke="rgba(180,228,255,0.4)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 177 155 C 160 153, 146 155, 132 150" fill="none" stroke="rgba(180,228,255,0.36)" stroke-width="1.8"/>
+      <path d="M 158 102 Q 165 106 171 102" fill="none" stroke="rgba(195,232,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M 94 268 Q 128 282 172 274" fill="none" stroke="rgba(160,210,250,0.36)" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="86" y="286" class="anat-hint">쇄골</text>
+      <rect x="114" y="204" width="20" height="20" rx="5" fill="rgba(255,190,61,0.16)" stroke="rgba(255,190,61,0.88)" stroke-width="1.5"/>
+      <line x1="117" y1="214" x2="131" y2="214" stroke="#ffe28a" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="58" y="217" class="anat-hint" fill="#ffd885">성대</text>
+      <line x1="82" y1="214" x2="114" y2="214" stroke="rgba(255,190,61,0.55)" stroke-width="1"/>
+      ${CAVS.map(c => `
+        <g>
+          <circle id="${prefix}_c_${c.key}" cx="${c.cx}" cy="${c.cy}" r="${c.baseR}" fill="url(#${prefix}_g_${c.key})" opacity="0.1"/>
+          <circle id="${prefix}_r_${c.key}" cx="${c.cx}" cy="${c.cy}" r="${c.baseR * 0.7}" fill="none" stroke="${c.color}" stroke-width="1.5" opacity="0"/>
+        </g>
+      `).join('')}
+      ${CAVS.map(c => `<text x="206" y="${c.cy + 3}" class="cav-mini-pct" fill="${c.color}" id="${prefix}_p_${c.key}">0%</text>`).join('')}
+    `;
+  }
+
+  buildAnatomySvg(document.getElementById('svgTarget'), 't');
+  buildAnatomySvg(document.getElementById('svgMe'), 'm');
+
+  let mode = 'guide', activeId = 'nasal', time = 0;
+  let audioCtx = null, analyser = null, micStream = null, freqBuf = null, timeBuf = null, micOn = false;
+  let targetVals = { ...PRESETS[0].vals }, targetCur = { ...PRESETS[0].vals };
+  let meGoal = { head:0, nasal:0, oral:0, throat:0, chest:0 };
+  let meCur  = { head:0, nasal:0, oral:0, throat:0, chest:0 };
+
+  const pg = document.getElementById('presetGrid');
+  pg.innerHTML = PRESETS.map(p => `<button class="pbtn ${p.id===activeId?'active':''}" data-id="${p.id}"><b>${p.label}</b><span>${p.sub}</span></button>`).join('');
+  function selectPreset(id) {
+    const p = PRESETS.find(x => x.id === id);
+    if (!p) return;
+    activeId = id; targetVals = { ...p.vals };
+    document.getElementById('tNote').textContent = p.note;
+    document.getElementById('coachTitle').textContent = p.title;
+    document.getElementById('coachWhat').innerHTML = p.what;
+    document.getElementById('coachTry').innerHTML = p.try;
+    document.getElementById('coachTip').textContent = p.tip;
+    document.getElementById('matchMsg').textContent = `목표(${p.label})를 오른쪽 내 얼굴로 따라가 보세요`;
+    pg.querySelectorAll('.pbtn').forEach(b => b.classList.toggle('active', b.dataset.id === activeId));
+  }
+  pg.querySelectorAll('.pbtn').forEach(b => b.addEventListener('click', () => selectPreset(b.dataset.id)));
+
+  const ml = document.getElementById('meterList');
+  ml.innerHTML = CAVS.map(c => `<div><div class="mrow-head"><span style="color:${c.color}">${c.name}</span><span id="mv_${c.key}">0%</span></div><div class="mtrack"><div class="mfill" id="mf_${c.key}" style="width:0%;background:${c.color}"></div></div></div>`).join('');
+
+  const tabGuide = document.getElementById('tabGuide'), tabLive = document.getElementById('tabLive');
+  const dualGrid = document.getElementById('dualGrid'), targetCard = document.getElementById('targetCard');
+  const matchBar = document.getElementById('matchBar'), guideControls = document.getElementById('guideControls');
+  tabGuide.addEventListener('click', () => {
+    mode = 'guide'; tabGuide.classList.add('active'); tabLive.classList.remove('active');
+    dualGrid.classList.remove('single'); targetCard.classList.remove('hidden');
+    matchBar.classList.remove('hidden'); guideControls.classList.remove('hidden');
+  });
+  tabLive.addEventListener('click', () => {
+    mode = 'live'; tabLive.classList.add('active'); tabGuide.classList.remove('active');
+    dualGrid.classList.add('single'); targetCard.classList.add('hidden');
+    matchBar.classList.add('hidden'); guideControls.classList.add('hidden');
+  });
+
+  const micBtn = document.getElementById('micBtn'), micBadge = document.getElementById('micBadge'), errBox = document.getElementById('errBox');
+  function showErr(msg) { errBox.textContent = msg; errBox.classList.remove('hidden'); }
+  function clearErr() { errBox.classList.add('hidden'); errBox.textContent = ''; }
+
+  async function startMic() {
+    clearErr();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showErr('이 환경에서는 마이크를 열 수 없어요. HTTPS 웹 주소나 안드로이드 앱으로 열어 주세요.');
+      return;
+    }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      const src = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.65;
+      src.connect(analyser);
+      freqBuf = new Float32Array(analyser.frequencyBinCount);
+      timeBuf = new Float32Array(analyser.fftSize);
+      micOn = true;
+      micBtn.classList.add('on');
+      micBtn.textContent = '■ 마이크 끄기';
+      micBadge.textContent = '● 마이크 ON';
+    } catch (e) {
+      showErr(`마이크 권한 오류: ${e && e.message ? e.message : e}`);
+    }
+  }
+  function stopMic() {
+    micOn = false;
+    if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+    if (audioCtx) { audioCtx.close().catch(()=>{}); audioCtx = null; }
+    analyser = null;
+    micBtn.classList.remove('on');
+    micBtn.textContent = '🎙 실제 마이크 켜기';
+    micBadge.textContent = '실시간 마이크 준비';
+    document.getElementById('mNote').textContent = '대기';
+  }
+  micBtn.addEventListener('click', () => micOn ? stopMic() : startMic());
+
+  const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  function hzToNote(hz) {
+    const midi = Math.round(69 + 12 * Math.log2(hz / 440));
+    return NOTES[(midi % 12 + 12) % 12] + (Math.floor(midi / 12) - 1);
+  }
+  function detectPitch(buf, sr) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.015) return { hz: 0, rms };
+    const minLag = Math.floor(sr / 900), maxLag = Math.min(buf.length - 1, Math.floor(sr / 75));
+    let bestLag = -1, bestCorr = 0;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let c = 0;
+      for (let i = 0; i < buf.length - lag; i += 2) c += buf[i] * buf[i + lag];
+      if (c > bestCorr) { bestCorr = c; bestLag = lag; }
+    }
+    return { hz: bestLag > 0 ? sr / bestLag : 0, rms };
+  }
+  function bandEnergy(dbArr, sr, fLow, fHigh) {
+    const binHz = sr / (dbArr.length * 2);
+    const i0 = Math.max(0, Math.floor(fLow / binHz));
+    const i1 = Math.min(dbArr.length - 1, Math.ceil(fHigh / binHz));
+    let sum = 0, cnt = 0;
+    for (let i = i0; i <= i1; i++) {
+      const lin = Math.pow(10, dbArr[i] / 20);
+      sum += lin; cnt++;
+    }
+    return cnt > 0 ? sum / cnt : 0;
+  }
+
+  const cv = document.getElementById('spec'), ctx = cv.getContext('2d');
+  function drawSpec(dbArr, sr) {
+    const w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    if (!dbArr) return;
+    const bars = 44, bw = (w - 14) / bars;
+    for (let i = 0; i < bars; i++) {
+      const t = i / (bars - 1);
+      const f = 80 * Math.pow(5000 / 80, t);
+      const bin = Math.min(dbArr.length - 1, Math.max(0, Math.round(f / (sr / (dbArr.length * 2)))));
+      const norm = Math.max(0, Math.min(1, (dbArr[bin] + 92) / 68));
+      const bh = Math.max(3, norm * (h - 10));
+      ctx.fillStyle = `hsl(${18 + t * 200}, 92%, 62%)`;
+      ctx.fillRect(7 + i * bw, h - 5 - bh, bw - 2.5, bh);
+    }
+  }
+
+  function applyFace(prefix, vals, phaseOffset) {
+    CAVS.forEach((c, idx) => {
+      const pct = Math.round(vals[c.key]);
+      const v = vals[c.key] / 100;
+      const pulse = 1 + Math.sin(time * 4 + idx * 1.1 + phaseOffset) * (0.04 + v * 0.08);
+      document.getElementById(`${prefix}_p_${c.key}`).textContent = `${pct}%`;
+      const el = document.getElementById(`${prefix}_c_${c.key}`);
+      const ring = document.getElementById(`${prefix}_r_${c.key}`);
+      el.setAttribute('r', (c.baseR * (0.64 + v * 0.8) * pulse).toFixed(1));
+      el.setAttribute('opacity', Math.max(0.05, v * 0.94).toFixed(2));
+      const prog = (time * 0.65 + idx * 0.23 + phaseOffset) % 1;
+      ring.setAttribute('r', (c.baseR * (0.55 + prog * 0.9)).toFixed(1));
+      ring.setAttribute('opacity', v > 0.34 ? (v * 0.62 * (1 - prog)).toFixed(2) : '0');
+    });
+  }
+
+  function loop() {
+    time += 0.04;
+    if (micOn && analyser && audioCtx) {
+      analyser.getFloatFrequencyData(freqBuf);
+      analyser.getFloatTimeDomainData(timeBuf);
+      const sr = audioCtx.sampleRate;
+      const { hz, rms } = detectPitch(timeBuf, sr);
+      drawSpec(freqBuf, sr);
+
+      if (rms > 0.016) {
+        const eChest  = bandEnergy(freqBuf, sr, 85, 240);
+        const eHum    = bandEnergy(freqBuf, sr, 240, 380);
+        const eThroat = bandEnergy(freqBuf, sr, 380, 900);
+        const eOral   = bandEnergy(freqBuf, sr, 900, 1950);
+        const eHead   = bandEnergy(freqBuf, sr, 2100, 4200);
+        // Nasal murmur heuristic: strong 240-380Hz hum + dipped 900-1950Hz anti-formant!
+        const nasalDip = Math.max(0, 1 - (eOral / Math.max(1e-5, eHum * 0.95)));
+        const nasalRaw = eHum * (0.65 + nasalDip * 0.9) + eHead * 0.15;
+
+        const maxE = Math.max(1e-5, eChest, nasalRaw, eThroat, eOral, eHead);
+        const scale = (x) => Math.max(6, Math.min(98, Math.round((x / maxE) * 94)));
+        meGoal = {
+          chest:  scale(eChest),
+          nasal:  scale(nasalRaw),
+          throat: scale(eThroat),
+          oral:   scale(eOral),
+          head:   scale(eHead)
+        };
+        document.getElementById('mNote').textContent = hz > 70 ? `${hzToNote(hz)} (${Math.round(hz)}Hz)` : '소리 감지';
+      } else {
+        meGoal = { head:4, nasal:4, oral:4, throat:4, chest:4 };
+        document.getElementById('mNote').textContent = '조용함';
+      }
+    } else {
+      meGoal = { head:4, nasal:4, oral:4, throat:4, chest:4 };
+    }
+
+    let diffSum = 0;
+    CAVS.forEach(c => {
+      targetCur[c.key] += (targetVals[c.key] - targetCur[c.key]) * 0.16;
+      meCur[c.key]     += (meGoal[c.key] - meCur[c.key]) * 0.22;
+      diffSum += Math.abs(targetCur[c.key] - meCur[c.key]);
+      const pct = Math.round(meCur[c.key]);
+      document.getElementById(`mv_${c.key}`).textContent = `${pct}%`;
+      document.getElementById(`mf_${c.key}`).style.width = `${pct}%`;
+    });
+
+    const ms = document.getElementById('matchScore');
+    if (micOn && mode === 'guide' && document.getElementById('mNote').textContent !== '조용함') {
+      const score = Math.max(0, Math.min(100, Math.round(100 - diffSum / 3.2)));
+      ms.textContent = `${score}%`;
+      ms.style.color = score >= 82 ? '#5ef2b6' : score >= 62 ? '#ffbe3d' : '#ff6b4a';
+    } else {
+      ms.textContent = '--%';
+      ms.style.color = '#8ea9c4';
+    }
+
+    applyFace('t', targetCur, 0);
+    applyFace('m', meCur, 1.3);
+    requestAnimationFrame(loop);
+  }
+
+  selectPreset('nasal');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
