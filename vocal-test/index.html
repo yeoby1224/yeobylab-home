@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>보컬 공명 모니터 (10존 실시간)</title>
+<title>보컬 공명 모니터 (8존 상부 집중)</title>
 <style>
 :root {
   --bg: #070d16;
@@ -110,14 +110,14 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 .sec-title { font-size: 12.5px; font-weight: 800; color: #cbe2f7; margin: 0 0 8px; }
 
 .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 11px; }
-@media (min-width: 600px) { .preset-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 560px) { .preset-grid { grid-template-columns: repeat(4, 1fr); } }
 .pbtn {
-  text-align: left; padding: 8px 9px; border-radius: 12px;
+  text-align: left; padding: 8px 10px; border-radius: 12px;
   background: rgba(255,255,255,0.05); border: 1px solid var(--line);
   color: var(--text); font-family: inherit; cursor: pointer; min-height: 48px;
 }
 .pbtn.active { background: rgba(192,132,255,0.18); border-color: #c084ff; }
-.pbtn b { display: block; font-size: 12px; margin-bottom: 1px; }
+.pbtn b { display: block; font-size: 12.5px; margin-bottom: 1px; }
 .pbtn span { font-size: 9.5px; color: var(--muted); }
 
 .coach-card {
@@ -141,8 +141,8 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>🎤 보컬 공명 모니터 (10존)</h1>
-    <span class="badge" id="micBadge">실시간 마이크 준비</span>
+    <h1>🎤 보컬 공명 모니터 (8존)</h1>
+    <span class="badge" id="micBadge">흉성 제외 · 상부 집중</span>
   </div>
 
   <div class="mode-tabs">
@@ -168,22 +168,22 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
           <span class="tag-t">🎯 목표 위치</span>
           <span class="hz-sm" id="tNote">G4</span>
         </div>
-        <svg class="anat-svg" id="svgTarget" viewBox="0 0 240 355" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="top-zone-lbl" id="tZoneLbl">코 앞쪽(콧등)</div>
+        <svg class="anat-svg" id="svgTarget" viewBox="0 0 240 285" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="top-zone-lbl" id="tZoneLbl">코 앞(콧등)</div>
       </div>
       <div class="face-card me-card" id="meCard">
         <div class="face-head">
           <span class="tag-m">🎤 내 목소리</span>
           <span class="hz-sm" id="mNote">대기</span>
         </div>
-        <svg class="anat-svg" id="svgMe" viewBox="0 0 240 355" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg class="anat-svg" id="svgMe" viewBox="0 0 240 285" xmlns="http://www.w3.org/2000/svg"></svg>
         <div class="top-zone-lbl" id="mZoneLbl">소리 대기 중</div>
       </div>
     </div>
 
     <div class="spec-wrap">
       <canvas id="spec" width="640" height="96"></canvas>
-      <div class="spec-axis"><span>80Hz(깊은가슴)</span><span>280Hz(허밍)</span><span>750Hz(성대·인두)</span><span>1.5kHz(구강)</span><span>3kHz+(앞/두성)</span></div>
+      <div class="spec-axis"><span>240Hz(허밍)</span><span>550Hz(성대·인두)</span><span>1.1kHz(뒷입)</span><span>1.8kHz(앞입)</span><span>3kHz+(마스크·두성)</span></div>
     </div>
 
     <div class="mic-row">
@@ -194,7 +194,7 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 
   <div class="panel">
     <div id="guideControls">
-      <div class="sec-title">1. 세부 목표 위치 고르기 (10개 구역)</div>
+      <div class="sec-title">1. 세부 목표 위치 고르기 (8개 구역 모두 선택 가능)</div>
       <div class="preset-grid" id="presetGrid"></div>
       <div class="coach-card" id="coachCard">
         <div class="coach-head" id="coachTitle"></div>
@@ -204,11 +204,11 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
       </div>
     </div>
 
-    <div class="sec-title">내 목소리 10개 구역 울림 비율 (실시간 추정)</div>
+    <div class="sec-title">내 목소리 8개 구역 울림 비율 (240Hz 이상 상부 배음 추정)</div>
     <div class="meter-grid" id="meterList"></div>
 
     <p class="small-note">
-      * 음성은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 위/아래(가슴↔두성)는 주파수 대역으로, 앞/뒤(코앞↔코뒤·인두)는 고역 밝기(스펙트럼 기울기)와 중역 딥으로 <b>경향치를 추정</b>한 값입니다.
+      * 변별력이 떨어지는 흉성(80~240Hz 저역 기본음)은 빼고, 실제 발성 위치 차이가 잘 드러나는 <b>목·입천장·비강·이마·정수리 8개 구역</b>만 집중 분석합니다. 음성은 서버로 전송되지 않습니다.
     </p>
   </div>
 </div>
@@ -217,50 +217,43 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 (() => {
   'use strict';
 
-  // 10 Fine-Grained Anatomical Resonance Zones
+  // 8 Upper Vocal Resonance Zones (Chest removed for cleaner discrimination!)
   const ZONES = [
-    { key:'crown',        name:'정수리(두성)', short:'정수리',   color:'#38d6ff', cx:120, cy:46,  r:26, fb:-0.1 },
-    { key:'forehead',     name:'미간·이마',    short:'미간',     color:'#5ef2ff', cx:158, cy:84,  r:24, fb: 0.9 },
-    { key:'nasal_front',  name:'코 앞(콧등)',  short:'코 앞',    color:'#c084ff', cx:180, cy:122, r:20, fb: 0.95 },
-    { key:'nasal_back',   name:'코 뒤(비인두)',short:'코 뒤',    color:'#9b5de5', cx:136, cy:126, r:21, fb:-0.75 },
-    { key:'palate_front', name:'앞입천장',     short:'앞입천장', color:'#5ef2b6', cx:164, cy:152, r:20, fb: 0.85 },
-    { key:'palate_back',  name:'뒷입천장',     short:'뒷입천장', color:'#2ec492', cx:130, cy:158, r:21, fb:-0.65 },
-    { key:'pharynx',      name:'목 뒤(인두)',  short:'목 뒤',    color:'#ff9f1c', cx:112, cy:194, r:20, fb:-0.9 },
-    { key:'larynx',       name:'성대(후두)',   short:'성대',     color:'#ffd166', cx:134, cy:218, r:19, fb: 0.1 },
-    { key:'chest_upper',  name:'가슴 위(쇄골)',short:'가슴 위',  color:'#ff7f50', cx:136, cy:276, r:28, fb: 0.2 },
-    { key:'chest_lower',  name:'가슴 아래',    short:'가슴 아래',color:'#ff4d4d', cx:128, cy:318, r:32, fb:-0.1 }
+    { key:'crown',        name:'정수리(두성)',  short:'정수리',   color:'#38d6ff', cx:120, cy:46,  r:27, fb:-0.1 },
+    { key:'forehead',     name:'미간·이마',     short:'미간',     color:'#5ef2ff', cx:160, cy:84,  r:25, fb: 0.9 },
+    { key:'nasal_front',  name:'코 앞(콧등)',   short:'코 앞',    color:'#c084ff', cx:182, cy:122, r:21, fb: 0.95 },
+    { key:'nasal_back',   name:'코 뒤(비인두)', short:'코 뒤',    color:'#9b5de5', cx:136, cy:126, r:22, fb:-0.75 },
+    { key:'palate_front', name:'앞입천장',      short:'앞입천장', color:'#5ef2b6', cx:166, cy:154, r:21, fb: 0.85 },
+    { key:'palate_back',  name:'뒷입천장',      short:'뒷입천장', color:'#2ec492', cx:130, cy:160, r:22, fb:-0.65 },
+    { key:'pharynx',      name:'목 뒤(인두)',   short:'목 뒤',    color:'#ff9f1c', cx:110, cy:198, r:21, fb:-0.9 },
+    { key:'larynx',       name:'성대(후두)',    short:'성대',     color:'#ffd166', cx:136, cy:224, r:20, fb: 0.1 }
   ];
 
   const COACH = {
-    crown:        { note:'D5', what:'두개골 맨 위(정수리) 쪽으로 맑고 가볍게 떠오르는 고음 울림이에요.', try:'입을 작게 모으고 아주 가볍게 <b>"우~"</b> 하며 높은 음으로 올려 보세요. 정수리 쪽이 뻥 뚫리는 느낌!', tip:'가성·두성의 밝은 고역 배음(3kHz 이상)이 올라올 때 켜집니다.' },
-    forehead:     { note:'B4', what:'눈썹 사이·앞이마(마스크)로 또렷하게 앞으로 뻗는 울림이에요.', try:'웃는 광대를 살짝 들고 <b>"에~"·"이~"</b>를 앞으로 쏘아 보세요. 2.5~3.6kHz가 살아나며 앞으로 붙어요.', tip:'노래가 반주를 뚫고 시원하게 들리는 핵심 구역이에요.' },
+    crown:        { note:'D5', what:'두개골 맨 위(정수리) 쪽으로 맑고 가볍게 떠오르는 고음 울림이에요.', try:'입을 작게 모으고 아주 가볍게 <b>"우~"</b> 하며 높은 음으로 올려 보세요. 정수리 쪽이 뻥 뚫리는 느낌!', tip:'가성·두성의 밝은 고역 배음(3.2kHz 이상)이 올라올 때 켜집니다.' },
+    forehead:     { note:'B4', what:'눈썹 사이·앞이마(마스크)로 또렷하게 앞으로 뻗는 울림이에요.', try:'광대를 살짝 들고 <b>"에~"·"이~"</b>를 앞으로 쏘아 보세요. 2.3~3.4kHz가 살아나며 앞으로 붙어요.', tip:'노래가 반주를 뚫고 시원하게 들리는 핵심 구역이에요.' },
     nasal_front:  { note:'G4', what:'콧등·코끝 바로 뒤(전방 비강)가 밝고 찌릿하게 울리는 비성입니다.', try:'입술을 가볍게 붙이고 <b>"음~", "응~"</b> 하면서 <b>콧등에 찌릿한 진동</b>을 모아 보세요.', tip:'코 뒤보다 밝고 선명해서 소리가 앞으로 잘 빠져요.' },
-    nasal_back:   { note:'F4', what:'코 안쪽 깊숙한 뒤쪽(비인두)에 머무는 어둡고 먹먹한 비음이에요.', try:'입 뒤쪽을 살짝 막은 듯 <b>"웅~"</b> 하고 어둡게 허밍해 보세요. 코끝 진동보다 목 뒤쪽 콧소리가 강해집니다.', tip:'소리가 너무 먹먹하게 뒤로 빠지면 콧등(앞쪽)으로 옮겨 보세요.' },
-    palate_front: { note:'E4', what:'윗니 바로 뒤 딱딱한 입천장(경구개)에 닿아 맑게 퍼지는 구강 소리예요.', try:'혀끝을 아랫니 뒤에 두고 <b>"아·에·이"</b> 소리를 윗니 뒤 천장에 튕겨 보듯 내 보세요.', tip:'가사 전달력이 확 좋아지는 앞으로 나온 발음 위치입니다.' },
-    palate_back:  { note:'C4', what:'목젖 위 부드러운 입천장(연구개) 쪽이 둥글고 깊게 울리는 소리예요.', try:'하품하기 직전처럼 목 안쪽 천장을 넓게 열고 따뜻하게 <b>"오~"·"어~"</b> 해 보세요.', tip:'성악·발라드에서 따뜻하고 둥근 중음을 만들 때 써요.' },
-    pharynx:      { note:'A4', what:'목 뒷벽(인두)으로 소리가 눌려 들어가 답답해진 상태입니다.', try:'턱을 앞으로 빼거나 혀뿌리에 힘을 주면 여기(목 뒤)로 몰립니다.', tip:'주의: 여기 수치가 높고 앞쪽이 꺼지면 소리가 뒤로 먹힌 거예요.' },
-    larynx:       { note:'G4', what:'성대(후두) 자체를 직접 강하게 조여 내는 긴장 상태예요.', try:'고음에서 목이 뻣뻣하거나 쉰 소리가 날 때 여기가 노랗게 뜹니다.', tip:'바로 힘을 빼고 "응~" 코 앞 허밍으로 먼저 풀어 주세요.' },
-    chest_upper:  { note:'C3', what:'쇄골 바로 아래 흉골을 울리는 탄탄한 중저음 흉성입니다.', try:'쇄골 아래에 손을 대고 편하게 <b>"아~"</b> 말해 보세요. 손가락 끝이 톡톡 떨리면 성공!', tip:'말할 때와 저음 보컬의 단단한 중심이에요.' },
-    chest_lower:  { note:'G2', what:'가슴 아래 깊숙이 묵직하게 깔리는 초저음 공명이에요.', try:'가슴 한가운데 아래에 손을 올리고 낮게 <b>"어~"</b> 해 보세요. 묵직하고 깊은 진동이 옵니다.', tip:'80~175Hz 깊은 저역 배음이 강할 때 켜집니다.' }
+    nasal_back:   { note:'F4', what:'코 안쪽 깊숙한 뒤쪽(비인두)에 머무는 어둡고 먹먹한 비음이에요.', try:'입 뒤쪽을 살짝 막은 듯 <b>"웅~"</b> 하고 어둡게 허밍해 보세요. 코끝보다 목 뒤쪽 콧소리가 강해집니다.', tip:'소리가 먹먹하게 뒤로 빠지면 콧등(앞쪽)으로 옮겨 보세요.' },
+    palate_front: { note:'E4', what:'윗니 바로 뒤 딱딱한 입천장(경구개)에 닿아 맑게 퍼지는 구강 소리예요.', try:'혀끝을 아랫니 뒤에 두고 <b>"아·에·이"</b>를 윗니 뒤 천장에 튕겨 보듯 내 보세요.', tip:'가사 전달력이 확 좋아지는 앞으로 나온 위치입니다.' },
+    palate_back:  { note:'C4', what:'목젖 위 부드러운 입천장(연구개) 쪽이 둥글고 깊게 울리는 소리예요.', try:'하품 직전처럼 목 안쪽 천장을 넓게 열고 따뜻하게 <b>"오~"·"어~"</b> 해 보세요.', tip:'따뜻하고 둥근 중음을 만들 때 써요.' },
+    pharynx:      { note:'A4', what:'목 뒷벽(인두)으로 소리가 눌려 들어가 답답해진 상태입니다.', try:'턱을 빼거나 혀뿌리에 힘을 주면 여기(목 뒤)로 몰립니다.', tip:'주의: 여기가 높고 앞쪽이 꺼지면 소리가 뒤로 먹힌 거예요.' },
+    larynx:       { note:'G4', what:'성대(후두) 자체를 직접 강하게 조여 내는 긴장 상태예요.', try:'고음에서 목이 뻣뻣하거나 쉰 소리가 날 때 여기가 노랗게 뜹니다.', tip:'바로 힘을 빼고 "응~" 코 앞 허밍으로 먼저 풀어 주세요.' }
   };
 
   function makeTargetMap(key) {
     const m = {};
-    ZONES.forEach(z => m[z.key] = 8);
-    m[key] = 94;
-    // Slight natural neighboring spill
+    ZONES.forEach(z => m[z.key] = 6);
+    m[key] = 95;
     const neigh = {
       crown:['forehead'], forehead:['crown','nasal_front'],
       nasal_front:['forehead','nasal_back','palate_front'],
       nasal_back:['nasal_front','palate_back','pharynx'],
       palate_front:['nasal_front','palate_back'],
-      palate_back:['nasal_back','palate_front','pharynx'],
+      palate_back:['palate_front','nasal_back','pharynx'],
       pharynx:['palate_back','larynx'],
-      larynx:['pharynx','chest_upper'],
-      chest_upper:['larynx','chest_lower'],
-      chest_lower:['chest_upper']
+      larynx:['pharynx']
     };
-    (neigh[key] || []).forEach(n => m[n] = 36);
+    (neigh[key] || []).forEach(n => m[n] = 34);
     return m;
   }
 
@@ -282,38 +275,49 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 
       <!-- Spine guide -->
       <g stroke="rgba(160,210,250,0.22)" stroke-width="1.8">
-        <line x1="94" y1="184" x2="94" y2="256" stroke-dasharray="3 5"/>
-        <line x1="89" y1="196" x2="98" y2="196"/><line x1="89" y1="212" x2="98" y2="212"/>
-        <line x1="89" y1="228" x2="98" y2="228"/><line x1="89" y1="244" x2="98" y2="244"/>
+        <line x1="94" y1="184" x2="94" y2="264" stroke-dasharray="3 5"/>
+        <line x1="89" y1="198" x2="98" y2="198"/><line x1="89" y1="214" x2="98" y2="214"/>
+        <line x1="89" y1="230" x2="98" y2="230"/><line x1="89" y1="246" x2="98" y2="246"/>
       </g>
 
-      <!-- Translucent Profile -->
-      <path d="M 68 348 L 68 272 C 68 250, 84 238, 90 222 L 90 174 C 62 162, 46 132, 46 96 C 46 52, 80 24, 120 24 C 156 24, 178 48, 178 84 C 178 94, 176 102, 180 110 C 186 118, 198 126, 195 134 C 192 139, 182 139, 180 144 C 180 149, 187 151, 183 158 C 180 163, 174 163, 174 169 C 176 175, 175 186, 164 190 C 154 192, 144 190, 140 202 L 140 234 C 140 248, 146 256, 156 264 C 174 276, 190 288, 192 312 L 192 348 Z"
+      <!-- Head + Clear Neck Profile (no chest clutter) -->
+      <path d="M 88 272
+               L 88 174
+               C 62 162, 46 132, 46 96
+               C 46 52, 80 24, 120 24
+               C 156 24, 178 48, 178 84
+               C 178 94, 176 102, 180 110
+               C 186 118, 198 126, 195 134
+               C 192 139, 182 139, 180 144
+               C 180 149, 187 151, 183 158
+               C 180 163, 174 163, 174 169
+               C 176 175, 175 186, 164 190
+               C 154 192, 144 190, 140 202
+               L 140 244
+               L 164 272 Z"
             fill="url(#${prefix}_skin)" stroke="rgba(155,215,255,0.62)" stroke-width="2" stroke-linejoin="round"/>
 
-      <!-- Airway / Nasal / Oral separator lines -->
-      <path d="M 174 126 C 154 118, 134 118, 124 134 C 118 146, 118 178, 120 206 C 122 238, 124 274, 126 312"
-            fill="none" stroke="rgba(180,228,255,0.38)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Airway / Nasal / Oral guide -->
+      <path d="M 174 126 C 154 118, 134 118, 124 134 C 118 146, 118 178, 120 208 C 122 232, 124 252, 125 270"
+            fill="none" stroke="rgba(180,228,255,0.4)" stroke-width="2" stroke-linecap="round"/>
       <path d="M 177 155 C 160 153, 144 155, 128 148" fill="none" stroke="rgba(180,228,255,0.36)" stroke-width="1.6"/>
       <path d="M 158 102 Q 165 106 171 102" fill="none" stroke="rgba(195,232,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M 94 266 Q 128 280 172 272" fill="none" stroke="rgba(160,210,250,0.34)" stroke-width="1.5" stroke-linecap="round"/>
-      <text x="86" y="284" class="anat-hint">쇄골</text>
 
-      <!-- Explicit Larynx/Vocal Cord box -->
-      <rect x="124" y="208" width="20" height="20" rx="5" fill="rgba(255,209,102,0.16)" stroke="rgba(255,209,102,0.88)" stroke-width="1.5"/>
-      <line x1="127" y1="218" x2="141" y2="218" stroke="#ffe28a" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="58" y="221" class="anat-hint" fill="#ffd885">성대</text>
-      <line x1="82" y1="218" x2="124" y2="218" stroke="rgba(255,209,102,0.55)" stroke-width="1"/>
+      <!-- Explicit Larynx / Vocal Cord Box -->
+      <rect x="126" y="214" width="20" height="20" rx="5" fill="rgba(255,209,102,0.16)" stroke="rgba(255,209,102,0.9)" stroke-width="1.5"/>
+      <line x1="129" y1="224" x2="143" y2="224" stroke="#ffe28a" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="56" y="227" class="anat-hint" fill="#ffd885">성대</text>
+      <line x1="80" y1="224" x2="126" y2="224" stroke="rgba(255,209,102,0.55)" stroke-width="1"/>
 
-      <!-- 10 Glowing Cavities -->
+      <!-- 8 Glowing Upper Cavities -->
       ${ZONES.map(z => `
         <g>
           <circle id="${prefix}_c_${z.key}" cx="${z.cx}" cy="${z.cy}" r="${z.r}" fill="url(#${prefix}_g_${z.key})" opacity="0.06"/>
-          <circle cx="${z.cx}" cy="${z.cy}" r="2.2" fill="${z.color}" opacity="0.45"/>
+          <circle cx="${z.cx}" cy="${z.cy}" r="2.2" fill="${z.color}" opacity="0.48"/>
         </g>
       `).join('')}
 
-      <!-- Moving Resonance Center Pointer (2D centroid!) -->
+      <!-- Moving Resonance Center Pointer -->
       <g id="${prefix}_ptr" opacity="0.9">
         <circle cx="136" cy="126" r="9" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.85"/>
         <circle cx="136" cy="126" r="3.4" fill="#ffffff"/>
@@ -330,12 +334,11 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
   let meGoal = {}, meCur = {};
   ZONES.forEach(z => { meGoal[z.key] = 4; meCur[z.key] = 4; });
 
-  // Presets (all 10 zones!)
   const pg = document.getElementById('presetGrid');
   pg.innerHTML = ZONES.map(z => `
     <button class="pbtn ${z.key===activeKey?'active':''}" data-key="${z.key}">
       <b style="color:${z.color}">${z.short}</b>
-      <span>${z.name.replace(z.short,'').replace(/[()]/g,'').trim() || (z.fb>0.3?'앞쪽':'뒤쪽')}</span>
+      <span>${z.fb > 0.3 ? '앞쪽 울림' : z.fb < -0.3 ? '뒤쪽 울림' : '중심/위'}</span>
     </button>
   `).join('');
 
@@ -358,7 +361,6 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
   }
   pg.querySelectorAll('.pbtn').forEach(b => b.addEventListener('click', () => selectZone(b.dataset.key)));
 
-  // Meters
   const ml = document.getElementById('meterList');
   ml.innerHTML = ZONES.map(z => `
     <div>
@@ -367,7 +369,6 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
     </div>
   `).join('');
 
-  // Tabs
   const tabGuide = document.getElementById('tabGuide'), tabLive = document.getElementById('tabLive');
   const dualGrid = document.getElementById('dualGrid'), targetCard = document.getElementById('targetCard');
   const matchBar = document.getElementById('matchBar'), guideControls = document.getElementById('guideControls');
@@ -382,7 +383,6 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
     matchBar.classList.add('hidden'); guideControls.classList.add('hidden');
   });
 
-  // Real Mic
   const micBtn = document.getElementById('micBtn'), micBadge = document.getElementById('micBadge'), errBox = document.getElementById('errBox');
   function showErr(m) { errBox.textContent = m; errBox.classList.remove('hidden'); }
   function clearErr() { errBox.classList.add('hidden'); errBox.textContent = ''; }
@@ -403,13 +403,13 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
       const src = audioCtx.createMediaStreamSource(micStream);
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 2048;
-      analyser.smoothingTimeConstant = 0.62;
+      analyser.smoothingTimeConstant = 0.6;
       src.connect(analyser);
       freqBuf = new Float32Array(analyser.frequencyBinCount);
       timeBuf = new Float32Array(analyser.fftSize);
       micOn = true;
       micBtn.classList.add('on'); micBtn.textContent = '■ 마이크 끄기';
-      micBadge.textContent = '● 마이크 ON';
+      micBadge.textContent = '● 마이크 ON (8존)';
     } catch (e) {
       showErr(`마이크 권한 오류: ${e && e.message ? e.message : e}`);
     }
@@ -420,7 +420,7 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
     if (audioCtx) { audioCtx.close().catch(()=>{}); audioCtx = null; }
     analyser = null;
     micBtn.classList.remove('on'); micBtn.textContent = '🎙 실제 마이크 켜기';
-    micBadge.textContent = '실시간 마이크 준비';
+    micBadge.textContent = '흉성 제외 · 상부 집중';
     document.getElementById('mNote').textContent = '대기';
     document.getElementById('mZoneLbl').textContent = '소리 대기 중';
   }
@@ -462,11 +462,11 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
     const bars = 46, bw = (w - 14) / bars;
     for (let i = 0; i < bars; i++) {
       const t = i / (bars - 1);
-      const f = 80 * Math.pow(5200 / 80, t);
+      const f = 240 * Math.pow(5200 / 240, t);
       const bin = Math.min(dbArr.length - 1, Math.max(0, Math.round(f / (sr / (dbArr.length * 2)))));
       const norm = Math.max(0, Math.min(1, (dbArr[bin] + 92) / 68));
       const bh = Math.max(3, norm * (h - 10));
-      ctx.fillStyle = `hsl(${18 + t * 205}, 92%, 62%)`;
+      ctx.fillStyle = `hsl(${38 + t * 190}, 92%, 62%)`;
       ctx.fillRect(7 + i * bw, h - 5 - bh, bw - 2.5, bh);
     }
   }
@@ -479,8 +479,8 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
       const pulse = 1 + Math.sin(time * 4.2 + idx * 0.9 + phase) * (0.04 + v * 0.08);
       const el = document.getElementById(`${prefix}_c_${z.key}`);
       el.setAttribute('r', (z.r * (0.62 + v * 0.78) * pulse).toFixed(1));
-      el.setAttribute('opacity', Math.max(0.04, v * 0.92).toFixed(2));
-      const wt = Math.pow(v, 2.2);
+      el.setAttribute('opacity', Math.max(0.04, v * 0.94).toFixed(2));
+      const wt = Math.pow(v, 2.3);
       wx += z.cx * wt; wy += z.cy * wt; wsum += wt;
     });
     const ptr = document.getElementById(`${prefix}_ptr`);
@@ -506,37 +506,34 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 
       if (rms > 0.016) {
         activeSound = true;
-        // Sub-bands for 10 zones + front/back brightness tilt
-        const bLow     = band(freqBuf, sr, 80, 175);
-        const bChestUp = band(freqBuf, sr, 175, 275);
+        // High-pass focus (>=240Hz) — fundamental chest rumble ignored!
         const bHum     = band(freqBuf, sr, 240, 380);
-        const bLarynx  = band(freqBuf, sr, 360, 620);
-        const bPharynx = band(freqBuf, sr, 580, 950);
-        const bOralBk  = band(freqBuf, sr, 850, 1350);
-        const bOralFr  = band(freqBuf, sr, 1350, 2150);
-        const bMask    = band(freqBuf, sr, 2150, 3450);
-        const bCrown   = band(freqBuf, sr, 3300, 5000);
+        const bLarynx  = band(freqBuf, sr, 380, 620);
+        const bPharynx = band(freqBuf, sr, 600, 960);
+        const bOralBk  = band(freqBuf, sr, 900, 1450);
+        const bOralFr  = band(freqBuf, sr, 1450, 2250);
+        const bMask    = band(freqBuf, sr, 2250, 3550);
+        const bCrown   = band(freqBuf, sr, 3400, 5200);
 
-        const totalMidHi = Math.max(1e-5, bLarynx + bPharynx + bOralBk + bOralFr + bMask + bCrown);
-        const brightRatio = Math.min(1, (bOralFr + bMask * 1.4 + bCrown * 1.6) / totalMidHi); // 0=dark/back, 1=bright/forward
-        const nasalDip = Math.max(0, 1 - (bOralBk / Math.max(1e-5, bHum * 0.95)));
+        // Spectral tilt brightness boosted slightly so high harmonics stand out cleanly!
+        const total = Math.max(1e-5, bLarynx + bPharynx + bOralBk + bOralFr * 1.4 + bMask * 1.9 + bCrown * 2.2);
+        const bright = Math.min(1, (bOralFr * 1.3 + bMask * 1.9 + bCrown * 2.3) / total);
+        const nasalDip = Math.max(0, 1 - (bOralBk / Math.max(1e-5, bHum * 0.9)));
 
         const raw = {
-          chest_lower:  bLow * (hz > 0 && hz < 185 ? 1.25 : 0.85),
-          chest_upper:  bChestUp,
-          larynx:       bLarynx * (1.1 - brightRatio * 0.3),
-          pharynx:      bPharynx * (1.25 - brightRatio * 0.65),
-          palate_back:  bOralBk * (1.15 - brightRatio * 0.45),
-          palate_front: bOralFr * (0.7 + brightRatio * 0.7),
-          nasal_back:   bHum * (0.55 + nasalDip * 0.8) * (1.1 - brightRatio * 0.6),
-          nasal_front:  bHum * (0.45 + nasalDip * 0.85) * (0.4 + brightRatio * 1.05),
-          forehead:     bMask * (0.7 + brightRatio * 0.6),
-          crown:        bCrown * (hz > 360 ? 1.35 : 0.75)
+          larynx:       bLarynx * 0.9 * (1.1 - bright * 0.35),
+          pharynx:      bPharynx * 1.15 * (1.2 - bright * 0.65),
+          palate_back:  bOralBk * 1.35 * (1.15 - bright * 0.45),
+          palate_front: bOralFr * 1.75 * (0.7 + bright * 0.7),
+          nasal_back:   bHum * 0.85 * (0.5 + nasalDip * 0.8) * (1.15 - bright * 0.6),
+          nasal_front:  bHum * 0.85 * (0.4 + nasalDip * 0.85) * (0.45 + bright * 1.15),
+          forehead:     bMask * 2.4 * (0.75 + bright * 0.6),
+          crown:        bCrown * 2.8 * (hz > 320 ? 1.35 : 0.85)
         };
 
         const mx = Math.max(1e-5, ...Object.values(raw));
         ZONES.forEach(z => {
-          meGoal[z.key] = Math.max(5, Math.min(98, Math.round((raw[z.key] / mx) * 94)));
+          meGoal[z.key] = Math.max(5, Math.min(98, Math.round(Math.pow(raw[z.key] / mx, 0.85) * 95)));
         });
         document.getElementById('mNote').textContent = hz > 70 ? `${hzToNote(hz)} (${Math.round(hz)}Hz)` : '소리 감지';
       } else {
@@ -576,7 +573,7 @@ canvas#spec { width: 100%; height: 54px; display: block; border-radius: 10px; ba
 
     const ms = document.getElementById('matchScore');
     if (activeSound && mode === 'guide') {
-      const score = Math.max(0, Math.min(100, Math.round(100 - diffSum / 5.4)));
+      const score = Math.max(0, Math.min(100, Math.round(100 - diffSum / 4.4)));
       ms.textContent = `${score}%`;
       ms.style.color = score >= 80 ? '#5ef2b6' : score >= 60 ? '#ffbe3d' : '#ff6b4a';
     } else {
