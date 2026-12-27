@@ -1,0 +1,3879 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>3쿠션 시스템 노트 — 16종 3쿠션 시스템 시뮬레이터 | 여비랩</title>
+<meta name="description" content="파이브앤하프·플러스 투·시드·무회전 장장단(베이스 40)·로드리게스 등 공개 표준 3쿠션 시스템 16종을 당구대 시뮬레이션으로 5단계씩 익히는 무료 노트. 숫자를 바꾸면 궤적·1쿠션·3쿠션 목표와 당점·두께 가이드가 바로 다시 계산됩니다.">
+<meta name="keywords" content="3쿠션, 3쿠션 시스템, 파이브앤하프, 플러스 시스템, 플러스 투, 시드 시스템, 장장단, 베이스 40, 로드리게스 시스템, 옆돌리기, 앞돌리기, 뒤돌리기, 당구 시스템, 당구 시뮬레이터, 3쿠션 계산, 여비랩">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E161E">
+<link rel="canonical" href="https://yeobylab.com/billiard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여비랩 YeobyLab">
+<meta property="og:title" content="3쿠션 시스템 노트 — 16종 3쿠션 시스템 시뮬레이터 | 여비랩">
+<meta property="og:description" content="파이브앤하프·플러스 투·시드·무회전 장장단(베이스 40)·로드리게스 등 공개 표준 3쿠션 시스템 16종을 당구대 시뮬레이션으로 단계별로 익히는 무료 노트.">
+<meta property="og:url" content="https://yeobylab.com/billiard/">
+<meta property="og:image" content="https://yeobylab.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="여비랩 YeobyLab — 3쿠션 시스템 노트">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3쿠션 시스템 노트 — 16종 3쿠션 시스템 시뮬레이터 | 여비랩">
+<meta name="twitter:description" content="파이브앤하프·플러스 투·시드·무회전 장장단(베이스 40)·로드리게스 등 공개 표준 3쿠션 시스템 16종을 당구대 시뮬레이션으로 단계별로 익히는 무료 노트.">
+<meta name="twitter:image" content="https://yeobylab.com/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="google-adsense-account" content="ca-pub-3521026582414894">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3521026582414894" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "3쿠션 시스템 노트",
+  "url": "https://yeobylab.com/billiard/",
+  "description": "파이브앤하프·플러스 투·시드·무회전 장장단(베이스 40)·로드리게스 등 공개 표준 3쿠션 시스템 16종을 당구대 시뮬레이션으로 5단계씩 익히는 무료 노트.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko-KR",
+  "publisher": { "@type": "Organization", "name": "여비랩 YeobyLab", "url": "https://yeobylab.com/" }
+}
+</script>
+<style>
+/*
+ * Visual concept exploration:
+ * 1. Tournament carom table: Simonis tournament blue cloth (#165387 / #11416B), deep walnut wood rails (#2C1B12), brass/ivory diamond markers, glossy ivory/yellow/red carom balls, warm gold accents (#E6B85C).
+ * 2. Chalk-dusted chalkboard lesson sheet: slate green felt (#1E4D3B), cream chalk sketches, wooden ledge.
+ * 3. Technical drafting blueprint: navy grid, crisp white vectors, yellow callout dimensions.
+ *
+ * Chosen: Tournament carom table — immediately recognizable as a modern Korean international 3-cushion table, high contrast for cue/object balls and step-by-step guide lines, tactile and warm without clutter.
+ * Ground: deep billiard room walnut-charcoal (#0F1720) with tournament blue cloth (#16568A) as the hero stage.
+ * Fonts: Do Hyeon (display titles & big formula numbers), Pretendard (body), JetBrains Mono (numeric readouts & coordinates).
+ */
+
+:root {
+  --bg: #0E161E;
+  --surface: #16222E;
+  --surface-2: #1D2C3B;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.20);
+  --text: #F5F3EC;
+  --muted: #A6B8C9;
+  --gold: #ECC063;
+  --gold-dim: rgba(236, 192, 99, 0.16);
+  --felt: #16598E;
+  --felt-edge: #0F3E66;
+  --wood-1: #4A2E1E;
+  --wood-2: #2B190F;
+  --cue: #FAF7EE;
+  --yellow: #F2C94C;
+  --red: #E04B4B;
+  --accent-cyan: #67D5FF;
+  --ok: #4FD18B;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: calc(28px + var(--safe-b));
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.disp {
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(14, 22, 30, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-ball {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #EFEAD8 46%, #BDB6A3 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45), inset 0 -2px 4px rgba(0,0,0,0.22);
+  position: relative;
+}
+
+.brand-ball::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  top: 9px;
+  left: 16px;
+  opacity: 0.85;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pill-btn:active { transform: scale(0.96); }
+.pill-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* App Shell */
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 14px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Library Panel */
+.lib-panel {
+  min-width: 0;
+}
+
+.filter-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filter-strip::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+.chip:active { transform: scale(0.96); }
+.chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #16181A;
+}
+
+.lib-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 2px 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sys-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.sys-entry {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 66px;
+}
+
+.sys-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 10px 9px 12px;
+  text-align: left;
+  width: 100%;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, border-radius 0.15s ease;
+}
+
+.sys-item:active { transform: scale(0.99); }
+.sys-item.selected {
+  background: var(--surface-2);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(236, 192, 99, 0.28);
+}
+
+.sys-entry.open .sys-item.selected {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: rgba(236, 192, 99, 0.26);
+  box-shadow: none;
+}
+
+.sys-chevron {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-left: 2px;
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+.sys-entry.open .sys-chevron {
+  color: var(--gold);
+  transform: rotate(180deg);
+}
+
+.stage-panel.inline-stage {
+  background: #121D28;
+  border: 1px solid rgba(236, 192, 99, 0.62);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 9px 9px 11px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+
+.stage-dock.empty-dock {
+  display: none;
+}
+
+.sys-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sys-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sys-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sys-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(22, 89, 142, 0.45);
+  border: 1px solid rgba(103, 213, 255, 0.28);
+  color: #B7E7FF;
+}
+
+.sys-tag.done-tag {
+  background: rgba(79, 209, 139, 0.16);
+  border-color: rgba(79, 209, 139, 0.4);
+  color: var(--ok);
+}
+
+.sys-formula {
+  font-size: 0.82rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.sys-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.star-btn {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.30);
+  transition: transform 0.12s ease, color 0.15s ease, background 0.15s ease;
+}
+.star-btn:hover { background: rgba(255,255,255,0.06); }
+.star-btn:active { transform: scale(0.90); }
+.star-btn.on { color: var(--gold); }
+
+.empty-box {
+  padding: 28px 18px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Stage Panel */
+.stage-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-head-info {
+  min-width: 0;
+}
+
+.stage-title {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.stage-sub {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.stage-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-action {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.icon-action.on {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.icon-action.done-on {
+  background: rgba(79, 209, 139, 0.16);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+/* Formula Banner */
+.formula-card {
+  background: linear-gradient(135deg, #16334D 0%, #142636 100%);
+  border: 1px solid rgba(236, 192, 99, 0.30);
+  border-radius: 12px;
+  padding: 7px 12px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.formula-main {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 0;
+}
+
+.formula-live {
+  font-size: 0.82rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Billiard Table Frame */
+.table-wrap {
+  background: linear-gradient(160deg, var(--wood-1) 0%, var(--wood-2) 100%);
+  padding: 5px;
+  border-radius: 15px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+@media (min-width: 900px) {
+  .table-wrap {
+    padding: 8px;
+    border-radius: 18px;
+  }
+}
+
+.table-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  user-select: none;
+}
+
+/* Step Navigation Bar */
+.step-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-dots {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.step-dots::-webkit-scrollbar { display: none; }
+
+.step-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.step-pill .snum {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  display: grid;
+  place-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-pill.active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--text);
+}
+.step-pill.active .snum {
+  background: var(--gold);
+  color: #16181A;
+}
+
+.step-copy {
+  min-height: 0;
+}
+.step-copy-title {
+  margin: 0 0 2px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.3;
+}
+.step-copy-body {
+  margin: 0;
+  font-size: 0.79rem;
+  color: #E7EEF5;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.tbtn {
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tbtn:active { transform: scale(0.97); }
+.tbtn:disabled { opacity: 0.4; cursor: default; }
+
+.tbtn.primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #16181A;
+}
+
+.speed-seg {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+}
+
+.speed-seg button {
+  min-height: 32px;
+  padding: 0 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.speed-seg button.active {
+  background: rgba(236, 192, 99, 0.22);
+  color: var(--gold);
+}
+
+@media (min-width: 900px) {
+  .tbtn { min-height: 40px; padding: 0 12px; font-size: 0.82rem; }
+  .speed-seg button { min-height: 38px; padding: 0 9px; font-size: 0.76rem; }
+  .step-pill { min-height: 38px; font-size: 0.76rem; }
+  .preset-btn { font-size: 0.78rem; padding: 0 10px; }
+}
+
+/* Interactive Controls + Tip & Thickness Panel */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.panel-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.panel-title {
+  margin: 0 0 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 4px;
+  margin-bottom: 8px;
+}
+
+.preset-btn {
+  min-height: 30px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: #CFE0EF;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.preset-btn.active {
+  border-color: var(--accent-cyan);
+  background: rgba(103, 213, 255, 0.14);
+  color: #DDF4FF;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.slider-row:last-child { margin-bottom: 0; }
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.slider-label strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #16181A;
+  margin-top: -8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Combo chips for Ball System */
+.combo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.combo-btn {
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.combo-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Cue Tip + Thickness Visualizers */
+.viz-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.viz-card {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.viz-card svg {
+  width: 100%;
+  max-width: 118px;
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.viz-cap {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.viz-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Details & Tips List */
+.kv-list {
+  display: grid;
+  gap: 8px;
+}
+
+.kv-row {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.kv-row strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+}
+
+.warn-banner {
+  background: rgba(224, 75, 75, 0.14);
+  border: 1px solid rgba(224, 75, 75, 0.38);
+  color: #FFD7D7;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* Footer note */
+.note-footer {
+  max-width: 1240px;
+  margin: 18px auto 0;
+  padding: 12px 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* Wide desktop/tablet layout */
+@media (min-width: 900px) {
+  .shell {
+    grid-template-columns: 330px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 18px 20px 0;
+  }
+  .lib-panel {
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .lab-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  .sys-chevron { display: none; }
+  .sys-entry.open .sys-item.selected {
+    border-radius: 14px;
+    border-bottom-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(236, 192, 99, 0.28);
+  }
+  .stage-dock.empty-dock {
+    display: block;
+  }
+}
+
+/* Mobile quick scroll button back to simulator */
+.back-lib-btn {
+  display: inline-flex;
+}
+@media (min-width: 900px) {
+  .back-lib-btn { display: none; }
+}
+
+/* Web-only: slim home link bar above the app topbar */
+.site-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px 14px 0;
+  line-height: 1.3;
+}
+.site-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 0;
+}
+.site-bar a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="site-bar"><a href="https://yeobylab.com/" aria-label="여비랩 홈으로">← 여비랩</a></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-ball" aria-hidden="true"></div>
+    <h1 class="brand-title disp">3쿠션 시스템 노트</h1>
+  </div>
+  <div class="top-actions">
+    <button class="pill-btn" id="soundToggle" type="button" aria-pressed="false">🔇 타구음</button>
+    <button class="pill-btn" id="onlyFavTop" type="button" aria-pressed="false">⭐ 내 목록</button>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Left / Top: System Picker Library -->
+  <section class="lib-panel" aria-label="시스템 목록">
+    <div class="filter-strip" id="categoryStrip" role="tablist" aria-label="샷 유형 필터"></div>
+    <div class="lib-summary">
+      <span id="libCountText">표준 시스템 16개</span>
+      <span id="favCountText" class="mono">⭐ 0 · ✓ 0</span>
+    </div>
+    <div class="sys-list" id="sysList"></div>
+  </section>
+
+  <!-- Right (desktop) / Dock slot (mobile parks here when collapsed): Interactive Table Simulator -->
+  <div class="stage-dock" id="stageDock">
+  <section class="stage-panel" id="stageAnchor" aria-label="시뮬레이션 화면">
+    <div class="stage-head">
+      <div class="stage-head-info">
+        <h2 class="stage-title disp" id="stageTitle">파이브앤하프 시스템</h2>
+        <p class="stage-sub" id="stageSub">Five &amp; Half / Diamond System · 빈쿠션 · 뒤돌리기 · 옆돌리기</p>
+      </div>
+      <div class="stage-actions">
+        <button class="icon-action" id="stageFavBtn" type="button" aria-label="내 목록 토글">☆ 담기</button>
+        <button class="icon-action" id="stageDoneBtn" type="button" aria-label="학습 완료 토글">✓ 완료</button>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula-main" id="formulaMain">1쿠션 수 = 수구 수 − 3쿠션 수</div>
+      <div class="formula-live mono" id="formulaLive">50 − 20 = 30</div>
+    </div>
+
+    <div class="step-panel">
+      <div class="step-dots" id="stepDots" role="tablist" aria-label="법칙 순서"></div>
+      <div class="step-copy">
+        <h3 class="step-copy-title" id="stepTitle">1단계 · 목표 지점 정하기</h3>
+        <p class="step-copy-body" id="stepBody"></p>
+      </div>
+      <div class="transport">
+        <button class="tbtn nav" id="prevStepBtn" type="button">이전</button>
+        <button class="tbtn primary" id="playBtn" type="button">▶ 재생</button>
+        <button class="tbtn nav" id="nextStepBtn" type="button">다음</button>
+        <button class="tbtn reset" id="resetBtn" type="button" aria-label="처음으로">↺</button>
+        <div class="speed-seg" role="group" aria-label="재생 속도">
+          <button type="button" data-speed="0.6">느림</button>
+          <button type="button" data-speed="1" class="active">보통</button>
+          <button type="button" data-speed="1.5">빠름</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <svg id="tableSvg" class="table-svg" viewBox="0 0 840 492" role="img" aria-label="3쿠션 당구대 시뮬레이션"></svg>
+    </div>
+
+    <div class="lab-grid">
+      <div class="panel-box">
+        <h3 class="panel-title">
+          <span>숫자 바꿔 보기 (실시간 시뮬레이션)</span>
+          <span class="mono" id="rangeHint" style="color:var(--muted);font-size:0.74rem;"></span>
+        </h3>
+        <div class="preset-row" id="presetRow"></div>
+        <div id="sliderArea"></div>
+        <div id="comboArea"></div>
+        <div id="warnBox"></div>
+      </div>
+
+      <div class="panel-box">
+        <h3 class="panel-title"><span>당점 &amp; 두께 가이드</span></h3>
+        <div class="viz-pair">
+          <div class="viz-card">
+            <svg id="tipSvg" viewBox="0 0 120 120" aria-label="당점 위치"></svg>
+            <div class="viz-cap" id="tipCap">11시 상단 2팁</div>
+            <div class="viz-sub" id="tipSub">부드러운 3레일 세기</div>
+          </div>
+          <div class="viz-card">
+            <svg id="thickSvg" viewBox="0 0 120 120" aria-label="두께 가이드"></svg>
+            <div class="viz-cap" id="thickCap">빈쿠션</div>
+            <div class="viz-sub" id="thickSub">1쿠션 직접 겨냥</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3 class="panel-title"><span>실전 체크 &amp; 보정 포인트</span></h3>
+      <div class="kv-list" id="notesList"></div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="note-footer">
+  공개적으로 널리 알려진 국제·교과서식 3쿠션 표준 법칙(파이브앤하프, 하프/거울, 플러스·플러스 투, 15, 볼, 로드리게스, 더블레일, 투즐, 무회전 1·2뱅크·장장단·시드, 횡단샷, 두께·당점 기초)을 참고해 학습용으로 재구성했습니다. 특정 유튜브 채널이나 개인의 고유 용어·문구는 사용하지 않았습니다.<br>
+  당구대 위 궤적은 공식의 포인트 관계를 눈으로 익히기 위한 <strong>기하학적 근사 시뮬레이션</strong>이며, 실제 당구대에서는 천 상태, 쿠션 탄력, 습도, 스트로크 세기에 따라 도착 지점이 달라집니다. · <a href="https://yeobylab.com/" style="color:var(--gold);text-decoration:none;font-weight:600;">여비랩 홈 →</a>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---- Geometry constants (2:1 international carom table, 8x4 diamond grid) ----
+  // Generous 72px rail margins so large, bold numbers sit comfortably without crowding diamonds.
+  const VB_W = 840, VB_H = 492;
+  const X0 = 72, Y0 = 72, TW = 696, TH = 348;
+  const DX = TW / 8; // 87
+  const DY = TH / 4; // 87
+  const BR = 12;     // ball radius
+
+  const px = (gx) => X0 + gx * DX;
+  const py = (gy) => Y0 + gy * DY;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ---- Audio (optional, off by default for quiet late-night use) ----
+  let soundOn = false;
+  let audioCtx = null;
+  function playClick(freq = 900, dur = 0.045, gain = 0.14) {
+    if (!soundOn) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(gain, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur + 0.01);
+    } catch (_) {}
+  }
+
+  // ---- Persistence (individual keys per item, only written on tap) ----
+  const LS = {
+    get(k) {
+      try { return localStorage.getItem(k); } catch (_) { return null; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, v); } catch (_) {}
+    },
+    del(k) {
+      try { localStorage.removeItem(k); } catch (_) {}
+    }
+  };
+  const isFav = (id) => LS.get('billiard:fav:' + id) === '1';
+  const toggleFav = (id) => {
+    if (isFav(id)) LS.del('billiard:fav:' + id);
+    else LS.set('billiard:fav:' + id, '1');
+  };
+  const isDone = (id) => LS.get('billiard:done:' + id) === '1';
+  const toggleDone = (id) => {
+    if (isDone(id)) LS.del('billiard:done:' + id);
+    else LS.set('billiard:done:' + id, '1');
+  };
+
+  // ---- Coordinate helpers for Five & Half ----
+  // Standard table: cue departs bottom/right -> 1C on top long rail -> 2C left short rail -> 3C bottom long rail -> 4C right/top
+  function fnhOriginGrid(O) {
+    if (O <= 50) {
+      // Bottom rail: 10 at (0,4) -> 50 at (8,4), 5 per diamond
+      return { x: clamp((O - 10) / 5, 0, 8), y: 4, label: `${O}` };
+    }
+    if (O <= 70) {
+      // Right rail: 50 at (8,4), 60 at (8,3), 70 at (8,2)
+      return { x: 8, y: 4 - (O - 50) / 10, label: `${O}` };
+    }
+    // Above 70: 10 per half-diamond
+    return { x: 8, y: clamp(2 - (O - 70) / 20, 0.25, 2), label: `${O}` };
+  }
+
+  function fnhC1Grid(C1) {
+    // Top rail: 0..50 -> x 0..5 (10 per diamond), 50..90 -> x 5..7 (10 per half-diamond)
+    if (C1 <= 50) return { x: clamp(C1 / 10, 0, 5), y: 0 };
+    return { x: clamp(5 + (C1 - 50) / 20, 5, 7.8), y: 0 };
+  }
+
+  function fnhC3Grid(C3) {
+    // Bottom rail: 0..40 -> x 0..4 (10 per diamond), 40..80 -> x 4..6 (10 per half-diamond)
+    if (C3 <= 40) return { x: clamp(C3 / 10, 0, 4), y: 4 };
+    return { x: clamp(4 + (C3 - 40) / 20, 4, 7.5), y: 4 };
+  }
+
+  function fnh2CFromLine(pO, p1) {
+    // Project ray O -> C1, reflect vertically off top rail (y=0), intersect left short rail (x=0)
+    const dx = p1.x - pO.x;
+    const dy = p1.y - pO.y; // negative
+    if (Math.abs(dx) < 0.01 || dy >= 0) return { x: 0, y: 2.0 };
+    const t = -p1.x / dx;
+    const yHit = p1.y + (-dy) * t;
+    return { x: 0, y: clamp(yHit, 0.25, 3.85) };
+  }
+
+  // ---- Shared reflection helpers for every bank system ----
+  // Tip schedule: first 2 tips open the cushion slope by +0.125 each, extra tips +0.20 each
+  // (1팁 0.125 · 2팁 0.25 · 2.5팁 0.35 · 3팁 0.45). Negative = reverse spin (closes).
+  function spinGainForTips(tips) {
+    const t = Math.max(0, tips);
+    return t <= 2 ? t * 0.125 : 0.25 + (t - 2) * 0.20;
+  }
+
+  // First cushion point met by a ray leaving p in direction (vx, vy).
+  function firstWallHit(p, vx, vy) {
+    const EPS = 1e-6;
+    let best = Infinity, hit = null;
+    if (vx > EPS) { const t = (8 - p.x) / vx; if (t > 1e-4 && t < best) { best = t; hit = { x: 8, y: p.y + vy * t }; } }
+    if (vx < -EPS) { const t = (0 - p.x) / vx; if (t > 1e-4 && t < best) { best = t; hit = { x: 0, y: p.y + vy * t }; } }
+    if (vy > EPS) { const t = (4 - p.y) / vy; if (t > 1e-4 && t < best) { best = t; hit = { x: p.x + vx * t, y: 4 }; } }
+    if (vy < -EPS) { const t = (0 - p.y) / vy; if (t > 1e-4 && t < best) { best = t; hit = { x: p.x + vx * t, y: 0 }; } }
+    if (!hit) return { x: clamp(p.x, 0, 8), y: clamp(p.y, 0, 4) };
+    return { x: clamp(hit.x, 0, 8), y: clamp(hit.y, 0, 4) };
+  }
+
+  // Ray a -> b (b sits on a cushion): mirror the incoming vector off that cushion,
+  // add the spin gain to the cushion-parallel slope, then return where the reflected ray meets the next cushion.
+  function nextCushion(a, b, spinGain) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const onL = b.x <= 0.02, onR = b.x >= 7.98, onT = b.y <= 0.02, onB = b.y >= 3.98;
+    let vx = dx, vy = dy;
+    if (onT || onB) {
+      vy = -vy;
+      if (Math.abs(dx) > 1e-3 && Math.abs(dy) > 1e-3) {
+        const ratio = Math.max(0.05, Math.abs(dx / dy) + spinGain);
+        vx = Math.sign(dx) * ratio * Math.abs(vy);
+      }
+      if (onL || onR) vx = -vx; // corner: both cushions reverse the ray
+    } else if (onL || onR) {
+      vx = -vx;
+      if (Math.abs(dy) > 1e-3 && Math.abs(dx) > 1e-3) {
+        const ratio = Math.max(0.05, Math.abs(dy / dx) + spinGain);
+        vy = Math.sign(dy) * ratio * Math.abs(vx);
+      }
+    }
+    return firstWallHit(b, vx, vy);
+  }
+
+  // ---- Systems Catalog (standard, universally known, copyright-clean) ----
+  const CATEGORIES = [
+    { id: 'all', label: '전체' },
+    { id: 'fav', label: '⭐ 내 목록' },
+    { id: 'long', label: '빈쿠션·뒤돌리기' },
+    { id: 'front', label: '앞돌리기' },
+    { id: 'side', label: '옆돌리기' },
+    { id: 'reverse', label: '역회전·기초' }
+  ];
+
+  const SYSTEMS = [
+    {
+      id: 'five-and-half',
+      name: '파이브앤하프 시스템',
+      en: 'Five & Half / Diamond System',
+      categories: ['long', 'side'],
+      tag: '대표 공식',
+      formulaLabel: '1쿠션 수 = 수구 수 − 3쿠션 수',
+      shortFormula: '수구 − 3쿠션 = 1쿠션',
+      summary: '장→단→장 3쿠션의 가장 대표적인 기준선. 코너 50에서 30을 겨냥하면 3쿠션 20으로 옵니다.',
+      defaults: { O: 50, C3: 20 },
+      presets: [
+        { label: '기본선 50−20=30', vals: { O: 50, C3: 20 } },
+        { label: '짧은각 40−20=20', vals: { O: 40, C3: 20 } },
+        { label: '긴각 60−40=20', vals: { O: 60, C3: 40 } },
+        { label: '회전각 30−20=10', vals: { O: 30, C3: 20 } },
+        { label: '코너 70−30=40', vals: { O: 70, C3: 30 } }
+      ],
+      sliders: [
+        { key: 'O', label: '출발 수구 수', min: 20, max: 80, step: 5, unit: '' },
+        { key: 'C3', label: '목표 3쿠션 수', min: 10, max: 50, step: 5, unit: '' }
+      ],
+      notes: [
+        { title: '기본 기준선', text: '출발(수구 수)은 긴 쿠션 1포인트당 5, 짧은 쿠션 1포인트당 10(70 이상은 반 포인트당 10)입니다.' },
+        { title: '당점 변화(가변 회전)', text: '수구 수 30 이하·3쿠션 20 이하에서는 회전을 줄이고(1~1.5팁), 30~70 기본은 상단 2~2.5팁, 70 이상은 약 2.5~3팁을 기준으로 합니다.' },
+        { title: '4쿠션 보정', text: '수구 수 50 기준이 직사각형 대대에서 가장 잘 맞고, 50보다 작으면 4쿠션이 짧아지고 50보다 크면 길어집니다.' },
+        { title: '프레임 vs 레일 포인트', text: '1쿠션은 쿠션 위 흰 점(프레임 포인트)을 겨냥하고, 3쿠션은 공이 실제로 닿는 쿠션 날(레일)로 읽습니다.' }
+      ],
+      compute(v) {
+        const O = v.O;
+        const C3 = v.C3;
+        const C1 = O - C3;
+        const warn = C1 < 0 ? '1쿠션 값이 0 미만입니다. 출발 수를 높이거나 3쿠션 목표를 줄여 보세요.' :
+                     C1 > 65 ? '1쿠션이 65를 넘어 각도가 매우 큽니다. 실제 샷에서는 짧아지기 쉽습니다.' :
+                     O < 40 ? '출발 40 미만: 4쿠션으로 갈수록 0.5~1포인트 짧게 떨어집니다.' :
+                     O > 60 ? '출발 60 초과: 4쿠션으로 갈수록 조금 길게 늘어지기 쉽습니다.' : '';
+
+        const pO = fnhOriginGrid(O);
+        const p1 = fnhC1Grid(Math.max(0, C1));
+        const p2 = fnh2CFromLine(pO, p1);
+        const p3 = fnhC3Grid(C3);
+
+        // Dynamic tips heuristic matching textbook
+        let tipX = 0.42, tipY = -0.35, tipLabel = '우상단 2팁', tipSub = '중간 3레일 속도', tipCount = 2;
+        if (O <= 30 || C3 <= 10) {
+          tipX = 0.24; tipY = -0.22; tipLabel = '우상단 1팁'; tipSub = '부드럽게 밀어 치기'; tipCount = 1;
+        } else if (O >= 70 && C3 >= 30) {
+          tipX = 0.62; tipY = -0.25; tipLabel = '우상단 3팁'; tipSub = '맥시멈 가까운 회전'; tipCount = 3;
+        } else if (C3 <= 20 && O >= 30 && O <= 70) {
+          tipX = 0.44; tipY = -0.34; tipLabel = '우상단 2팁'; tipSub = '일정한 팔로우스루'; tipCount = 2;
+        } else {
+          tipX = 0.56; tipY = -0.28; tipLabel = '우상단 2.5팁'; tipSub = '자연스러운 3레일'; tipCount = 2.5;
+        }
+
+        // 3C(p3)에서의 반사: 들어온 기울기 I_in = dx/|dy| 에 당점 보정을 더해 R_out = I_in + spinGain,
+        // 그 직선이 실제로 만나는 쿠션(위쪽 장쿠션 y=0 또는 오른쪽 단쿠션 x=8)을 p4로 잡는다.
+        const spinGain = spinGainForTips(tipCount);
+        const p4 = nextCushion(p2, p3, spinGain);
+
+        // 빨간 공(2적구)은 3C → 4C 라인 위, 3C에서 65% 지점
+        const targetPos = { x: p3.x + (p4.x - p3.x) * 0.65, y: p3.y + (p4.y - p3.y) * 0.65 };
+
+        // 수구가 빨간 공에 맞닿는 지점(애니메이션 종료점): 빨간 공 중심에서 공 반지름 2배(0.276칸) 앞
+        const legLen = Math.hypot(p4.x - p3.x, p4.y - p3.y) || 1;
+        const contactFrac = Math.max(0.08, 0.65 - 0.276 / legLen);
+        const contactPos = { x: p3.x + (p4.x - p3.x) * contactFrac, y: p3.y + (p4.y - p3.y) * contactFrac };
+        const landText = p4.y < 0.05
+          ? `위쪽 장쿠션 ${p4.x.toFixed(1)} 다이아몬드`
+          : `오른쪽 단쿠션 ${p4.y.toFixed(1)} 지점`;
+
+        // Markers shown around table
+        const markers = [
+          // Origin bottom rail numbers
+          { x: 0, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '30', role: 'O' },
+          { x: 6, y: 4, pos: 'bot', text: '40', role: 'O' },
+          { x: 8, y: 4, pos: 'bot', text: '50', role: 'O' },
+          { x: 8, y: 3, pos: 'right', text: '60', role: 'O' },
+          { x: 8, y: 2, pos: 'right', text: '70', role: 'O' },
+          { x: 8, y: 1, pos: 'right', text: '90', role: 'O' },
+          // 1C top rail
+          { x: 1, y: 0, pos: 'top', text: '10', role: 'C1' },
+          { x: 2, y: 0, pos: 'top', text: '20', role: 'C1' },
+          { x: 3, y: 0, pos: 'top', text: '30', role: 'C1' },
+          { x: 4, y: 0, pos: 'top', text: '40', role: 'C1' },
+          { x: 5, y: 0, pos: 'top', text: '50', role: 'C1' },
+          { x: 6, y: 0, pos: 'top', text: '70', role: 'C1' },
+          // 3C bottom rail inside cushion edge
+          { x: 1, y: 4, pos: 'inbot', text: '10', role: 'C3' },
+          { x: 2, y: 4, pos: 'inbot', text: '20', role: 'C3' },
+          { x: 3, y: 4, pos: 'inbot', text: '30', role: 'C3' },
+          { x: 4, y: 4, pos: 'inbot', text: '40', role: 'C3' },
+          { x: 4.5, y: 4, pos: 'inbot', text: '50', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 목표와 3쿠션 지점 정하기',
+            body: `제2목적구(빨간 공)로 이어지는 3쿠션 레일 지점을 먼저 읽습니다. 지금 배치는 3쿠션 수 ${C3}입니다.`
+          },
+          {
+            title: '2단계 · 내 공 출발 수(수구 수) 읽기',
+            body: `내 공(흰 공)에서 뻗은 기준선의 포인트 숫자를 확인합니다. 긴 쿠션은 칸당 5, 짧은 쿠션은 10씩 늘어 출발 수는 ${O}입니다.`
+          },
+          {
+            title: '3단계 · 공식으로 1쿠션 계산',
+            body: `수구 수(${O}) − 3쿠션 수(${C3}) = 1쿠션 수 ${C1}. 위쪽 장쿠션의 ${Math.max(0, C1)} 포인트를 겨냥점으로 잡습니다.`
+          },
+          {
+            title: '4단계 · 당점과 세기 맞추기',
+            body: `출발·목표 구간에 맞춰 ${tipLabel}을 주고, 끊어 치지 말고 부드러운 3레일 팔로우스루로 준비합니다.`
+          },
+          {
+            title: '5단계 · 샷 실행! 궤적 확인',
+            body: `1쿠션(${Math.max(0, C1)}) → 2쿠션 → 3쿠션(${C3})을 돌아 빨간 공(4쿠션 라인)으로 들어갑니다. 4쿠션 선은 ${landText} 부근으로 향합니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${O} − ${C3} = ${C1}`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          animPath: [pO, p1, p2, p3, contactPos],
+          cue: pO,
+          obj1: null,
+          obj2: targetPos,
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${C1}`,
+          c3Label: `${C3}`,
+          oLabel: `${O}`,
+          markers,
+          steps,
+          tip: { x: tipX, y: tipY, label: tipLabel, sub: tipSub },
+          thick: { mode: 'bank', label: '빈쿠션 (직접 겨냥)', sub: `1쿠션 ${Math.max(0, C1)} 포인트` }
+        };
+      }
+    },
+
+    {
+      id: 'half-system',
+      name: '하프·거울 시스템',
+      en: 'Half / Mirror System',
+      categories: ['long', 'side'],
+      tag: '입문 필수',
+      formulaLabel: '1쿠션 수 = 출발 수 ÷ 2 (무회전 기준)',
+      shortFormula: '출발 ÷ 2 = 1쿠션',
+      summary: '무회전으로 출발 포인트의 절반을 치면 코너를 돌아 맞은편 대칭 포인트로 옵니다. 팁을 더하면 길어집니다.',
+      defaults: { O: 40, tips: 0 },
+      presets: [
+        { label: '기본 40→20 (무회전)', vals: { O: 40, tips: 0 } },
+        { label: '짧은 20→10 (무회전)', vals: { O: 20, tips: 0 } },
+        { label: '긴각 60→30 (보정 확인)', vals: { O: 60, tips: 0 } },
+        { label: '40→20 + 2팁 연장', vals: { O: 40, tips: 2 } }
+      ],
+      sliders: [
+        { key: 'O', label: '출발 포인트', min: 10, max: 80, step: 10, unit: '' },
+        { key: 'tips', label: '순회전 팁 수', min: 0, max: 3, step: 1, unit: '팁' }
+      ],
+      notes: [
+        { title: '거울 원리의 직관', text: '무회전(0팁)으로 출발 포인트의 절반을 맞추면 왼쪽 코너를 돌아 반대편 장쿠션의 출발점 대칭 위치로 향합니다.' },
+        { title: '40 초과 시 짧아지는 보정', text: '경험적으로 40까지는 대칭대로 잘 가지만, 40을 넘으면 10마다 약 5포인트씩 짧아집니다(50→45, 60→50, 70→55, 80→60).' },
+        { title: '회전 1팁당 반 칸 연장', text: '3쿠션 기준으로 순회전 1팁당 약 반 칸(5포인트), 2팁은 1칸(10포인트), 3팁은 1.5칸 정도 길어집니다.' }
+      ],
+      compute(v) {
+        const O = v.O;
+        const tips = v.tips;
+        const C1 = O / 2;
+        const baseDest = O <= 40 ? O : 40 + (O - 40) * 0.5;
+        const finalDest = clamp(baseDest + tips * 5, 5, 80);
+
+        const pO = { x: O / 10, y: 4 };
+        const p1 = { x: C1 / 10, y: 0 };
+        const p2 = { x: 0, y: 3.92 }; // around bottom-left corner
+        const p3Base = { x: baseDest / 10, y: 0 };
+        const p3 = { x: finalDest / 10, y: 0 };
+
+        // Real 3rd cushion rebounds off left rail corner area to opposite top rail
+        const path = [pO, p1, p2, p3];
+        const refPath = tips > 0 ? [pO, p1, p2, p3Base] : null;
+
+        const warn = O > 40 ? `출발 ${O}는 40을 넘어 무회전 기준 약 ${baseDest}로 짧아집니다(보정 적용).` : '';
+        const markers = [];
+        for (let i = 1; i <= 8; i++) {
+          markers.push({ x: i, y: 4, pos: 'bot', text: `${i * 10}`, role: 'O' });
+          markers.push({ x: i, y: 0, pos: 'top', text: `${i * 10}`, role: 'C3' });
+        }
+
+        const steps = [
+          {
+            title: '1단계 · 무회전 대칭점 확인',
+            body: `출발 ${O}에서 무회전으로 치면 반대편 장쿠션의 약 ${baseDest} 지점으로 돌아오는 것이 기본 기준선입니다.`
+          },
+          {
+            title: '2단계 · 출발 포인트 읽기',
+            body: `아래쪽 장쿠션에서 왼쪽 코너를 0으로 세어, 내 공 위치는 ${O} 포인트입니다.`
+          },
+          {
+            title: '3단계 · 절반 나누기 (÷ 2)',
+            body: `${O} ÷ 2 = ${C1}. 위쪽 장쿠션의 ${C1} 포인트를 1쿠션 목표로 잡습니다.`
+          },
+          {
+            title: '4단계 · 당점 조절',
+            body: tips === 0
+              ? '좌우 회전을 뺀 중단 무회전(0팁)으로 담백하게 굴립니다.'
+              : `순회전 ${tips}팁을 더해 무회전 기준(${baseDest})보다 약 ${tips * 5}포인트 길게(${finalDest}) 보냅니다.`
+          },
+          {
+            title: '5단계 · 샷 실행! 코너 대칭 복귀',
+            body: `1쿠션(${C1})을 맞고 코너를 돌아 ${tips > 0 ? `점선(무회전 ${baseDest})보다 열린 ${finalDest}` : `${finalDest}`} 부근으로 향합니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${O} ÷ 2 = ${C1}  (도착 ≈ ${finalDest})`,
+          warn,
+          path,
+          refPath,
+          cue: pO,
+          obj1: null,
+          obj2: { x: finalDest / 10, y: 0.25 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${C1}`,
+          c3Label: `${finalDest}`,
+          oLabel: `${O}`,
+          markers,
+          steps,
+          tip: {
+            x: tips * 0.22,
+            y: -0.05,
+            label: tips === 0 ? '중단 무회전 (0팁)' : `우중단 ${tips}팁`,
+            sub: tips === 0 ? '회전 없이 부드럽게' : `반 칸씩 × ${tips} 연장`
+          },
+          thick: { mode: 'bank', label: '빈쿠션 (대칭 반사)', sub: `1쿠션 ${C1} 포인트` }
+        };
+      }
+    },
+
+    {
+      id: 'plus-system',
+      name: '플러스 시스템',
+      en: 'Plus System (Short-Long-Long)',
+      categories: ['front'],
+      tag: '앞돌리기 핵심',
+      formulaLabel: '3쿠션 수 = 수구 수 + 1쿠션 수',
+      shortFormula: '수구 + 1쿠션 = 3쿠션',
+      summary: '단→장→장으로 짧게 돌아오는 대표적인 앞돌리기·빈쿠션 공식. 상단 2팁 고정으로 더하기만 하면 됩니다.',
+      defaults: { O: 20, C3: 50 },
+      presets: [
+        { label: '20 + 30 = 50', vals: { O: 20, C3: 50 } },
+        { label: '20 + 20 = 40', vals: { O: 20, C3: 40 } },
+        { label: '30 + 30 = 60', vals: { O: 30, C3: 60 } },
+        { label: '30 + 40 = 70', vals: { O: 30, C3: 70 } }
+      ],
+      sliders: [
+        { key: 'O', label: '출발 수구 수', min: 10, max: 50, step: 10, unit: '' },
+        { key: 'C3', label: '목표 3쿠션 수', min: 40, max: 80, step: 10, unit: '' }
+      ],
+      notes: [
+        { title: '1쿠션 눈금 주의', text: '왼쪽 단쿠션은 코너에서 반 칸이 20, 첫 포인트가 30, 한 칸 반이 40입니다. 코너 자체를 0으로 계산하면 오차가 커집니다.' },
+        { title: '고정 회전: 상단 2팁', text: '출발 방향의 순회전(우상단 2팁 / 약 1시 30분)으로 2.5~3레일 속도를 유지하는 고정 회전 시스템입니다.' },
+        { title: '4쿠션 확장', text: '3쿠션 수의 2배 근처(예: 40 → 반대편 80)로 이어지는 흐름을 알면 대회전 응용에도 편합니다.' },
+        { title: '플러스투 평행이동 보정', text: '출발 위치가 기준선에서 안팎으로 옮겨 가면, 같은 출발→1쿠션 기울기를 평행하게 유지해 옮긴 뒤 도착 지점을 다시 읽는 방식이 실전에서 빠릅니다.' }
+      ],
+      compute(v) {
+        const O = v.O;
+        const C3 = v.C3;
+        const C1 = C3 - O;
+        const warn = C1 < 20 ? '1쿠션이 20 미만(코너 근처)이라 회전 변화가 큽니다. 더 짧은 구간이면 「15 시스템」을 써 보세요.' :
+                     C1 > 50 ? '1쿠션이 50을 넘어 테이블 안쪽이 깊어집니다. 출발 수를 높이거나 목표를 조정해 보세요.' : '';
+
+        const pO = { x: O / 10, y: 4 };
+        // Map C1: 20 -> y=0.5, 30 -> y=1.0, 40 -> y=1.5, 50 -> y=2.0 (linear 0.05 per unit)
+        const c1y = clamp((C1 - 10) * 0.05, 0.25, 2.5);
+        const p1 = { x: 0, y: c1y };
+
+        // Geometric bounce off left rail -> top rail -> down with running English
+        const dx = p1.x - pO.x; // negative
+        const dy = p1.y - pO.y; // negative
+        const tTop = -p1.y / dy;
+        const x2 = clamp(p1.x + (-dx) * tTop, 0.15, 3.8);
+        const p2 = { x: x2, y: 0 };
+        const p3 = { x: clamp(C3 / 10, 0.5, 8), y: 4 };
+        // 3C 반사: 고정 2팁 → 들어온 기울기 +0.25 열린 직선이 실제로 만나는 쿠션
+        const p4 = nextCushion(p2, p3, spinGainForTips(2));
+
+        const markers = [
+          { x: 0, y: 0.5, pos: 'left', text: '20', role: 'C1' },
+          { x: 0, y: 1.0, pos: 'left', text: '30', role: 'C1' },
+          { x: 0, y: 1.5, pos: 'left', text: '40', role: 'C1' },
+          { x: 0, y: 2.0, pos: 'left', text: '50', role: 'C1' },
+          { x: 1, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '30', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '40', role: 'O' },
+          { x: 5, y: 4, pos: 'bot', text: '50', role: 'O' },
+          { x: 6, y: 4, pos: 'bot', text: '60', role: 'O' },
+          { x: 7, y: 4, pos: 'bot', text: '70', role: 'O' },
+          { x: 4, y: 4, pos: 'inbot', text: '40', role: 'C3' },
+          { x: 5, y: 4, pos: 'inbot', text: '50', role: 'C3' },
+          { x: 6, y: 4, pos: 'inbot', text: '60', role: 'C3' },
+          { x: 7, y: 4, pos: 'inbot', text: '70', role: 'C3' },
+          { x: 8, y: 4, pos: 'inbot', text: '80', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 3쿠션 도착 수 정하기',
+            body: `단→장→장으로 돌아 내려올 아래 장쿠션의 3쿠션 목표 지점을 찾습니다. 지금은 ${C3}입니다.`
+          },
+          {
+            title: '2단계 · 출발 수구 수 읽기',
+            body: `왼쪽 코너부터 1칸당 10씩 세어 현재 출발 수구 수는 ${O}입니다.`
+          },
+          {
+            title: '3단계 · 빼기로 1쿠션 단쿠션 찾기',
+            body: `3쿠션(${C3}) − 수구(${O}) = 1쿠션 ${C1}. 왼쪽 단쿠션에서 반 칸=20, 1칸=30, 1.5칸=40 눈금으로 맞춥니다.`
+          },
+          {
+            title: '4단계 · 상단 2팁 고정 세팅',
+            body: '1시 30분(우상단) 2팁을 고정하고 2.5~3레일 정도의 편안한 세기로 샷을 준비합니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 단→장→장 궤적',
+            body: `단쿠션(${C1}) → 상단 장쿠션 → 하단 3쿠션(${C3})으로 돌아오며 득점 라인을 형성합니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${O} + ${C1} = ${C3}`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          cue: pO,
+          obj1: null,
+          obj2: { x: p3.x, y: 3.65 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${C1}`,
+          c3Label: `${C3}`,
+          oLabel: `${O}`,
+          markers,
+          steps,
+          tip: { x: 0.45, y: -0.45, label: '우상단 2팁 (1시 30분)', sub: '고정 회전 · 2.5~3레일' },
+          thick: { mode: 'bank', label: '빈쿠션 · 얇은 볼퍼스트', sub: `단쿠션 ${C1} 겨냥` }
+        };
+      }
+    },
+
+    {
+      id: 'plus-two',
+      name: '플러스 투 시스템',
+      en: 'Plus Two · 구간별 앞돌리기',
+      categories: ['front'],
+      tag: '구간별 공식',
+      formulaLabel: '1쿠션 수 = 3쿠션 도착 수 − 출발 수 (정상 구간)',
+      shortFormula: '도착 − 출발 = 1쿠션',
+      summary: '플러스 계열을 출발 구간(정상·짧은·긴)으로 나눠 첫 단쿠션을 찾습니다. 정상 구간은 70−30=40, 우상단 2:30 3팁.',
+      defaults: { S: 30, D: 70 },
+      presets: [
+        { label: '정상 70−30=40', vals: { S: 30, D: 70 } },
+        { label: '정상 60−40=20', vals: { S: 40, D: 60 } },
+        { label: '짧은 5→30 = 5', vals: { S: 5, D: 30 } },
+        { label: '긴 70→70 = 5', vals: { S: 70, D: 70 } }
+      ],
+      sliders: [
+        { key: 'S', label: '출발 수구 수 S (정상 20~60)', min: 5, max: 80, step: 5, unit: '' },
+        { key: 'D', label: '3쿠션 도착 수 D', min: 20, max: 80, step: 10, unit: '' }
+      ],
+      notes: [
+        { title: '구간 구분', text: '출발 수 20~60은 정상 구간(A = D − S), 20 미만은 짧은 구간(A = D − S − 20), 60 초과는 긴 구간(60 기준점에서 (S−60)÷2만큼 짧아진 도착 기준)입니다.' },
+        { title: '짧은 구간 공식', text: '수구 수가 20 미만이면 1쿠션 수가 수구 위치에 따라 달라집니다. 예: 출발 5·도착 30 → 30 − 5 − 20 = 5, 출발 15·도착 35 → 0(코너). 구간이 바뀌면 정상 구간 식을 그대로 쓰지 않습니다.' },
+        { title: '긴 구간 보정', text: '출발 60을 기준점으로 삼아 60보다 길면 (S−60)÷2만큼 도착 기준이 짧아집니다. 예: 출발 70이면 코너(1쿠션 0) 도착이 75가 아니라 65입니다.' },
+        { title: '1쿠션 눈금', text: '왼쪽 단쿠션은 코너 0, 반 칸 20, 한 칸 30, 한 칸 반 40, 두 칸 50 … 반 칸마다 10씩 커집니다. 코너 근처(20 미만)는 오차가 큽니다.' },
+        { title: '당점 · 플러스와 차이', text: '우상단 2시 30분(중상단) 3팁으로 부드럽게 밉니다. 플러스와 같은 뺄셈 계열이지만 구간별 눈금과 3팁 당점이 달라 짧은 각·빗겨치기에 씁니다.' }
+      ],
+      compute(v) {
+        const S = clamp(v.S, 5, 80);
+        const D = clamp(v.D, 20, 80);
+        let A, zone;
+        if (S < 20) { zone = '짧은 구역'; A = D - S - 20; }
+        else if (S <= 60) { zone = '정상 구역'; A = D - S; }
+        else { zone = '긴 구역'; A = D - (60 + (S - 60) / 2); }
+        const Araw = A;
+        A = Math.round(A * 10) / 10;
+        const longBase = 60 + (S - 60) / 2;
+
+        const warnParts = [];
+        if (Araw < 0) warnParts.push(`계산된 1쿠션 수가 ${A}로 0 미만(코너보다 위)입니다. 출발 수를 낮추거나 도착 수를 높여 보세요.`);
+        else if (A > 55) warnParts.push('1쿠션 수가 55를 넘어 단쿠션 안쪽이 깊습니다. 각이 커져 회전 변화가 큽니다.');
+        if (zone === '짧은 구역') warnParts.push('짧은 구역(출발 20 미만): 1쿠션 눈금이 수구 위치에 따라 달라지고 미끄러짐이 커 보정이 필요합니다.');
+        if (zone === '긴 구역') warnParts.push(`긴 구역(출발 60 초과): 60 기준점에서 (${S}−60)÷2 = ${(S - 60) / 2}만큼 짧아진 도착 기준 ${longBase}을 적용했습니다.`);
+        const warn = warnParts.join(' ');
+
+        const pO = { x: clamp(S / 10, 0.4, 7.8), y: 4 };
+        // 1C 눈금: 0=코너, 20=반 칸, 30=1칸 … (20 미만은 코너~반 칸 사이로 선형)
+        const aClamped = clamp(A, 0, 90);
+        const c1y = aClamped <= 20
+          ? clamp(0.05 + (aClamped / 20) * 0.45, 0.05, 0.5)
+          : clamp(0.5 + (aClamped - 20) * 0.05, 0.5, 3.95);
+        const p1 = { x: 0, y: c1y };
+        // 단쿠션 반사 → 위 장쿠션
+        const dx = p1.x - pO.x;
+        const dy = p1.y - pO.y;
+        const tTop = Math.abs(dy) > 1e-4 ? (-p1.y / dy) : 0.5;
+        const x2 = clamp(p1.x + (-dx) * tTop, 0.05, 7.9);
+        const p2 = { x: x2, y: 0 };
+        const p3 = { x: clamp(D / 10, 1.5, 8), y: 4 };
+        // 3C 반사: 우상단 3팁 → 들어온 기울기 +0.45 열린 직선이 만나는 쿠션
+        const p4 = nextCushion(p2, p3, spinGainForTips(3));
+
+        // 빨간 공(2적구)은 3C → 4C 라인 위, 3C에서 65% 지점. 수구는 빨간 공에 닿는 지점에서 멈춥니다.
+        const targetPos = { x: p3.x + (p4.x - p3.x) * 0.65, y: p3.y + (p4.y - p3.y) * 0.65 };
+        const legLen = Math.hypot(p4.x - p3.x, p4.y - p3.y) || 1;
+        const contactFrac = Math.max(0.08, 0.65 - 0.276 / legLen);
+        const contactPos = { x: p3.x + (p4.x - p3.x) * contactFrac, y: p3.y + (p4.y - p3.y) * contactFrac };
+
+        const markers = [
+          { x: 0, y: 0.5, pos: 'left', text: '20', role: 'C1' },
+          { x: 0, y: 1.0, pos: 'left', text: '30', role: 'C1' },
+          { x: 0, y: 1.5, pos: 'left', text: '40', role: 'C1' },
+          { x: 0, y: 2.0, pos: 'left', text: '50', role: 'C1' },
+          { x: 0, y: 2.5, pos: 'left', text: '60', role: 'C1' },
+          { x: 3, y: 4, pos: 'bot', text: '30', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '40', role: 'O' },
+          { x: 5, y: 4, pos: 'bot', text: '50', role: 'O' },
+          { x: 6, y: 4, pos: 'bot', text: '60', role: 'O' },
+          { x: 7, y: 4, pos: 'bot', text: '70', role: 'O' },
+          { x: 8, y: 4, pos: 'bot', text: '80', role: 'O' },
+          { x: 2, y: 4, pos: 'inbot', text: '20', role: 'C3' },
+          { x: 3, y: 4, pos: 'inbot', text: '30', role: 'C3' },
+          { x: 4, y: 4, pos: 'inbot', text: '40', role: 'C3' },
+          { x: 5, y: 4, pos: 'inbot', text: '50', role: 'C3' },
+          { x: 6, y: 4, pos: 'inbot', text: '60', role: 'C3' },
+          { x: 7, y: 4, pos: 'inbot', text: '70', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 3쿠션 도착 수 D 정하기',
+            body: `아래 장쿠션에서 왼쪽 코너 0부터 한 칸에 10씩 세어 3쿠션 도착 수 ${D}를 정합니다.`
+          },
+          {
+            title: '2단계 · 출발 수구 수 S 읽기',
+            body: `아래 장쿠션의 출발 수구 수는 ${S}입니다. 지금은 ${zone}입니다(정상 20~60 · 짧은 20 미만 · 긴 60 초과).`
+          },
+          {
+            title: '3단계 · 구간에 맞는 빼기 계산',
+            body: zone === '정상 구역'
+              ? `${D} − ${S} = ${A}. 왼쪽 단쿠션의 반 칸=20, 한 칸=30, 한 칸 반=40 눈금으로 ${Math.max(0, A)}를 겨냥합니다.`
+              : zone === '짧은 구역'
+                ? `짧은 구역은 ${D} − ${S} − 20 = ${A}. 보정 20을 더 빼서 왼쪽 단쿠션 ${Math.max(0, A)} 지점을 겨냥합니다.`
+                : `긴 구역은 60 기준점에서 (${S}−60)÷2 = ${(S - 60) / 2}만큼 짧아진 도착 기준 ${longBase}을 씁니다. ${D} − ${longBase} = ${A}.`
+          },
+          {
+            title: '4단계 · 우상단 2:30 · 3팁 당점',
+            body: '중상단(우상단 2시 30분) 3팁을 주고 부드럽게 밉니다. 구간과 테이블 상태에 따라 회전량은 조금 조절합니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 단→장→장 궤적',
+            body: `왼쪽 단쿠션 ${Math.max(0, A)} → 위 장쿠션 → 아래 3쿠션 ${D} → 4쿠션 반사까지 이어집니다.`
+          }
+        ];
+
+        return {
+          formulaText: zone === '정상 구역' ? `${D} − ${S} = ${A}`
+            : zone === '짧은 구역' ? `${D} − ${S} − 20 = ${A}`
+            : `${D} − ${longBase} = ${A}`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          animPath: [pO, p1, p2, p3, contactPos],
+          cue: pO,
+          obj1: null,
+          obj2: targetPos,
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${A}`,
+          c3Label: `${D}`,
+          oLabel: `${S}`,
+          markers,
+          steps,
+          tip: { x: 0.5, y: -0.42, label: '우상단 2:30 · 3팁', sub: '구간별 플러스 투 기준' },
+          thick: { mode: 'bank', label: '빈쿠션 · 얇은 볼퍼스트', sub: `단쿠션 ${Math.max(0, A)} 겨냥` }
+        };
+      }
+    },
+
+    {
+      id: 'system-15',
+      name: '15 시스템 (짧은 플러스)',
+      en: '15 System (Short Plus)',
+      categories: ['front'],
+      tag: '짧은 구간',
+      formulaLabel: '3쿠션 수 − 15 = 출발 수 + 1쿠션 수',
+      shortFormula: '도착 − 15 = 출발 + 1쿠션',
+      summary: '출발과 도착이 모두 40 이내의 짧은 단→장→장 배치에 특화된 공식. 3팁 기준으로 계산이 매우 빠릅니다.',
+      defaults: { O: 10, C3: 35 },
+      presets: [
+        { label: '10+10 = 35−15', vals: { O: 10, C3: 35 } },
+        { label: '20+0 = 35−15', vals: { O: 20, C3: 35 } },
+        { label: '10+5 = 30−15', vals: { O: 10, C3: 30 } },
+        { label: '15+10 = 40−15', vals: { O: 15, C3: 40 } }
+      ],
+      sliders: [
+        { key: 'O', label: '출발 수구 수 (0~30)', min: 0, max: 30, step: 5, unit: '' },
+        { key: 'C3', label: '목표 3쿠션 (20~40)', min: 20, max: 40, step: 5, unit: '' }
+      ],
+      notes: [
+        { title: '적용 범위가 생명', text: '출발 지점과 3쿠션 도착 지점이 모두 40 포인트 안에 있을 때 정확도가 높습니다. 그 이상이면 플러스 시스템을 씁니다.' },
+        { title: '쉬운 1쿠션 눈금', text: '코너가 0, 첫 번째 포인트가 10, 두 번째 포인트가 20이라 플러스 시스템보다 직관적입니다.' },
+        { title: '당점 기준', text: '순회전 3팁(맥시멈에 가까운 2시~2시 30분 방향)을 기본으로 사용합니다.' }
+      ],
+      compute(v) {
+        const O = v.O;
+        const C3 = v.C3;
+        const C1 = (C3 - 15) - O;
+        const warn = C1 < 0 ? '계산된 1쿠션이 0 미만입니다. 출발 수를 줄이거나 도착을 높여 보세요.' :
+                     C1 > 25 ? '짧은 구간 범위를 벗어났습니다. 「플러스 시스템」을 권장합니다.' : '';
+
+        const pO = { x: clamp(O / 10, 0.25, 3), y: 4 };
+        const p1 = { x: 0, y: clamp(C1 / 10, 0.08, 2.5) };
+        const dx = p1.x - pO.x;
+        const dy = p1.y - pO.y;
+        const tTop = -p1.y / dy;
+        const x2 = clamp(p1.x + (-dx) * tTop, 0.08, 2.6);
+        const p2 = { x: x2, y: 0 };
+        const p3 = { x: C3 / 10, y: 4 };
+        // 3C 반사: 순회전 3팁 → 들어온 기울기 +0.45 열린 직선이 만나는 쿠션
+        const p4 = nextCushion(p2, p3, spinGainForTips(3));
+
+        const markers = [
+          { x: 0, y: 0, pos: 'left', text: '0', role: 'C1' },
+          { x: 0, y: 1, pos: 'left', text: '10', role: 'C1' },
+          { x: 0, y: 2, pos: 'left', text: '20', role: 'C1' },
+          { x: 1, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '30', role: 'O' },
+          { x: 2, y: 4, pos: 'inbot', text: '20', role: 'C3' },
+          { x: 3, y: 4, pos: 'inbot', text: '30', role: 'C3' },
+          { x: 4, y: 4, pos: 'inbot', text: '40', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 도착 수에서 15 빼기',
+            body: `짧은 구간 목표 3쿠션(${C3})에서 먼저 15를 빼서 기준 합계 ${C3 - 15}를 만듭니다.`
+          },
+          {
+            title: '2단계 · 출발 수 확인',
+            body: `출발 수구 수 ${O}를 확인해 기준 합계(${C3 - 15})에서 빼 줍니다.`
+          },
+          {
+            title: '3단계 · 1쿠션 눈금 찾기',
+            body: `${C3 - 15} − ${O} = ${C1}. 왼쪽 단쿠션은 코너 0 · 첫 포인트 10 · 두 번째 20 기준으로 ${Math.max(0, C1)}을 겨냥합니다.`
+          },
+          {
+            title: '4단계 · 순회전 3팁 준비',
+            body: '맥시멈 가까운 순회전 3팁(우측 2시~2시 30분 방향)으로 일정하게 밉니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 짧은 단→장→장',
+            body: `짧은 코너 쪽 1쿠션(${Math.max(0, C1)})에서 회전이 살아나며 목표 ${C3} 근처로 꽂힙니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${C3} − 15 = ${O} + ${C1}`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          cue: pO,
+          obj1: null,
+          obj2: { x: p3.x, y: 3.62 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${C1}`,
+          c3Label: `${C3}`,
+          oLabel: `${O}`,
+          markers,
+          steps,
+          tip: { x: 0.62, y: -0.28, label: '우상단 3팁 (맥시멈)', sub: '짧은 구간 전용 회전' },
+          thick: { mode: 'bank', label: '빈쿠션 · 얇은 두께', sub: `단쿠션 ${Math.max(0, C1)} 겨냥` }
+        };
+      }
+    },
+
+    {
+      id: 'ball-system',
+      name: '볼 시스템 (옆돌리기)',
+      en: 'Ball System (Side Shot)',
+      categories: ['side'],
+      tag: '두께+팁 조합',
+      formulaLabel: '두께(n/8) + 팁 수 = 1적구 선 + 3쿠션 + 기울기',
+      shortFormula: '두께 + 팁 = 선 + 3쿠션 + 기울기',
+      summary: '두께와 팁의 합을 맞춰 치는 옆돌리기 공식. 키스를 피할 수 있도록 여러 조합 중 편한 것을 골라 칠 수 있습니다.',
+      defaults: { line: 3, c3: 2, slant: 0, chosenThick: 4 },
+      presets: [
+        { label: '기본 3+2=5 (4/8+1팁)', vals: { line: 3, c3: 2, slant: 0, chosenThick: 4 } },
+        { label: '엇각 3+2+1=6 (3/8+3팁)', vals: { line: 3, c3: 2, slant: 1, chosenThick: 3 } },
+        { label: '빗각 4+2−1=5 (3/8+2팁)', vals: { line: 4, c3: 2, slant: -1, chosenThick: 3 } },
+        { label: '긴각 4+3=7 (4/8+3팁)', vals: { line: 4, c3: 3, slant: 0, chosenThick: 4 } }
+      ],
+      sliders: [
+        { key: 'line', label: '1적구 기준선 (1~5)', min: 1, max: 5, step: 1, unit: '' },
+        { key: 'c3', label: '3쿠션 수 (반 칸당 +1)', min: 1, max: 5, step: 1, unit: '' },
+        { key: 'slant', label: '기울기 보정 (엇각+ / 빗각−)', min: -2, max: 2, step: 1, unit: '' }
+      ],
+      notes: [
+        { title: '같은 합계, 다른 조합의 힘', text: '합이 5라면 4/8+1팁, 3/8+2팁, 2/8+3팁, 1/8+4팁이 모두 가능합니다. 키스를 피하고 싶은 두께를 직접 고를 수 있습니다.' },
+        { title: '3쿠션 눈금 주의', text: '옆돌리기 기준으로는 반 포인트마다 숫자가 1씩 커집니다(0.5칸=1, 1칸=2, 1.5칸=3...).' },
+        { title: '당점 높이 팁', text: '1적구가 쿠션에 붙어 있으면 중하단으로, 4/8(반두께) 이하는 상단, 이상은 중단으로 분리각을 관리합니다.' }
+      ],
+      compute(v) {
+        const line = v.line;
+        const c3 = v.c3;
+        const slant = v.slant;
+        const total = line + c3 + slant;
+
+        // Build valid (thick, tips) combinations where thick in 1..6 and tips in 0..4
+        const combos = [];
+        for (let t = 1; t <= 6; t++) {
+          const tip = total - t;
+          if (tip >= 0 && tip <= 4) combos.push({ thick: t, tip });
+        }
+        let chosen = combos.find(c => c.thick === v.chosenThick) || combos[Math.floor(combos.length / 2)] || { thick: clamp(Math.round(total / 2), 1, 6), tip: 2 };
+        const warn = combos.length === 0 ? '합계 값이 범위를 벗어나 조합이 어렵습니다. 3쿠션 목표나 기울기를 조정해 보세요.' :
+                     (chosen.thick === 2 && chosen.tip === 2) ? '2/8 두께 · 2팁 조합은 실전에서 편차가 커 피하는 편이 좋습니다.' : '';
+
+        // Visual geometry: 1st object ball near top rail at x = line * 0.9 + 1.0
+        const objX = clamp(line + 0.5, 1.5, 5.8);
+        const obj1 = { x: objX, y: 1.05 };
+        // Cue approaches from bottom rail, shifted horizontally by slant
+        const pO = { x: clamp(objX + slant * 0.85, 0.8, 7.2), y: 3.45 };
+        // Hit point deflects left-up to top rail (1C), then left short rail (2C), then bottom 3C = c3 * 0.5
+        const p1 = { x: clamp(objX - 1.05 - (chosen.thick - 3) * 0.14, 0.7, 5.0), y: 0 };
+        const p2 = { x: 0, y: clamp(1.35 + chosen.tip * 0.28, 0.8, 3.0) };
+        const p3 = { x: clamp(c3 * 0.5, 0.5, 3.5), y: 4 };
+        const p4 = { x: clamp(p3.x + 3.2, 4.0, 7.8), y: 1.0 };
+
+        const markers = [
+          { x: 1, y: 0, pos: 'top', text: '1', role: 'O' },
+          { x: 2, y: 0, pos: 'top', text: '2', role: 'O' },
+          { x: 3, y: 0, pos: 'top', text: '3', role: 'O' },
+          { x: 4, y: 0, pos: 'top', text: '4', role: 'O' },
+          { x: 5, y: 0, pos: 'top', text: '5', role: 'O' },
+          { x: 0.5, y: 4, pos: 'inbot', text: '1', role: 'C3' },
+          { x: 1.0, y: 4, pos: 'inbot', text: '2', role: 'C3' },
+          { x: 1.5, y: 4, pos: 'inbot', text: '3', role: 'C3' },
+          { x: 2.0, y: 4, pos: 'inbot', text: '4', role: 'C3' },
+          { x: 2.5, y: 4, pos: 'inbot', text: '5', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 3쿠션 도착 수 읽기',
+            body: `아래쪽 장쿠션에서 반 칸마다 1씩 세어 목표 3쿠션 수는 ${c3} (${(c3 * 0.5).toFixed(1)}포인트)입니다.`
+          },
+          {
+            title: '2단계 · 1적구 선과 기울기 확인',
+            body: `노란 공(1적구)이 걸친 기준선 ${line}과 수구 기울기(${slant >= 0 ? '+' + slant : slant})를 더해 합계 ${total}을 구합니다.`
+          },
+          {
+            title: '3단계 · 두께 + 팁 조합 선택',
+            body: `합이 ${total}이 되도록 「${chosen.thick}/8 두께 + ${chosen.tip}팁」을 선택했습니다. 아래 조합 버튼으로 키스를 피해 바꿀 수 있습니다.`
+          },
+          {
+            title: '4단계 · 8등분 두께와 당점 맞추기',
+            body: `${chosen.thick}/8 두께를 겨냥하고 좌측(회전 방향) ${chosen.tip}팁을 줍니다. ${chosen.thick <= 4 ? '반두께 이하라 상단 쪽이 편합니다.' : '두꺼운 편이라 중단으로 밀림을 줄입니다.'}`
+          },
+          {
+            title: '5단계 · 샷 실행! 옆돌리기 3쿠션',
+            body: `노란 공 왼쪽을 ${chosen.thick}/8로 맞힌 뒤 위 장쿠션 → 왼쪽 단쿠션 → 아래 3쿠션(${c3})을 돌아 빨간 공으로 향합니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${line} + ${c3} ${slant >= 0 ? '+ ' + slant : '− ' + Math.abs(slant)} = ${total}  (${chosen.thick}/8 + ${chosen.tip}팁)`,
+          warn,
+          path: [pO, obj1, p1, p2, p3, p4],
+          cue: pO,
+          obj1,
+          obj2: { x: p4.x, y: p4.y },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: '1C',
+          c3Label: `${c3}`,
+          oLabel: `L${line}`,
+          markers,
+          combos,
+          chosenCombo: chosen,
+          steps,
+          tip: {
+            x: -chosen.tip * 0.19,
+            y: chosen.thick <= 4 ? -0.25 : 0,
+            label: chosen.tip === 0 ? '무회전 (0팁)' : `좌${chosen.thick <= 4 ? '상단' : '중단'} ${chosen.tip}팁`,
+            sub: `합계 ${total} = ${chosen.thick} + ${chosen.tip}`
+          },
+          thick: {
+            mode: 'frac',
+            num: chosen.thick,
+            label: `${chosen.thick}/8 두께`,
+            sub: chosen.thick === 4 ? '정확히 반두께 (1/2)' : chosen.thick === 2 ? '1/4 두께' : chosen.thick === 6 ? '3/4 두께' : '이미지 볼 겹침 기준'
+          }
+        };
+      }
+    },
+
+    {
+      id: 'rodriguez-system',
+      name: '로드리게스 시스템',
+      en: 'Rodriguez · 붙은 공 옆돌리기',
+      categories: ['side'],
+      tag: '간격 ÷ 2',
+      formulaLabel: '2쿠션 목표 칸 수 = 두 목적구 간격 ÷ 2',
+      shortFormula: '목적구 간격 ÷ 2 = 2쿠션 목표',
+      summary: '같은 장쿠션에 붙은 두 목적구의 장축 간격을 반으로 나눠 단쿠션 2쿠션 목표를 찾습니다. 간격 4칸이면 2칸.',
+      defaults: { x1: 2, gap: 4 },
+      presets: [
+        { label: '기본 4칸 → 2칸', vals: { x1: 2, gap: 4 } },
+        { label: '3칸 → 1.5칸', vals: { x1: 2.5, gap: 3 } },
+        { label: '2칸 → 1칸', vals: { x1: 3, gap: 2 } },
+        { label: '5칸 → 2.5칸', vals: { x1: 1.5, gap: 5 } }
+      ],
+      sliders: [
+        { key: 'x1', label: '1적구 위치 (왼쪽 코너부터)', min: 1, max: 4, step: 0.5, unit: '칸' },
+        { key: 'gap', label: '1·2적구 간격', min: 2, max: 5, step: 0.5, unit: '칸' }
+      ],
+      notes: [
+        { title: '공식: 간격 ÷ 2', text: '같은 장쿠션에 붙은 두 목적구의 장축 간격을 재서 반으로 나눈 값이 두 번째 단쿠션 목표입니다. 간격 4칸 → 2칸, 3칸 → 1.5칸, 2칸 → 1칸.' },
+        { title: '0점 코너 방향', text: '2쿠션 목표는 두 목적구가 놓인 장쿠션의 반대쪽 코너(왼쪽 위 코너)를 0으로 하고 왼쪽 단쿠션을 따라 내려가며 셉니다. 좌우를 뒤집으면 기준 코너도 함께 뒤집습니다.' },
+        { title: '45° 배치에서 정확히 맞습니다', text: '1적구가 왼쪽에서 (4 − 간격÷2)칸에 있으면 1쿠션→2쿠션→3쿠션→2적구가 45° 거울 반사로 정확히 이어집니다(간격 4·1적구 2칸). 다른 배치는 2쿠션 목표까지 보낸 뒤 두께·당점으로 보정합니다.' },
+        { title: '고정 팁 수는 없습니다', text: '원문도 모든 배치에 통하는 고정 팁 수·세기를 제시하지 않습니다. 간격을 고정하고 2쿠션 목표에 오는지 확인한 뒤 두께·회전·세기를 한 번에 하나씩 바꿔 봅니다.' },
+        { title: '공이 쿠션에서 떨어져 있을 때', text: '1적구가 떨어져 있으면 1적구를 맞힌 수구가 장쿠션에 닿을 지점을, 2적구가 떨어져 있으면 3쿠션에서 2적구를 향한 선이 장쿠션과 만나는 지점을 기준으로 삼아 같은 절반 계산을 합니다.' }
+      ],
+      compute(v) {
+        const x1 = clamp(v.x1, 1, 4);
+        const gapSet = clamp(v.gap, 2, 5);
+        const x2 = Math.min(x1 + gapSet, 7.5);
+        const gap = Math.round((x2 - x1) * 10) / 10;
+        const target = Math.round((gap / 2) * 100) / 100;
+        const yr = 3.85; // 목적구가 아래 장쿠션에 붙은 높이
+
+        const obj1 = { x: x1, y: yr };
+        const obj2 = { x: x2, y: yr };
+        const pO = { x: clamp(x1, 0.4, 7.2), y: clamp(yr - 1.15, 1.2, 3.2) };
+        const p1 = { x: x1, y: 4 };                       // 1C: 아래 장쿠션 (1적구 바로 뒤)
+        const p2 = { x: 0, y: clamp(target, 0.3, 3.7) }; // 2C: 왼쪽 단쿠션 (왼쪽 위 코너 0부터 target칸)
+        const p3 = nextCushion(p1, p2, 0);                // 3C: 무회전 거울 반사
+        const p4 = nextCushion(p2, p3, 0);                // 4C: 2적구 방향
+
+        // 4C 라인(p3→p4)이 빨간 공(2적구)에 닿는지: 중심 거리 ≤ 두 공 반지름 합(0.276칸)
+        const R2 = 0.276;
+        const lx = p4.x - p3.x, ly = p4.y - p3.y;
+        const len2 = lx * lx + ly * ly || 1e-6;
+        const len = Math.sqrt(len2);
+        const tProj = clamp(((obj2.x - p3.x) * lx + (obj2.y - p3.y) * ly) / len2, 0, 1);
+        const closest = { x: p3.x + lx * tProj, y: p3.y + ly * tProj };
+        const dist = Math.hypot(closest.x - obj2.x, closest.y - obj2.y);
+        const hit = dist <= R2 && tProj < 0.999;
+        let contactT = tProj;
+        if (hit) {
+          const fx = p3.x - obj2.x, fy = p3.y - obj2.y;
+          const bq = 2 * (fx * lx + fy * ly);
+          const cq = fx * fx + fy * fy - R2 * R2;
+          const disc = bq * bq - 4 * len2 * cq;
+          if (disc >= 0) {
+            const t1 = (-bq - Math.sqrt(disc)) / (2 * len2);
+            contactT = clamp(t1, 0.05, 0.98);
+          }
+        }
+        const contactPos = { x: p3.x + lx * contactT, y: p3.y + ly * contactT };
+
+        const warn = gap < gapSet - 0.01
+          ? `2적구가 오른쪽 끝을 넘어 간격을 ${gap}칸으로 줄였습니다.`
+          : (hit ? '' : '이 배치에서는 거울 반사 기준선이 빨간 공 옆으로 지나갑니다. 2쿠션 목표는 그대로 두고 두께·당점으로 3쿠션 이후 방향을 보정하는 구간입니다.');
+
+        const markers = [
+          { x: 0, y: 0, pos: 'left', text: '0', role: 'C3' },
+          { x: 0, y: 1, pos: 'left', text: '1', role: 'C3' },
+          { x: 0, y: 2, pos: 'left', text: '2', role: 'C3' },
+          { x: 0, y: 3, pos: 'left', text: '3', role: 'C3' },
+          { x: 0, y: 4, pos: 'left', text: '4', role: 'C3' },
+          { x: 1, y: 4, pos: 'bot', text: '1', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '2', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '3', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '4', role: 'O' },
+          { x: 5, y: 4, pos: 'bot', text: '5', role: 'O' },
+          { x: 6, y: 4, pos: 'bot', text: '6', role: 'O' },
+          { x: 7, y: 4, pos: 'bot', text: '7', role: 'O' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 2쿠션 목표 정하기',
+            body: `간격 ${gap}칸 ÷ 2 = ${target}칸. 왼쪽 단쿠션의 왼쪽 위 코너 0에서 ${target}칸 내려온 지점이 2쿠션 목표입니다.`
+          },
+          {
+            title: '2단계 · 두 목적구 간격 읽기',
+            body: `1적구(노란 공)는 왼쪽에서 ${x1}칸, 2적구(빨간 공)는 ${x2}칸 — 둘 다 아래 장쿠션에 붙어 있습니다. 장쿠션 방향 간격은 ${gap}칸입니다.`
+          },
+          {
+            title: '3단계 · 절반 계산으로 단쿠션 확인',
+            body: `간격 ${gap} ÷ 2 = ${target}칸. 이 ${target}칸은 첫 쿠션이 아니라 두 번째 단쿠션 목표라는 점을 기억하세요.`
+          },
+          {
+            title: '4단계 · 두께와 당점 맞추기',
+            body: '고정 팁 수는 없습니다. 먼저 1적구를 맞힌 수구가 2쿠션 목표로 오도록 두께를 잡고, 이후 방향은 당점과 세기로 보정합니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 장→단→장',
+            body: `1적구 → 아래 장쿠션① → 왼쪽 단쿠션② ${target}칸 → 위 장쿠션③ → 빨간 공 방향으로 돌아옵니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${gap} ÷ 2 = ${target}칸`,
+          warn,
+          path: [pO, obj1, p1, p2, p3, p4],
+          animPath: hit ? [pO, obj1, p1, p2, p3, contactPos] : [pO, obj1, p1, p2, p3, p4],
+          auxLine: [{ x: x1, y: yr - 0.42 }, { x: x2, y: yr - 0.42 }],
+          cue: pO,
+          obj1,
+          obj2,
+          c1Target: p1,
+          c3Target: p2,
+          c1Prefix: '1C',
+          c3Prefix: '2C',
+          c1Label: '아래 장',
+          c3Label: `${target}`,
+          oLabel: `${x1}칸`,
+          markers,
+          steps,
+          tip: { x: 0.18, y: -0.25, label: '우상단 2팁 참고', sub: '고정 팁 없음 · 두께로 2C 목표' },
+          thick: { mode: 'bank', label: '얇은 옆돌리기(볼퍼스트)', sub: `2쿠션 목표 ${target}칸` }
+        };
+      }
+    },
+
+    {
+      id: 'double-rail',
+      name: '더블레일 (접시)',
+      en: 'Double the Rail (Reverse)',
+      categories: ['reverse'],
+      tag: '역회전 필수',
+      formulaLabel: '필요 역회전 ≈ (출발 + 복귀 목표) ÷ 10 (팁)',
+      shortFormula: '(출발 + 목표) ÷ 10 = 역팁',
+      summary: '장→단→같은 장으로 되돌아오는 역회전 샷. 코너 근처를 기준으로 10포인트마다 역회전 1팁씩 더합니다.',
+      defaults: { O: 20, target: 0 },
+      presets: [
+        { label: '20 → 코너 (역 2팁)', vals: { O: 20, target: 0 } },
+        { label: '10 → 코너 (역 1팁)', vals: { O: 10, target: 0 } },
+        { label: '30 → 코너 (역 3팁)', vals: { O: 30, target: 0 } },
+        { label: '20 → 10 (역 3팁)', vals: { O: 20, target: 10 } }
+      ],
+      sliders: [
+        { key: 'O', label: '출발 포인트', min: 10, max: 35, step: 5, unit: '' },
+        { key: 'target', label: '상단 복귀 목표', min: 0, max: 30, step: 5, unit: '' }
+      ],
+      notes: [
+        { title: '1팁 ≈ 10포인트 (장쿠션)', text: '출발 10에서 코너(0)로 되돌리면 역회전 1팁, 20이면 2팁, 30이면 3팁, 35면 약 3.5~4팁이 필요합니다.' },
+        { title: '단쿠션 접시는 절반', text: '짧은 쿠션을 기준으로 칠 때는 5포인트당 1팁 감각으로 적용하며, 코너는 점 대신 모서리를 겨냥합니다.' },
+        { title: '입사각과 부드러운 속도', text: '역회전은 세게 때리면 반발로 튕겨 버려 오히려 짧아지기 쉽습니다. 회전을 충분히 살리는 부드러운 팔로우스루가 핵심입니다.' }
+      ],
+      compute(v) {
+        const O = v.O;
+        const target = v.target;
+        const tipsNeeded = Math.round(((O + target) / 10) * 2) / 2;
+        const warn = tipsNeeded > 4 ? `필요 회전이 ${tipsNeeded}팁으로 한계(4팁)를 넘습니다. 다른 샷 선택을 권장합니다.` : '';
+
+        const pO = { x: O / 10, y: 4 };
+        const p1 = { x: 0.18, y: 0 };       // just right of top-left corner
+        // 2C: 1C까지의 입사선이 위 장쿠션에서 그대로 반사되어 왼쪽 단쿠션과 만나는 지점
+        const p2 = { x: 0, y: clamp(0.72 / Math.max(0.1, pO.x - 0.18), 0.15, 1.2) };
+        // Reverse English kicks ball back RIGHT along the same top rail!
+        const p3 = { x: clamp(target / 10 + 0.45, 0.55, 3.8), y: 0 };
+        // 역회전(접시): 다음 쿠션에서 반사각이 닫히는 방향(−gain)
+        const p4 = nextCushion(p2, p3, -spinGainForTips(Math.min(tipsNeeded, 4)));
+
+        const markers = [
+          { x: 0, y: 0, pos: 'top', text: '0', role: 'C3' },
+          { x: 1, y: 0, pos: 'top', text: '10', role: 'C3' },
+          { x: 2, y: 0, pos: 'top', text: '20', role: 'C3' },
+          { x: 3, y: 0, pos: 'top', text: '30', role: 'C3' },
+          { x: 1, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '30', role: 'O' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 코너 모서리 겨냥 확인',
+            body: '더블레일(접시)은 장쿠션 코너(0) 근처를 1쿠션으로 삼아 바로 옆 단쿠션까지 연결하는 샷입니다.'
+          },
+          {
+            title: '2단계 · 출발과 복귀 거리 더하기',
+            body: `출발(${O})에서 코너로 오고, 다시 목표(${target})까지 역방향으로 돌려야 하므로 총 회전 요구량은 ${O + target} 포인트입니다.`
+          },
+          {
+            title: '3단계 · 역회전 팁 수 계산',
+            body: `10포인트당 약 1팁이므로 (${O} + ${target}) ÷ 10 = 약 ${tipsNeeded}팁의 역회전이 필요합니다.`
+          },
+          {
+            title: '4단계 · 역회전 당점 세팅',
+            body: `진행 방향의 반대쪽(우측)으로 ${Math.min(tipsNeeded, 4)}팁 역회전을 주고 부드러운 세기로 준비합니다.`
+          },
+          {
+            title: '5단계 · 샷 실행! 장→단→같은 장 복귀',
+            body: `코너 부근 1쿠션 → 왼쪽 단쿠션에서 역회전이 걸리며 다시 위쪽 장쿠션(${target}) 방향으로 되돌아옵니다.`
+          }
+        ];
+
+        return {
+          formulaText: `(${O} + ${target}) ÷ 10 = 역회전 ${tipsNeeded}팁`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          cue: pO,
+          obj1: null,
+          obj2: { x: target / 10 + 0.15, y: 0.32 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: '코너',
+          c3Label: `${target}`,
+          oLabel: `${O}`,
+          markers,
+          steps,
+          tip: {
+            x: clamp(tipsNeeded * 0.2, 0.1, 0.72),
+            y: 0.18,
+            label: `우하단 역회전 ${Math.min(tipsNeeded, 4)}팁`,
+            sub: tipsNeeded > 4 ? '회전 한계 초과 주의' : '회전을 살리는 부드러운 샷'
+          },
+          thick: { mode: 'bank', label: '접시 (장→단→장)', sub: '코너 모서리 진입' }
+        };
+      }
+    },
+
+    {
+      id: 'front-ball',
+      name: '앞돌리기 볼 시스템',
+      en: 'Front Ball System',
+      categories: ['front'],
+      tag: '앞돌리기 조합',
+      formulaLabel: '두께(n/8) + 팁 수 = 라인 수 + 3쿠션 수 + 기울기',
+      shortFormula: '두께 + 팁 = 라인 + 3쿠션 + 기울기',
+      summary: '앞돌리기 전용 눈금으로 두께와 회전을 조합하는 공식. 옆돌리기 눈금을 그대로 쓰지 않고 단→장→장 라인을 따로 읽습니다.',
+      defaults: { line: 2, c3: 3, slant: 0, chosenThick: 4 },
+      presets: [
+        { label: '기본 2+3=5 (4/8+1팁)', vals: { line: 2, c3: 3, slant: 0, chosenThick: 4 } },
+        { label: '빗각 1+6−2=5 (4/8+1팁)', vals: { line: 1, c3: 6, slant: -2, chosenThick: 4 } },
+        { label: '엇각 2+3+1=6 (3/8+3팁)', vals: { line: 2, c3: 3, slant: 1, chosenThick: 3 } },
+        { label: '긴각 3+4=7 (4/8+3팁)', vals: { line: 3, c3: 4, slant: 0, chosenThick: 4 } }
+      ],
+      sliders: [
+        { key: 'line', label: '앞돌리기 라인 수 (1~4)', min: 1, max: 4, step: 1, unit: '' },
+        { key: 'c3', label: '3쿠션 도착 수 (1~6)', min: 1, max: 6, step: 1, unit: '' },
+        { key: 'slant', label: '기울기 보정 (엇각+ / 빗각−)', min: -2, max: 2, step: 1, unit: '' }
+      ],
+      notes: [
+        { title: '옆돌리기와 눈금 분리', text: '앞돌리기는 단→장→장으로 꺾여 돌아오므로 옆돌리기 볼 시스템 눈금을 그대로 옮겨 쓰면 오차가 생깁니다.' },
+        { title: '기울기 보정 기준', text: '수구 진행이 1적구보다 안쪽(엇각)이면 칸당 +1, 바깥쪽(빗각)이면 칸당 −1을 더해 줍니다.' },
+        { title: '키스 피할 때 유용', text: '같은 합계 안에서도 두께를 1/8~5/8로 바꿔 1적구와 2적구의 충돌을 피할 수 있습니다.' }
+      ],
+      compute(v) {
+        const { line, c3, slant } = v;
+        const total = line + c3 + slant;
+        const combos = [];
+        for (let t = 1; t <= 6; t++) {
+          const tip = total - t;
+          if (tip >= 0 && tip <= 4) combos.push({ thick: t, tip });
+        }
+        const chosen = combos.find(c => c.thick === v.chosenThick) || combos[Math.floor(combos.length / 2)] || { thick: clamp(Math.round(total / 2), 1, 6), tip: 2 };
+        const warn = combos.length === 0 ? '합계 값이 범위를 벗어나 조합을 찾기 어렵습니다. 라인 수나 도착 수를 조정해 보세요.' :
+                     (chosen.thick === 2 && chosen.tip === 2) ? '2/8 두께·2팁 조합은 실전 편차가 커 다른 조합을 추천합니다.' : '';
+
+        // Front shot geometry: 1st object ball near left short rail -> hits left short rail (1C) -> top rail (2C) -> bottom rail (3C)
+        const obj1 = { x: 1.05, y: clamp(1.0 + (line - 1) * 0.55, 0.9, 3.0) };
+        const pO = { x: clamp(3.3 + slant * 0.65, 2.0, 5.2), y: clamp(obj1.y + 1.15 - slant * 0.25, 1.8, 3.55) };
+        const p1 = { x: 0, y: clamp(obj1.y - 0.5 + (chosen.thick - 3) * 0.08, 0.3, 2.2) };
+        const p2 = { x: clamp(1.0 + (c3 - 1) * 0.28 + chosen.tip * 0.14, 0.6, 3.6), y: 0 };
+        const p3 = { x: clamp(2.0 + c3 * 0.85, 2.4, 7.2), y: 4 };
+        // 3C 반사: 선택한 팁 수만큼 열린 직선이 만나는 쿠션
+        const p4 = nextCushion(p2, p3, spinGainForTips(chosen.tip));
+
+        const markers = [
+          { x: 0, y: 1, pos: 'left', text: '1', role: 'O' },
+          { x: 0, y: 1.5, pos: 'left', text: '2', role: 'O' },
+          { x: 0, y: 2, pos: 'left', text: '3', role: 'O' },
+          { x: 0, y: 2.5, pos: 'left', text: '4', role: 'O' },
+          { x: 3, y: 4, pos: 'inbot', text: '1', role: 'C3' },
+          { x: 4, y: 4, pos: 'inbot', text: '2', role: 'C3' },
+          { x: 5, y: 4, pos: 'inbot', text: '3', role: 'C3' },
+          { x: 6, y: 4, pos: 'inbot', text: '4', role: 'C3' },
+          { x: 7, y: 4, pos: 'inbot', text: '5', role: 'C3' }
+        ];
+
+        const steps = [
+          { title: '1단계 · 3쿠션 도착 수 확인', body: `앞돌리기로 단→장→장을 돌아 내려올 아래 장쿠션 도착 수는 ${c3}입니다.` },
+          { title: '2단계 · 라인 수와 기울기 읽기', body: `앞돌리기 전용 라인 수(${line})에 기울기(${slant >= 0 ? '+' + slant : slant})를 더해 합계 ${total}을 구합니다.` },
+          { title: '3단계 · 두께 + 팁 조합 고르기', body: `합계 ${total}에 맞는 「${chosen.thick}/8 두께 + ${chosen.tip}팁」을 선택했습니다. 아래 조합 칩으로 바꿔 볼 수 있습니다.` },
+          { title: '4단계 · 8등분 두께와 순회전 세팅', body: `노란 공 오른쪽을 ${chosen.thick}/8로 맞히고, 우측(진행 방향) ${chosen.tip}팁을 줍니다.` },
+          { title: '5단계 · 샷 실행! 앞돌리기 단→장→장', body: `1적구 충돌 → 왼쪽 단쿠션 → 위 장쿠션 → 아래 3쿠션(${c3})으로 돌아 빨간 공을 향합니다.` }
+        ];
+
+        return {
+          formulaText: `${line} + ${c3} ${slant >= 0 ? '+ ' + slant : '− ' + Math.abs(slant)} = ${total}  (${chosen.thick}/8 + ${chosen.tip}팁)`,
+          warn,
+          path: [pO, obj1, p1, p2, p3, p4],
+          cue: pO,
+          obj1,
+          obj2: { x: p3.x, y: 3.45 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: '1C',
+          c3Label: `${c3}`,
+          oLabel: `L${line}`,
+          markers,
+          combos,
+          chosenCombo: chosen,
+          steps,
+          tip: {
+            x: chosen.tip * 0.19,
+            y: chosen.thick <= 4 ? -0.25 : 0,
+            label: chosen.tip === 0 ? '무회전 (0팁)' : `우${chosen.thick <= 4 ? '상단' : '중단'} ${chosen.tip}팁`,
+            sub: `합계 ${total} = ${chosen.thick} + ${chosen.tip}`
+          },
+          thick: {
+            mode: 'frac',
+            num: chosen.thick,
+            label: `${chosen.thick}/8 두께`,
+            sub: chosen.thick === 4 ? '반두께 (1/2)' : chosen.thick === 2 ? '1/4 두께' : chosen.thick === 6 ? '3/4 두께' : '이미지 볼 겹침'
+          }
+        };
+      }
+    },
+
+    {
+      id: 'tuzul-system',
+      name: '투즐(띠줄) 시스템',
+      en: 'Tuzul System (5·10·15 Anchor)',
+      categories: ['long', 'front'],
+      tag: '제자리 법칙',
+      formulaLabel: '도착 수 = 출발 수(칸×5 + 팁×5) − 1쿠션 수',
+      shortFormula: '1팁=5 · 2팁=10 · 3팁=15 제자리',
+      summary: '1팁은 5, 2팁은 10, 3팁은 15 포인트를 맞히면 출발했던 같은 장쿠션 자리로 되돌아오는 유명한 공식입니다.',
+      defaults: { startD: 2, tips: 1, c1: 5 },
+      presets: [
+        { label: '1팁 · 5포인트 제자리', vals: { startD: 2, tips: 1, c1: 5 } },
+        { label: '2팁 · 10포인트 제자리', vals: { startD: 2, tips: 2, c1: 10 } },
+        { label: '3팁 · 15포인트 제자리', vals: { startD: 2, tips: 3, c1: 15 } },
+        { label: '1팁 · 10포인트 (1칸 이동)', vals: { startD: 2, tips: 1, c1: 10 } }
+      ],
+      sliders: [
+        { key: 'startD', label: '출발 위치 (칸 수 1~4)', min: 1, max: 4, step: 1, unit: '칸' },
+        { key: 'tips', label: '팁 수 (1·2·3팁)', min: 1, max: 3, step: 1, unit: '팁' },
+        { key: 'c1', label: '1쿠션 겨냥 포인트', min: 5, max: 25, step: 5, unit: '' }
+      ],
+      notes: [
+        { title: '핵심 앵커: 5 · 10 · 15', text: '1팁은 맞은편 단쿠션(또는 기준 쿠션) 5포인트, 2팁은 10포인트, 3팁은 15포인트를 맞히면 정확히 출발했던 칸으로 복귀합니다.' },
+        { title: '응용 규칙 두 가지', text: '① 1쿠션을 반 칸(5) 옮기면 도착은 1칸(5) 달라집니다. ② 팁을 1개 늘리거나 줄여도 도착이 1칸씩 변합니다.' },
+        { title: '테이블별 오차 보정', text: '무랏 투즐의 원리에서도 강조하듯 천 상태와 본인 스트로크에 따라 "내 테이블의 1팁 제자리 포인트"를 먼저 한 번 확인해 두면 정확도가 크게 올라갑니다.' }
+      ],
+      compute(v) {
+        const { startD, tips, c1 } = v;
+        const arriveVal = startD * 5;
+        const startVal = arriveVal + tips * 5;
+        const destVal = startVal - c1;
+        const destD = destVal / 5;
+        const isExactReturn = c1 === tips * 5;
+        const warn = destVal < 0 ? '도착 값이 0보다 작습니다(코너를 지나감). 1쿠션 값을 줄이거나 팁을 올려 보세요.' :
+                     destVal > 25 ? '도착 값이 4칸(코너)을 크게 넘습니다. 출발 칸이나 1쿠션을 조정하세요.' : '';
+
+        // Left long rail orientation rotated onto horizontal table: depart BOTTOM rail at x = startD, hit TOP rail at x = c1/10, bounce LEFT short rail, return to BOTTOM rail at x = destD
+        const pO = { x: startD, y: 4 };
+        const p1 = { x: clamp(c1 / 10, 0.25, 4.0), y: 0 };
+        // 2C: 1C까지의 입사선을 위 장쿠션에서 그대로 반사한 지점 (쿠션 좌표는 순수 반사각)
+        const p2y = 4 * p1.x / Math.max(0.25, pO.x - p1.x);
+        const p2 = { x: 0, y: clamp(p2y, 0.2, 3.85) };
+        const p3 = { x: clamp(destD, 0.2, 4.8), y: 4 };
+        const p4 = nextCushion(p2, p3, spinGainForTips(tips));
+
+        const markers = [
+          { x: 1, y: 4, pos: 'bot', text: '5', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '15', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 0.5, y: 0, pos: 'top', text: '5', role: 'C1' },
+          { x: 1.0, y: 0, pos: 'top', text: '10', role: 'C1' },
+          { x: 1.5, y: 0, pos: 'top', text: '15', role: 'C1' },
+          { x: 2.0, y: 0, pos: 'top', text: '20', role: 'C1' },
+          { x: 2.5, y: 0, pos: 'top', text: '25', role: 'C1' }
+        ];
+
+        const steps = [
+          { title: '1단계 · 출발 칸과 도착 기준 확인', body: `출발 ${startD}칸 위치의 도착 기준 수는 ${arriveVal}(칸×5)입니다. 같은 자리로 돌아올지, 몇 칸 옆으로 보낼지 먼저 봅니다.` },
+          { title: '2단계 · 팁 수에 따른 출발 수 계산', body: `${tips}팁을 쓰면 출발 수는 ${arriveVal} + ${tips * 5} = ${startVal}이 됩니다(제자리 앵커 = ${tips * 5} 포인트).` },
+          { title: '3단계 · 1쿠션 빼기로 도착점 구하기', body: `출발(${startVal}) − 1쿠션(${c1}) = 도착 ${destVal} (${destD.toFixed(1)}칸). ${isExactReturn ? '정확히 제자리 복귀 라인입니다!' : `제자리보다 ${Math.abs(destD - startD).toFixed(1)}칸 ${destD < startD ? '짧아집니다' : '길어집니다'}.`}` },
+          { title: '4단계 · 고정 팁 당점 맞추기', body: `선택한 ${tips}팁(상단 약간 위)으로 일정한 스트로크를 준비합니다.` },
+          { title: '5단계 · 샷 실행! 장→단→장 복귀', body: `1쿠션(${c1}) → 왼쪽 단쿠션 → 출발했던 장쿠션의 ${destD.toFixed(1)}칸 부근으로 돌아옵니다.` }
+        ];
+
+        return {
+          formulaText: `${startVal} − ${c1} = ${destVal}  (${isExactReturn ? '제자리 복귀' : destD.toFixed(1) + '칸'})`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          cue: pO,
+          obj1: null,
+          obj2: { x: p3.x, y: 3.45 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${c1}`,
+          c3Label: `${destVal}`,
+          oLabel: `${startD}칸`,
+          markers,
+          steps,
+          tip: {
+            x: tips * 0.21,
+            y: -0.22,
+            label: `우상단 ${tips}팁`,
+            sub: `제자리 앵커: 1쿠션 ${tips * 5}`
+          },
+          thick: { mode: 'bank', label: isExactReturn ? '제자리 복귀' : '칸 이동 응용', sub: `1쿠션 ${c1} 포인트` }
+        };
+      }
+    },
+
+    {
+      id: 'mirror-bank',
+      name: '무회전 1·2뱅크 & 1:2 거울 원리',
+      en: 'No-English Bank & Mirror Ratio',
+      categories: ['long', 'reverse'],
+      tag: '기하 원리',
+      formulaLabel: '입사각 = 반사각 · 1:1 / 1:2 거리 비율',
+      shortFormula: '겨냥점 = 거리 비율 대칭 분할',
+      summary: '외울 숫자 없이 거울 대칭만으로 1·2뱅크 겨냥점을 찾는 기하 원리. 2뱅크는 1:2 비율과 가상 반사선으로 한눈에 보입니다.',
+      defaults: { banks: 2, startX: 2, targetX: 6 },
+      presets: [
+        { label: '1뱅크 기본 (2 → 6)', vals: { banks: 1, startX: 2, targetX: 6 } },
+        { label: '2뱅크 1:2 비율 (2 → 6)', vals: { banks: 2, startX: 2, targetX: 6 } },
+        { label: '2뱅크 짧은각 (1 → 5)', vals: { banks: 2, startX: 1, targetX: 5 } },
+        { label: '1뱅크 대칭 (1 → 7)', vals: { banks: 1, startX: 1, targetX: 7 } }
+      ],
+      sliders: [
+        { key: 'banks', label: '뱅크 수 (1뱅크 / 2뱅크)', min: 1, max: 2, step: 1, unit: '뱅크' },
+        { key: 'startX', label: '출발 위치 (1~7)', min: 1, max: 7, step: 1, unit: '' },
+        { key: 'targetX', label: '도착 목표 (1~7)', min: 1, max: 7, step: 1, unit: '' }
+      ],
+      notes: [
+        { title: '1뱅크 중간점 규칙', text: '출발점과 목표점이 쿠션에서 같은 거리에 있으면, 무회전 겨냥점은 두 점의 정가운데 (출발 + 목표) ÷ 2입니다.' },
+        { title: '2뱅크 1:2 거리 비율', text: '출발에서 1쿠션, 다시 2쿠션을 돌아 같은 쿠션 라인으로 올 때는 쿠션 간격이 1:2 비율이 되는 지점을 노리면 입사·반사가 딱 맞습니다.' },
+        { title: '왜 무회전부터?', text: '회전이 들어가면 쿠션마다 반사각이 달라집니다. 무회전 거울선을 먼저 익혀 두어야 나중에 팁으로 얼마나 열리고 닫히는지 정확히 보입니다.' }
+      ],
+      compute(v) {
+        const { banks, startX, targetX } = v;
+        const pO = { x: startX, y: 3.4 };
+
+        if (banks === 1) {
+          const midX = (startX + targetX) / 2;
+          const p1 = { x: midX, y: 0 };
+          const p2 = { x: targetX, y: 3.4 };
+          const warn = Math.abs(targetX - startX) > 6 ? '각도가 너무 누워 1쿠션 마찰로 실제보다 조금 길게 꺾일 수 있습니다.' : '';
+          return {
+            formulaText: `1뱅크 중간점 = (${startX} + ${targetX}) ÷ 2 = ${midX.toFixed(1)}`,
+            warn,
+            path: [pO, p1, p2],
+            auxLine: [{ x: p1.x, y: 0 }, { x: p1.x, y: 3.4 }],
+            cue: pO,
+            obj1: null,
+            obj2: p2,
+            c1Target: p1,
+            c3Target: p2,
+            c1Label: `${midX.toFixed(1)}`,
+            c3Label: `${targetX}`,
+            oLabel: `${startX}`,
+            markers: [1,2,3,4,5,6,7].map(i => ({ x: i, y: 0, pos: 'top', text: `${i}`, role: 'C1' })).concat([1,2,3,4,5,6,7].map(i => ({ x: i, y: 4, pos: 'bot', text: `${i}`, role: 'O' }))),
+            steps: [
+              { title: '1단계 · 출발과 목표 거리 비교', body: `두 공 모두 아래에서 같은 높이에 있으므로 위쪽 장쿠션의 정가운데만 찾으면 됩니다.` },
+              { title: '2단계 · 수직 기준선 보기', body: `하늘색 점선(수직선) 기준으로 왼쪽 입사각과 오른쪽 반사각이 똑같이 만들어집니다.` },
+              { title: '3단계 · 중간점 계산', body: `(${startX} + ${targetX}) ÷ 2 = ${midX.toFixed(1)}. 위쪽 장쿠션 ${midX.toFixed(1)} 포인트를 겨냥합니다.` },
+              { title: '4단계 · 완전 무회전 (0팁)', body: '중단 무회전으로 부드럽게 굴려야 쿠션 반발이 예측대로 나옵니다.' },
+              { title: '5단계 · 샷 실행! 입사각 = 반사각', body: `${midX.toFixed(1)}에서 대칭 반사되어 목표 ${targetX} 지점으로 정확히 진행합니다.` }
+            ],
+            tip: { x: 0, y: 0, label: '중단 무회전 (0팁)', sub: '입사각 = 반사각 기준' },
+            thick: { mode: 'bank', label: '1뱅크 거울 반사', sub: `중간점 ${midX.toFixed(1)}` }
+          };
+        }
+
+        // 2-bank mirror: bottom (startX, 4) -> top rail (c1, 0) -> right short rail (8, y2) -> bottom (targetX, 4)
+        // Virtual unfolded target: reflect right rail -> x' = 16 - targetX, distance ratio is 1:1 horizontally to virtual (16 - targetX, 4) -> midpoint = (startX + 16 - targetX) / 2
+        const virtX = 16 - targetX;
+        const c1x = clamp((startX + virtX) / 2, 0.5, 7.8);
+        const dx = c1x - startX;
+        const p1 = { x: c1x, y: 0 };
+        const y2 = dx > 0.05 ? clamp((8 - c1x) * (4 / dx), 0.15, 3.85) : 2.0;
+        const p2 = { x: 8, y: y2 };
+        const p3 = { x: targetX, y: 4 };
+        const warn = (c1x > 7.6 || y2 < 0.25) ? '코너에 너무 바짝 붙습니다. 출발을 조금 왼쪽으로 옮기면 편합니다.' : '';
+
+        return {
+          formulaText: `가상 대칭점 = (${startX} + (16−${targetX})) ÷ 2 → 1C ${c1x.toFixed(1)}`,
+          warn,
+          path: [{ x: startX, y: 4 }, p1, p2, p3],
+          auxLine: [p1, { x: virtX > 8 ? 8 : virtX, y: 0.6 }],
+          cue: { x: startX, y: 4 },
+          obj1: null,
+          obj2: { x: targetX, y: 3.72 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${c1x.toFixed(1)}`,
+          c3Label: `${targetX}`,
+          oLabel: `${startX}`,
+          markers: [1,2,3,4,5,6,7].map(i => ({ x: i, y: 0, pos: 'top', text: `${i}`, role: 'C1' })).concat([1,2,3,4,5,6,7].map(i => ({ x: i, y: 4, pos: 'bot', text: `${i}`, role: 'O' }))),
+          steps: [
+            { title: '1단계 · 목표 2뱅크 위치 확인', body: `위 장쿠션 → 오른쪽 단쿠션을 맞고 아래 장쿠션 ${targetX}으로 떨어지게 만드는 무회전 2뱅크입니다.` },
+            { title: '2단계 · 1:2 / 거울 대칭 떠올리기', body: `오른쪽 쿠션 너머에 거울이 있다고 생각하면 대칭 거리는 (16 − ${targetX}) = ${virtX}입니다.` },
+            { title: '3단계 · 1쿠션 겨냥점 계산', body: `출발(${startX})과 가상 거리(${virtX})의 중간 = 위 장쿠션 ${c1x.toFixed(1)} 포인트가 1쿠션입니다.` },
+            { title: '4단계 · 무회전 + 부드러운 힘', body: '강하게 치면 쿠션에 파고들어 반사가 짧아집니다. 0팁으로 살살 밀어 줍니다.' },
+            { title: '5단계 · 샷 실행! 2뱅크 거울 복귀', body: `1쿠션(${c1x.toFixed(1)}) → 오른쪽 단쿠션 → 아래 ${targetX} 지점으로 대칭 반사됩니다.` }
+          ],
+          tip: { x: 0, y: 0, label: '중단 무회전 (0팁)', sub: '부드러운 2레일 속도' },
+          thick: { mode: 'bank', label: '2뱅크 거울 비율', sub: `1쿠션 ${c1x.toFixed(1)} 겨냥` }
+        };
+      }
+    },
+
+    {
+      id: 'no-english-lls',
+      name: '무회전 장장단 (베이스 40)',
+      en: 'No-English Long-Long-Short · Base 40',
+      categories: ['long'],
+      tag: '무회전 기준선',
+      formulaLabel: '첫 쿠션 수 = 출발 수 + 2쿠션 목표 수',
+      shortFormula: '출발 + 2쿠션 목표 = 1쿠션',
+      summary: '장쿠션 두 개를 연속으로 맞힌 뒤 단쿠션으로 가는 무회전 기준선. 출발 수(칸당 5)와 2쿠션 목표(칸당 5)를 더하면 1쿠션 수(칸당 10)가 됩니다.',
+      defaults: { S: 35, B: 5 },
+      presets: [
+        { label: '기본 35+5=40', vals: { S: 35, B: 5 } },
+        { label: '30+5=35', vals: { S: 30, B: 5 } },
+        { label: '25+5=30', vals: { S: 25, B: 5 } },
+        { label: '30+10=40', vals: { S: 30, B: 10 } }
+      ],
+      sliders: [
+        { key: 'S', label: '출발 수 S (장쿠션, 칸당 5)', min: 10, max: 35, step: 5, unit: '' },
+        { key: 'B', label: '2쿠션 목표 B (칸당 5)', min: 5, max: 15, step: 5, unit: '' }
+      ],
+      notes: [
+        { title: '더하기 공식과 거울 원리', text: '첫 쿠션 A = 출발 S + 2쿠션 목표 B. 출발·목표는 한 칸에 5, 첫 쿠션은 한 칸에 10이라 두 수의 평균 지점이 그대로 첫 쿠션이 됩니다: (S÷5 + B÷5) ÷ 2 × 10 = S + B.' },
+        { title: '눈금 세 가지', text: '출발 S: 왼쪽 코너 0부터 한 칸 5, 오른쪽 끝 40. 2쿠션 목표 B: 같은 방향으로 한 칸 5·두 칸 10·세 칸 15. 첫 쿠션 A: 반대쪽 장쿠션에서 한 칸 10(기본 0~40).' },
+        { title: '베이스 40의 뜻', text: '출발 쪽 반대 코너의 수가 40이라는 뜻입니다. 매번 40을 겨냥하거나 식에 40을 더하라는 말이 아닙니다.' },
+        { title: '무회전 상단 당점 (Ef-0)', text: '좌우 회전 없이 위쪽 당점으로 부드럽게 밉니다. 회전량에 따라 베이스 45·50도 쓰지만 입문은 40 기준만 익힙니다.' },
+        { title: '적용 범위', text: '첫 쿠션 A가 0~40(4칸)인 기본 구간만 다룹니다. 40을 넘으면 확장표를 확인하고, 단쿠션 출발은 2쿠션 눈금이 한 칸에 10이라 이 표와 섞지 않습니다.' }
+      ],
+      compute(v) {
+        const S = clamp(v.S, 10, 35);
+        const B = clamp(v.B, 5, 15);
+        const A = S + B;
+        const warnParts = [];
+        if (A > 40) warnParts.push(`첫 쿠션 수가 ${A}로 40을 넘어 입문 표(0~40) 범위를 벗어납니다. 출발 수나 2쿠션 목표를 줄이거나 확장표를 확인하세요.`);
+        if (S < 3 * B) warnParts.push('출발 수가 2쿠션 목표의 3배보다 작으면 3쿠션이 단쿠션이 아니라 위 장쿠션으로 가는 각입니다. 출발을 늘리거나 목표를 줄여 보세요.');
+        const warn = warnParts.join(' ');
+
+        const pO = { x: clamp(S / 5, 0.4, 7.4), y: 4 };
+        const p1 = { x: clamp(A / 10, 0.2, 7.6), y: 0 }; // 1C: 반대쪽 장쿠션 (한 칸 10)
+        const p2 = { x: clamp(B / 5, 0.4, 3.4), y: 4 };  // 2C 목표: 출발 쪽 장쿠션 (한 칸 5)
+        const p3 = nextCushion(p1, p2, 0);               // 3C: 무회전 거울 반사
+        const p4 = nextCushion(p2, p3, 0);               // 4C
+
+        // 빨간 공(2적구): 3쿠션 이후 라인 위
+        const leg = { x: p4.x - p3.x, y: p4.y - p3.y };
+        const legLen = Math.hypot(leg.x, leg.y) || 1;
+        const targetFrac = 0.62;
+        const obj2 = { x: clamp(p3.x + leg.x * targetFrac, 0.25, 7.75), y: clamp(p3.y + leg.y * targetFrac, 0.25, 3.75) };
+        const contactFrac = Math.max(0.08, targetFrac - 0.276 / legLen);
+        const contactPos = { x: clamp(p3.x + leg.x * contactFrac, 0.1, 7.9), y: clamp(p3.y + leg.y * contactFrac, 0.1, 3.9) };
+
+        const markers = [
+          { x: 0, y: 4, pos: 'bot', text: '0', role: 'O' },
+          { x: 1, y: 4, pos: 'bot', text: '5', role: 'O' },
+          { x: 2, y: 4, pos: 'bot', text: '10', role: 'O' },
+          { x: 3, y: 4, pos: 'bot', text: '15', role: 'O' },
+          { x: 4, y: 4, pos: 'bot', text: '20', role: 'O' },
+          { x: 5, y: 4, pos: 'bot', text: '25', role: 'O' },
+          { x: 6, y: 4, pos: 'bot', text: '30', role: 'O' },
+          { x: 7, y: 4, pos: 'bot', text: '35', role: 'O' },
+          { x: 8, y: 4, pos: 'bot', text: '40', role: 'O' },
+          { x: 1, y: 4, pos: 'inbot', text: '5', role: 'C3' },
+          { x: 2, y: 4, pos: 'inbot', text: '10', role: 'C3' },
+          { x: 3, y: 4, pos: 'inbot', text: '15', role: 'C3' },
+          { x: 1, y: 0, pos: 'top', text: '10', role: 'C1' },
+          { x: 2, y: 0, pos: 'top', text: '20', role: 'C1' },
+          { x: 3, y: 0, pos: 'top', text: '30', role: 'C1' },
+          { x: 4, y: 0, pos: 'top', text: '40', role: 'C1' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 2쿠션 목표 B 정하기',
+            body: `출발 쪽(아래) 장쿠션에서 왼쪽 코너 0부터 한 칸에 5씩 세어 2쿠션 목표 ${B}(${(B / 5).toFixed(1)}칸)를 잡습니다. 이 지점은 마지막 3쿠션이 아니라 두 번째 장쿠션입니다.`
+          },
+          {
+            title: '2단계 · 출발 수 S 읽기',
+            body: `1적구 충돌 뒤 수구의 진행선을 뒤로 늘려 같은 장쿠션의 출발 수를 읽습니다. 한 칸에 5씩, 반대쪽 끝 코너가 40이므로 출발 수는 ${S}입니다.`
+          },
+          {
+            title: '3단계 · 더하기로 첫 쿠션 찾기',
+            body: `${S} + ${B} = ${A}. 반대쪽(위) 장쿠션에서 한 칸에 10씩 센 ${A} (${(A / 10).toFixed(1)}칸) 지점이 첫 쿠션입니다.`
+          },
+          {
+            title: '4단계 · 무회전 상단 당점 (Ef-0)',
+            body: '좌우 회전을 넣지 않고 위쪽 당점으로 부드럽고 일정하게 밉니다. 좌우 회전이 들어가면 반사가 달라집니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 장→장→단',
+            body: `장① ${A} → 장② 목표 ${B} → 단③ → 4쿠션 방향으로 이어집니다. 입사각과 반사각이 같은 무회전 거울 반사 기준선입니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${S} + ${B} = ${A}`,
+          warn,
+          path: [pO, p1, p2, p3, p4],
+          animPath: [pO, p1, p2, p3, contactPos],
+          cue: pO,
+          obj1: null,
+          obj2,
+          c1Target: p1,
+          c3Target: p2,
+          c1Prefix: '1C',
+          c3Prefix: '2C',
+          c1Label: `${A}`,
+          c3Label: `${B}`,
+          oLabel: `${S}`,
+          markers,
+          steps,
+          tip: { x: 0, y: -0.30, label: '상단 무회전 (Ef-0)', sub: '좌우 회전 없이 부드럽게' },
+          thick: { mode: 'bank', label: '무회전 장→장→단', sub: `2쿠션 목표 ${B}` }
+        };
+      }
+    },
+
+    {
+      id: 'sids-system',
+      name: '시드 시스템',
+      en: "Sid's System · 무회전 2쿠션",
+      categories: ['long'],
+      tag: '곱하기 공식',
+      formulaLabel: '1쿠션 수 = 출발 수 × 2쿠션 도착 수',
+      shortFormula: '출발 × 2쿠션 = 1쿠션',
+      summary: '무회전으로 단쿠션에서 출발해 반대 단쿠션을 맞고 장쿠션 2지점으로 보내는 2쿠션 기준선. 3×2=6이면 1쿠션 0.6칸.',
+      defaults: { S: 3, D: 2 },
+      presets: [
+        { label: '기본 3×2=6 (0.6칸)', vals: { S: 3, D: 2 } },
+        { label: '2×2=4 (0.4칸)', vals: { S: 2, D: 2 } },
+        { label: '4×2=8 (0.8칸)', vals: { S: 4, D: 2 } },
+        { label: '3×1=3 (0.3칸)', vals: { S: 3, D: 1 } }
+      ],
+      sliders: [
+        { key: 'S', label: '출발 수 S (단쿠션, 위 코너부터)', min: 1, max: 4, step: 1, unit: '' },
+        { key: 'D', label: '2쿠션 도착 수 D (1 또는 2)', min: 1, max: 2, step: 1, unit: '' }
+      ],
+      notes: [
+        { title: '곱하기 공식', text: '1쿠션 수 = 출발 수 × 2쿠션 도착 수. 3×2=6이면 반대 단쿠션에서 위 코너 0과 10 사이 60% 지점(0.6칸)을 겨냥합니다.' },
+        { title: '눈금 세 가지', text: '출발 수: 출발 단쿠션 위 코너부터 한 칸에 1(1~4). 1쿠션 수: 반대 단쿠션 위 코너 0부터 한 칸에 10(0~40). 2쿠션 도착 수: 장쿠션의 1·2 두 지점만 사용합니다.' },
+        { title: '무회전 · 2.5~3레일', text: '좌우 회전 없이 상단 당점(0팁)으로 부드럽게 칩니다. 세게 치면 짧아지고 약하면 반사가 흔들립니다.' },
+        { title: '표 눈금과 기하의 차이', text: '시드 눈금은 외우기 쉬운 근사표입니다. 목표 1은 거울 반사로 첫 다이아보다 조금 앞(약 0.89칸)에 떨어지고, 목표 2는 2칸과 정확히 맞습니다. 시뮬레이터는 거울 반사식으로 그립니다.' },
+        { title: '적용 범위', text: '2쿠션 도착 목표는 1·2만 씁니다. 3 이상은 눈금이 일정하지 않아 쓰지 않으며, 장쿠션 출발이나 쿠션에서 떨어진 배치는 별도 보정이 필요합니다.' }
+      ],
+      compute(v) {
+        const S = clamp(v.S, 1, 4);
+        const D = clamp(v.D, 1, 2);
+        const A = S * D; // 1쿠션 수 (10 = 한 칸)
+        const pO = { x: 8, y: S };                          // 출발: 오른쪽 단쿠션, 위 코너(X)부터 S칸
+        const p1 = { x: 0, y: clamp(A / 10, 0.1, 3.9) };    // 1C: 왼쪽 단쿠션
+        const arrivalX = clamp(8 * D / (10 - D), 0.2, 7.8); // 2C: 위 장쿠션 (왼쪽 코너부터 거울 반사식)
+        const p2 = { x: arrivalX, y: 0 };
+        const p3 = nextCushion(p1, p2, 0);                  // 3C: 무회전 거울 반사
+        const p4 = nextCushion(p2, p3, 0);                  // 4C
+
+        // 빨간 공(2적구): 2쿠션 직후 라인 위, 장쿠션에서 0.36칸 안쪽
+        const legLen = Math.hypot(p3.x - p2.x, p3.y - p2.y) || 1;
+        const fracObj = clamp(p3.y > 0.05 ? 0.36 / p3.y : 0.2, 0.06, 0.9);
+        const obj2 = {
+          x: clamp(p2.x + (p3.x - p2.x) * fracObj, 0.3, 7.7),
+          y: clamp(p2.y + (p3.y - p2.y) * fracObj, 0.2, 3.7)
+        };
+        const contactFrac = Math.max(0.02, fracObj - 0.276 / legLen);
+        const contactPos = {
+          x: clamp(p2.x + (p3.x - p2.x) * contactFrac, 0.1, 7.9),
+          y: clamp(p2.y + (p3.y - p2.y) * contactFrac, 0.08, 3.9)
+        };
+
+        const markers = [
+          { x: 8, y: 1, pos: 'right', text: '1', role: 'O' },
+          { x: 8, y: 2, pos: 'right', text: '2', role: 'O' },
+          { x: 8, y: 3, pos: 'right', text: '3', role: 'O' },
+          { x: 8, y: 4, pos: 'right', text: '4', role: 'O' },
+          { x: 0, y: 0, pos: 'left', text: '0', role: 'C1' },
+          { x: 0, y: 1, pos: 'left', text: '10', role: 'C1' },
+          { x: 0, y: 2, pos: 'left', text: '20', role: 'C1' },
+          { x: 0, y: 3, pos: 'left', text: '30', role: 'C1' },
+          { x: 0, y: 4, pos: 'left', text: '40', role: 'C1' },
+          { x: 1, y: 0, pos: 'top', text: '1', role: 'C3' },
+          { x: 2, y: 0, pos: 'top', text: '2', role: 'C3' }
+        ];
+
+        const steps = [
+          {
+            title: '1단계 · 2쿠션 도착 수 D 정하기',
+            body: `위쪽 장쿠션의 왼쪽 코너에서 ${D}번째 다이아(2쿠션 도착 수 ${D})를 목표로 잡습니다. 시드 시스템의 2쿠션 목표는 1 또는 2입니다.`
+          },
+          {
+            title: '2단계 · 출발 수 S 읽기',
+            body: `수구에서 진행선을 뒤로 늘려 오른쪽 단쿠션의 수를 읽습니다. 위 코너부터 한 칸에 1씩 세어 출발 수는 ${S}입니다.`
+          },
+          {
+            title: '3단계 · 곱하기로 1쿠션 찾기',
+            body: `${S} × ${D} = ${A}. 반대쪽(왼쪽) 단쿠션에서 위 코너 0부터 ${A} (${(A / 10).toFixed(1)}칸) 지점을 겨냥합니다. 이 단쿠션 눈금은 한 칸에 10입니다.`
+          },
+          {
+            title: '4단계 · 무회전 · 2.5~3레일',
+            body: '좌우 회전을 뺀 상단 당점(0팁)으로 부드럽게, 2.5~3레일 세기로 밉니다. 좌우 회전이 들어가면 반사각이 달라집니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 단→단→장',
+            body: `오른쪽 단쿠션 출발 ${S} → 왼쪽 단쿠션 ${(A / 10).toFixed(1)}칸 → 위 장쿠션 2쿠션 도착 ${D} → 3쿠션 → 4쿠션 순서로 거울 반사 궤적을 따라갑니다.`
+          }
+        ];
+
+        return {
+          formulaText: `${S} × ${D} = ${A} (1C ${(A / 10).toFixed(1)}칸)`,
+          warn: '',
+          path: [pO, p1, p2, p3, p4],
+          animPath: [pO, p1, p2, contactPos],
+          cue: pO,
+          obj1: null,
+          obj2,
+          c1Target: p1,
+          c3Target: p2,
+          c1Prefix: '1C',
+          c3Prefix: '2C',
+          c1Label: `${A}`,
+          c3Label: `${D}`,
+          oLabel: `${S}`,
+          markers,
+          steps,
+          tip: { x: 0, y: -0.30, label: '상단 무회전 (0팁)', sub: '2.5~3레일 부드럽게' },
+          thick: { mode: 'bank', label: '빈쿠션 · 무회전 2쿠션', sub: `1쿠션 ${(A / 10).toFixed(1)}칸 겨냥` }
+        };
+      }
+    },
+
+    {
+      id: 'cross-table',
+      name: '횡단샷 (장→장→단 대칭)',
+      en: 'Cross-Table (Long-Long-Short)',
+      categories: ['long', 'front'],
+      tag: '횡단 기본',
+      formulaLabel: '1쿠션~출발 간격(Δ) 유지 · 1팁당 반 칸 연장',
+      shortFormula: '장→장 왕복 간격 + 팁 보정',
+      summary: '두 장쿠션을 평행하게 오가며 횡단하는 샷. 무회전 대칭선을 기준으로 팁을 더해 3쿠션 단쿠션 높이를 맞춥니다.',
+      defaults: { startX: 2, gap: 2, tips: 1 },
+      presets: [
+        { label: '무회전 기본 (간격 2)', vals: { startX: 2, gap: 2, tips: 0 } },
+        { label: '1팁 연장 (간격 2)', vals: { startX: 2, gap: 2, tips: 1 } },
+        { label: '좁은 왕복 (간격 1 · 2팁)', vals: { startX: 3, gap: 1, tips: 2 } },
+        { label: '긴 횡단 (간격 2.5 · 1팁)', vals: { startX: 1, gap: 2.5, tips: 1 } }
+      ],
+      sliders: [
+        { key: 'startX', label: '출발 위치 (1~5)', min: 1, max: 5, step: 0.5, unit: '' },
+        { key: 'gap', label: '출발→1쿠션 가로 간격', min: 1, max: 3, step: 0.5, unit: '칸' },
+        { key: 'tips', label: '진행 방향 팁 수', min: 0, max: 3, step: 1, unit: '팁' }
+      ],
+      notes: [
+        { title: '같은 간격의 지그재그', text: '무회전이면 출발→1쿠션 간격만큼 1쿠션→2쿠션도 벌어집니다. 지그재그 삼각형만 그려도 길이 한눈에 보입니다.' },
+        { title: '2쿠션 이후 팁 반응', text: '1쿠션에서는 적게 꺾이다가 2쿠션(두 번째 장쿠션)에서 회전이 살아나며 진행 방향으로 팁당 반 칸 안팎씩 열립니다.' },
+        { title: '볼 퍼스트 vs 빈쿠션', text: '1적구를 두껍게 맞혀 분리각으로 보내면 횡단 속도가 줄어 짧아지기 쉬우니 부드러운 팔로우스루가 유리합니다.' }
+      ],
+      compute(v) {
+        const { startX, gap, tips } = v;
+        const c1x = clamp(startX + gap, 1, 7.6);
+        const c2BaseX = clamp(c1x + gap, 1.5, 8.0);
+        const c2TipX = clamp(c2BaseX + tips * 0.48, 1.5, 8.0);
+        const pO = { x: startX, y: 4 };
+        const p1 = { x: c1x, y: 0 };
+        const p2Base = { x: c2BaseX, y: 4 };
+        const p2 = { x: c2TipX, y: 4 };
+        // Reflect to right short rail (or top rail if enough space) using the shared spin-reflection rule
+        const cg = spinGainForTips(tips);
+        const p3 = nextCushion(p1, p2, cg);
+        const p4 = nextCushion(p2, p3, cg);
+        const warn = c2TipX >= 8.0 ? '오른쪽 코너를 바로 넘어가 단쿠션부터 맞는 짧은 횡단 각입니다.' : '';
+
+        const path = [pO, p1, p2, p3, p4];
+        const refPath = tips > 0 ? [pO, p1, p2Base, nextCushion(p1, p2Base, 0)] : null;
+
+        return {
+          formulaText: `간격 ${gap}칸 · 1C ${c1x.toFixed(1)} → 2C ${c2TipX.toFixed(1)} (+${tips}팁)`,
+          warn,
+          path,
+          refPath,
+          cue: pO,
+          obj1: null,
+          obj2: { x: p3.x + (p4.x - p3.x) * 0.3, y: p3.y + (p4.y - p3.y) * 0.3 },
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: `${c1x.toFixed(1)}`,
+          c3Label: '단쿠션',
+          oLabel: `${startX}`,
+          markers: [1,2,3,4,5,6,7].map(i => ({ x: i, y: 0, pos: 'top', text: `${i}`, role: 'C1' })).concat([1,2,3,4,5,6,7].map(i => ({ x: i, y: 4, pos: 'bot', text: `${i}`, role: 'O' }))),
+          steps: [
+            { title: '1단계 · 출발→1쿠션 가로 간격 재기', body: `출발(${startX})에서 위쪽 장쿠션 ${c1x.toFixed(1)}까지 가로로 ${gap}칸입니다.` },
+            { title: '2단계 · 무회전 대칭 삼각형 그리기', body: `같은 간격(${gap}칸)만큼 내려오면 2쿠션 무회전 도착점은 ${c2BaseX.toFixed(1)} 부근입니다(하얀 점선).` },
+            { title: '3단계 · 진행 방향 팁 더하기', body: tips === 0 ? '무회전 그대로 대칭 궤적을 탑니다.' : `순회전 ${tips}팁을 더해 약 ${(tips * 0.48).toFixed(1)}칸 길게(${c2TipX.toFixed(1)}) 뻗어 갑니다.` },
+            { title: '4단계 · 부드러운 스트로크 유지', body: '횡단은 너무 강하면 입사각이 좁아져 짧아집니다. 3레일 속도로 일정하게 밉니다.' },
+            { title: '5단계 · 샷 실행! 장→장→단 횡단', body: `위 장쿠션 → 아래 장쿠션 → 오른쪽 단쿠션(3쿠션)으로 지그재그 반사됩니다.` }
+          ],
+          tip: {
+            x: tips * 0.22,
+            y: -0.15,
+            label: tips === 0 ? '중단 무회전 (0팁)' : `우상단 ${tips}팁`,
+            sub: `2쿠션 이후 약 +${(tips * 0.48).toFixed(1)}칸`
+          },
+          thick: { mode: 'bank', label: '장→장→단 횡단', sub: `가로 간격 ${gap}칸` }
+        };
+      }
+    },
+
+    {
+      id: 'kiss-avoidance',
+      name: '키스 회피 가이드',
+      en: 'Kiss-Avoidance Principles',
+      categories: ['side', 'reverse'],
+      tag: '실전 필수',
+      formulaLabel: '1적구 반사 길과 수구 길의 시간차 분리',
+      shortFormula: '얇게 빠르게 vs 두껍게·회전으로 빼기',
+      summary: '득점 라인은 완벽한데 1적구와 부딪히는(키스) 배치! 두께·속도 조절로 1적구 길과 수구 길을 어떻게 갈라 놓는지 보여 줍니다.',
+      defaults: { strategy: 1 },
+      presets: [
+        { label: '⚠️ 중간 두께 (키스 위험)', vals: { strategy: 1 } },
+        { label: '✅ 얇게 빠르게 먼저 통과', vals: { strategy: 0 } },
+        { label: '✅ 두껍게·회전으로 분리', vals: { strategy: 2 } }
+      ],
+      sliders: [
+        { key: 'strategy', label: '대처법 (0 얇게 · 1 위험 · 2 두껍게)', min: 0, max: 2, step: 1, unit: '' }
+      ],
+      notes: [
+        { title: '키스가 나는 진짜 이유', text: '수구가 1쿠션·2쿠션을 도는 시간과 1적구가 맞은편 쿠션을 맞고 되돌아오는 시간이 겹칠 때 같은 지점에서 충돌합니다.' },
+        { title: '방법 ① 얇게 + 빠르게', text: '1/4(2/8) 이하로 얇게 쳐서 1적구가 느리게 움직이게 두면, 수구가 위험 구간을 먼저 지나가 키스를 피합니다.' },
+        { title: '방법 ② 두껍게 + 회전', text: '반두께 이상(4/8~6/8)으로 두껍게 밀면 1적구가 옆으로 크게 벗어나 다른 길로 빠지고, 부족한 각도는 팁으로 채웁니다.' }
+      ],
+      compute(v) {
+        const strat = v.strategy;
+        const pO = { x: 4.5, y: 3.35 };
+        const obj1 = { x: 4.2, y: 1.5 };
+        const obj2 = { x: 1.6, y: 3.2 };
+
+        if (strat === 1) {
+          // Danger! Yellow ball bounces off the top rail and really crosses the cue path on 1C→2C.
+          const c1p = { x: 3.0, y: 0 };
+          const c2p = { x: 0, y: 1.7 };
+          const kP = { x: (c1p.x + c2p.x) / 2, y: (c1p.y + c2p.y) / 2 }; // 1C→2C 구간 정중앙 = 실제 교차점
+          const tMirror = obj1.y / (obj1.y + kP.y);  // 위 쿠션(y=0)에서의 반사점
+          const tPt = { x: obj1.x + (kP.x - obj1.x) * tMirror, y: 0 };
+          return {
+            formulaText: '중간(3/8) · 보통 속도 → 키스 위험!',
+            warn: '노란 공(1적구)이 위 쿠션에서 튀어 돌아오며 수구의 1→2쿠션 길과 정면으로 겹칩니다!',
+            path: [pO, obj1, c1p, c2p, obj2],
+            obj1Path: [obj1, tPt, kP],
+            kissPoint: kP,
+            cue: pO,
+            obj1,
+            obj2,
+            c1Target: c1p,
+            c3Target: c2p,
+            c1Label: '1C',
+            c3Label: '키스 주의',
+            oLabel: '수구',
+            markers: [],
+            steps: [
+              { title: '1단계 · 노란 공 반사 길 먼저 예측', body: '많은 실수가 내 공 길만 보고 1적구가 어디로 튕겨 나올지 놓치면서 생깁니다.' },
+              { title: '2단계 · 위 쿠션 왕복 시간 비교', body: '3/8 두께로 평범하게 치면 노란 공이 위 쿠션을 맞고 되돌아와 수구의 1→2쿠션 길과 겹칩니다.' },
+              { title: '3단계 · 교차점(✕) 확인', body: '빨간 ✕ 표시 구간에서 두 공이 동시에 만나 수구가 엉뚱한 데로 튕겨 버립니다.' },
+              { title: '4단계 · 슬라이더로 해법 전환', body: '0(얇게 빠르게) 또는 2(두껍게·회전 추가)로 바꿔 노란 공 점선이 어떻게 비켜 가는지 확인해 보세요.' },
+              { title: '5단계 · 샷 실행! 충돌 시뮬레이션', body: '빨간 ✕ 지점을 지나가는 타이밍을 눈으로 익혀 두면 실전에서 키스가 바로 보입니다.' }
+            ],
+            tip: { x: -0.35, y: -0.1, label: '중간 3/8 · 1.5팁', sub: '⚠️ 타이밍 겹침 구간' },
+            thick: { mode: 'frac', num: 3, label: '3/8 두께 (주의)', sub: '키스 발생 위험 높음' }
+          };
+        }
+
+        if (strat === 0) {
+          // Thin & fast: yellow ball barely moves away slow; cue zooms past safely
+          return {
+            formulaText: '얇게(2/8) + 빠르게 → 수구 선행 통과 ✓',
+            warn: '',
+            path: [pO, obj1, { x: 3.6, y: 0 }, { x: 0, y: 2.1 }, obj2],
+            obj1Path: [obj1, { x: 3.2, y: 0.25 }, { x: 2.6, y: 0.65 }],
+            cue: pO,
+            obj1,
+            obj2,
+            c1Target: { x: 3.6, y: 0 },
+            c3Target: { x: 0, y: 2.1 },
+            c1Label: '1C',
+            c3Label: '안전 통과',
+            oLabel: '수구',
+            markers: [],
+            steps: [
+              { title: '1단계 · 1적구 이동 속도 줄이기', body: '두께를 2/8로 얇게 만들면 노란 공은 천천히 짧게만 움직입니다.' },
+              { title: '2단계 · 수구 속도 살리기', body: '회전을 적당히 조절해 수구가 위험 구역을 노란 공보다 먼저 통과하도록 만듭니다.' },
+              { title: '3단계 · 노란 공 점선 확인', body: '노란 점선이 짧게 위쪽에만 머물러 수구 길과 시간차가 크게 벌어집니다.' },
+              { title: '4단계 · 얇은 두께 + 경쾌한 스트로크', body: '2/8 두께를 정확히 겨냥하고 부드럽고 빠른 팔로우스루로 칩니다.' },
+              { title: '5단계 · 샷 실행! 안전하게 득점', body: '충돌 없이 깨끗하게 1쿠션 → 2쿠션을 돌아 빨간 공으로 들어옵니다.' }
+            ],
+            tip: { x: -0.45, y: -0.22, label: '좌상단 2팁 (얇게)', sub: '✓ 선행 통과로 회피' },
+            thick: { mode: 'frac', num: 2, label: '2/8 두께 (안전)', sub: '1적구 느리게 보내기' }
+          };
+        }
+
+        // Thick + spin: yellow ball kicked wide far left/right away from danger line
+        return {
+          formulaText: '두껍게(5/8) + 강한 회전 → 1적구 멀리 빼내기 ✓',
+          warn: '',
+          path: [pO, obj1, { x: 2.3, y: 0 }, { x: 0, y: 1.4 }, obj2],
+          obj1Path: [obj1, { x: 5.7, y: 0 }, { x: 6.9, y: 1.7 }],
+          cue: pO,
+          obj1,
+          obj2,
+          c1Target: { x: 2.3, y: 0 },
+          c3Target: { x: 0, y: 1.4 },
+          c1Label: '1C',
+          c3Label: '안전 분리',
+          oLabel: '수구',
+          markers: [],
+          steps: [
+            { title: '1단계 · 1적구 반사 방향 자체 바꾸기', body: '5/8 이상 두껍게 맞히면 노란 공이 오른쪽 장쿠션 쪽으로 크게 튕겨 나갑니다.' },
+            { title: '2단계 · 에너지를 1적구에 넘기기', body: '두께가 두꺼운 만큼 1적구와 수구의 길이 아예 반대 방향으로 갈라집니다.' },
+            { title: '3단계 · 부족한 각도는 팁으로 보충', body: '볼 시스템 원리대로 두께를 올린 만큼 강한 회전(3팁)으로 3쿠션 각도를 맞춥니다.' },
+            { title: '4단계 · 두꺼운 5/8 + 중단 3팁', body: '밀림을 조절하기 위해 중단 쪽으로 당점을 내려 3팁을 준비합니다.' },
+            { title: '5단계 · 샷 실행! 완벽한 진로 분리', body: '노란 공은 오른쪽으로, 수구는 왼쪽으로 깨끗하게 갈라지며 득점합니다.' }
+          ],
+          tip: { x: -0.62, y: 0.05, label: '좌중단 3팁 (두껍게)', sub: '✓ 진로 분리로 회피' },
+          thick: { mode: 'frac', num: 5, label: '5/8 두께 (안전)', sub: '1적구 반대쪽 분리' }
+        };
+      }
+    },
+
+    {
+      id: 'thickness-basics',
+      name: '기초: 두께 8등분 & 분리각',
+      en: 'Thickness & Separation Angle',
+      categories: ['reverse', 'side'],
+      tag: '기본기',
+      formulaLabel: '1적구 8등분 · 무회전 90° 분리각 기준',
+      shortFormula: 'n/8 두께 × 회전 조합',
+      summary: '모든 시스템의 바탕이 되는 1적구 겹침 두께와 회전량에 따른 수구 진행 변화를 직관적으로 익힙니다.',
+      defaults: { num: 4, tip: 0 },
+      presets: [
+        { label: '1/2 반두께 · 무회전', vals: { num: 4, tip: 0 } },
+        { label: '1/4 얇게 · 우 2팁', vals: { num: 2, tip: 2 } },
+        { label: '3/4 두껍게 · 좌 2팁', vals: { num: 6, tip: -2 } },
+        { label: '1/8 극박 · 무회전', vals: { num: 1, tip: 0 } }
+      ],
+      sliders: [
+        { key: 'num', label: '두께 (n/8)', min: 1, max: 7, step: 1, unit: '/8' },
+        { key: 'tip', label: '좌/우 회전 (−3 좌 ~ +3 우)', min: -3, max: 3, step: 1, unit: '팁' }
+      ],
+      notes: [
+        { title: '정확한 이미지 볼(고스트 볼)', text: '두께는 눈대중이 아니라 "맞는 순간 흰 공이 어디에 겹치는지"로 봅니다. 4/8(반두께)은 흰 공 중심이 노란 공 끝선에 걸리는 지점입니다.' },
+        { title: '1/2~1/4에서 회전 효율 최고', text: '같은 2팁을 줘도 스트로크가 흔들리면 결과가 크게 바뀝니다. 먼저 4/8(반두께)·중단으로 직선 분리각을 일정하게 만드는 연습부터 추천합니다.' },
+        { title: '시스템의 실제 뜻', text: '앞선 모든 시스템은 결국 이 두께와 회전으로 "1쿠션을 정확히 어느 지점으로 보내는가"를 숫자로 줄인 지도입니다.' }
+      ],
+      compute(v) {
+        const num = v.num;
+        const tip = v.tip;
+        const pO = { x: 2.0, y: 3.1 };
+        const obj1 = { x: 4.0, y: 2.0 };
+        // Thin (1/8) cue continues nearly straight toward (7.5, 0); thick (7/8) deflects sharply right-down
+        const deflAngle = -0.35 + (num - 1) * 0.14;
+        const p1 = { x: clamp(6.6 - (num - 3) * 0.45, 4.5, 7.9), y: 0 };
+        // 1C·2C·3C 모두 실제 반사각(입사각 = 반사각 + 좌/우 팁 보정)으로 이어지게 계산
+        const spinGain = spinGainForTips(tip);
+        const p2 = nextCushion(obj1, p1, spinGain);
+        const p3 = nextCushion(p1, p2, spinGain);
+        // 2적구(빨간 공)는 3쿠션 도착 지점 바로 안쪽
+        let obj2Pos;
+        if (p3.y > 2.5) obj2Pos = { x: clamp(p3.x, 0.3, 7.7), y: p3.y - 0.55 };
+        else if (p3.y < 1.5) obj2Pos = { x: clamp(p3.x, 0.3, 7.4), y: p3.y + 0.55 };
+        else obj2Pos = { x: p3.x - 0.55, y: p3.y };
+
+        const labelTip = tip === 0 ? '중단 무회전 (0팁)' : (tip > 0 ? `우회전 +${tip}팁` : `좌회전 ${Math.abs(tip)}팁`);
+        const fracNames = { 1: '극박(1/8)', 2: '1/4 두께', 3: '3/8 두께', 4: '반두께(1/2)', 5: '5/8 두께', 6: '3/4 두께', 7: '7/8 두꺼움' };
+
+        const steps = [
+          {
+            title: '1단계 · 1적구 8등분 눈금 보기',
+            body: `노란 공의 지름을 8등분해 오른쪽(또는 왼쪽) 면에서 ${num}/8만큼 겹치는 위치를 잡습니다.`
+          },
+          {
+            title: '2단계 · 두께 슬라이더로 각도 체감',
+            body: `현재 ${fracNames[num]}! 얇을수록 흰 공은 덜 꺾이고, 두꺼울수록 노란 공 쪽으로 에너지를 더 넘깁니다.`
+          },
+          {
+            title: '3단계 · 좌·우 회전 추가',
+            body: `${labelTip} — 쿠션에 닿은 뒤 진행 각도가 ${tip === 0 ? '자연 반사 기준으로' : (tip > 0 ? '오른쪽(길게/짧게)으로' : '왼쪽 방향으로')} 변합니다.`
+          },
+          {
+            title: '4단계 · 당점과 이미지 볼 확인',
+            body: '아래 당점 원과 겹침 그림을 함께 보며 샷 순간의 흰 공 위치를 머릿속에 고정합니다.'
+          },
+          {
+            title: '5단계 · 샷 실행! 쿠션 반사 관찰',
+            body: '1적구 충돌 후 수구가 1쿠션 → 2쿠션 → 3쿠션으로 이어지는 반사각을 눈으로 익혀 보세요.'
+          }
+        ];
+
+        return {
+          formulaText: `${fracNames[num]} · ${labelTip}`,
+          warn: '',
+          path: [pO, obj1, p1, p2, p3],
+          cue: pO,
+          obj1,
+          obj2: obj2Pos,
+          c1Target: p1,
+          c3Target: p3,
+          c1Label: '1C',
+          c3Label: '3C',
+          oLabel: '수구',
+          markers: [
+            { x: 2, y: 4, pos: 'bot', text: '2', role: 'O' },
+            { x: 4, y: 4, pos: 'bot', text: '4', role: 'O' },
+            { x: 6, y: 4, pos: 'bot', text: '6', role: 'O' }
+          ],
+          steps,
+          tip: { x: tip * 0.22, y: 0, label: labelTip, sub: '좌/우 팁 반사 변화' },
+          thick: { mode: 'frac', num, label: `${num}/8 두께`, sub: fracNames[num] }
+        };
+      }
+    }
+  ];
+
+  // ---- State ----
+  let activeCategory = 'all';
+  let onlyFavTop = false;
+  let activeId = SYSTEMS[0].id;
+  let mobileExpanded = true;
+  let stepIdx = 0; // 0..4
+  let isPlaying = false;
+  let animT = 0; // 0..1 progress along path
+  let speed = 1;
+  let rafId = null;
+  let stepTimer = null;
+  let lastFrame = 0;
+
+  // Per-system slider values
+  const valsBySys = {};
+  SYSTEMS.forEach(s => { valsBySys[s.id] = { ...s.defaults }; });
+
+  // ---- DOM refs ----
+  const $ = (id) => document.getElementById(id);
+  const categoryStrip = $('categoryStrip');
+  const sysList = $('sysList');
+  const libCountText = $('libCountText');
+  const favCountText = $('favCountText');
+  const onlyFavTopBtn = $('onlyFavTop');
+  const soundToggleBtn = $('soundToggle');
+  const stageDock = $('stageDock');
+  const stageAnchor = $('stageAnchor');
+  const stageTitle = $('stageTitle');
+  const stageSub = $('stageSub');
+  const stageFavBtn = $('stageFavBtn');
+  const stageDoneBtn = $('stageDoneBtn');
+  const formulaMain = $('formulaMain');
+  const formulaLive = $('formulaLive');
+  const tableSvg = $('tableSvg');
+  const stepDots = $('stepDots');
+  const stepTitle = $('stepTitle');
+  const stepBody = $('stepBody');
+  const prevStepBtn = $('prevStepBtn');
+  const nextStepBtn = $('nextStepBtn');
+  const playBtn = $('playBtn');
+  const resetBtn = $('resetBtn');
+  const presetRow = $('presetRow');
+  const sliderArea = $('sliderArea');
+  const comboArea = $('comboArea');
+  const warnBox = $('warnBox');
+  const rangeHint = $('rangeHint');
+  const tipSvg = $('tipSvg');
+  const tipCap = $('tipCap');
+  const tipSub = $('tipSub');
+  const thickSvg = $('thickSvg');
+  const thickCap = $('thickCap');
+  const thickSub = $('thickSub');
+  const notesList = $('notesList');
+
+  function getSys() {
+    return SYSTEMS.find(s => s.id === activeId) || SYSTEMS[0];
+  }
+
+  // ---- Render Categories ----
+  function renderCategories() {
+    categoryStrip.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + ((onlyFavTop ? 'fav' : activeCategory) === cat.id ? ' active' : '');
+      b.textContent = cat.label;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String((onlyFavTop ? 'fav' : activeCategory) === cat.id));
+      b.addEventListener('click', () => {
+        if (cat.id === 'fav') {
+          onlyFavTop = true;
+          activeCategory = 'fav';
+        } else {
+          onlyFavTop = false;
+          activeCategory = cat.id;
+        }
+        onlyFavTopBtn.classList.toggle('active', onlyFavTop);
+        onlyFavTopBtn.setAttribute('aria-pressed', String(onlyFavTop));
+        renderCategories();
+        renderList();
+      });
+      categoryStrip.appendChild(b);
+    });
+  }
+
+  function isMobileLayout() {
+    return window.innerWidth < 900;
+  }
+
+  function parkStageInDock() {
+    if (stageAnchor.parentNode !== stageDock) {
+      stageDock.appendChild(stageAnchor);
+    }
+    stageAnchor.classList.remove('inline-stage');
+  }
+
+  // ---- Render System List ----
+  function renderList() {
+    const filtered = SYSTEMS.filter(s => {
+      if (activeCategory === 'fav' || onlyFavTop) return isFav(s.id);
+      if (activeCategory === 'all') return true;
+      return s.categories.includes(activeCategory);
+    });
+
+    const favN = SYSTEMS.filter(s => isFav(s.id)).length;
+    const doneN = SYSTEMS.filter(s => isDone(s.id)).length;
+    libCountText.textContent = `표시 ${filtered.length}개 / 전체 ${SYSTEMS.length}개`;
+    favCountText.textContent = `⭐ ${favN} · ✓ ${doneN}`;
+
+    // Always detach stageAnchor safely before clearing the list DOM.
+    parkStageInDock();
+    sysList.innerHTML = '';
+
+    const mobile = isMobileLayout();
+    let mountedInline = false;
+
+    if (filtered.length === 0) {
+      const e = document.createElement('div');
+      e.className = 'empty-box';
+      e.textContent = '담아 둔 시스템이 아직 없어요. 별(☆) 버튼을 눌러 내가 연습할 법칙만 골라 보세요.';
+      sysList.appendChild(e);
+      if (mobile) {
+        stageDock.classList.add('empty-dock');
+        stageAnchor.style.display = 'none';
+      } else {
+        stageDock.classList.remove('empty-dock');
+        stageAnchor.style.display = '';
+      }
+      return;
+    }
+
+    filtered.forEach(s => {
+      const isSelected = s.id === activeId;
+      const isOpen = mobile && isSelected && mobileExpanded;
+
+      const entry = document.createElement('div');
+      entry.className = 'sys-entry' + (isOpen ? ' open' : '');
+      entry.dataset.id = s.id;
+
+      const row = document.createElement('div');
+      row.className = 'sys-item' + (isSelected ? ' selected' : '');
+
+      const main = document.createElement('button');
+      main.type = 'button';
+      main.className = 'sys-main';
+      main.setAttribute('aria-expanded', String(mobile ? isOpen : isSelected));
+      main.innerHTML = `
+        <div class="sys-top">
+          <span class="sys-name">${s.name}</span>
+          <span class="sys-tag">${s.tag}</span>
+          ${isDone(s.id) ? '<span class="sys-tag done-tag">완료</span>' : ''}
+          <span class="sys-chevron" aria-hidden="true">▾</span>
+        </div>
+        <div class="sys-formula mono">${s.shortFormula}</div>
+        <div class="sys-desc">${s.summary}</div>
+      `;
+      main.addEventListener('click', () => {
+        stopPlay();
+        if (isMobileLayout() && activeId === s.id) {
+          mobileExpanded = !mobileExpanded;
+          renderList();
+          if (mobileExpanded) {
+            renderStage(true);
+            const target = sysList.querySelector(`.sys-entry[data-id="${s.id}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+        activeId = s.id;
+        mobileExpanded = true;
+        stepIdx = 0;
+        animT = 0;
+        renderList();
+        renderStage(true);
+        if (isMobileLayout()) {
+          const target = sysList.querySelector(`.sys-entry[data-id="${s.id}"]`);
+          if (target) {
+            requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          }
+        }
+      });
+
+      const star = document.createElement('button');
+      star.type = 'button';
+      const fav = isFav(s.id);
+      star.className = 'star-btn' + (fav ? ' on' : '');
+      star.setAttribute('aria-label', fav ? `${s.name} 내 목록에서 빼기` : `${s.name} 내 목록에 담기`);
+      star.textContent = fav ? '★' : '☆';
+      star.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        toggleFav(s.id);
+        renderList();
+        updateStageBadges();
+      });
+
+      row.appendChild(main);
+      row.appendChild(star);
+      entry.appendChild(row);
+
+      if (isOpen) {
+        stageAnchor.classList.add('inline-stage');
+        stageAnchor.style.display = '';
+        entry.appendChild(stageAnchor);
+        mountedInline = true;
+      }
+
+      sysList.appendChild(entry);
+    });
+
+    if (mobile) {
+      stageDock.classList.add('empty-dock');
+      if (!mountedInline) stageAnchor.style.display = 'none';
+    } else {
+      stageDock.classList.remove('empty-dock');
+      stageAnchor.style.display = '';
+    }
+  }
+
+  function updateStageBadges() {
+    const s = getSys();
+    const fav = isFav(s.id);
+    const done = isDone(s.id);
+    stageFavBtn.classList.toggle('on', fav);
+    stageFavBtn.textContent = fav ? '★ 담김' : '☆ 담기';
+    stageDoneBtn.classList.toggle('done-on', done);
+    stageDoneBtn.textContent = done ? '✓ 완료됨' : '✓ 완료';
+  }
+
+  // ---- Tip & Thickness SVG visualizers ----
+  function renderTipSvg(tip) {
+    const cx = 60, cy = 60, r = 42;
+    const dx = clamp(tip.x, -0.78, 0.78) * r;
+    const dy = clamp(tip.y, -0.78, 0.78) * r;
+    tipSvg.innerHTML = `
+      <defs>
+        <radialGradient id="cueGrad" cx="35%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="65%" stop-color="#EAE4D3"/>
+          <stop offset="100%" stop-color="#B0A895"/>
+        </radialGradient>
+      </defs>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#cueGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="rgba(20,30,40,0.22)" stroke-dasharray="3 3"/>
+      <line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="rgba(20,30,40,0.22)" stroke-dasharray="3 3"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.52}" fill="none" stroke="rgba(20,30,40,0.16)" stroke-dasharray="2 3"/>
+      <circle cx="${cx + dx}" cy="${cy + dy}" r="9" fill="#E04B4B" stroke="#FFFFFF" stroke-width="2.2"/>
+      <circle cx="${cx + dx}" cy="${cy + dy}" r="2.5" fill="#FFFFFF"/>
+    `;
+    tipCap.textContent = tip.label;
+    tipSub.textContent = tip.sub;
+  }
+
+  function renderThickSvg(thick) {
+    if (thick.mode === 'bank') {
+      thickSvg.innerHTML = `
+        <rect x="14" y="18" width="92" height="16" rx="4" fill="#16598E" stroke="#ECC063" stroke-width="1.5"/>
+        <circle cx="60" cy="26" r="3" fill="#FFFFFF"/>
+        <line x1="88" y1="98" x2="60" y2="34" stroke="#FAF7EE" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <circle cx="88" cy="96" r="11" fill="#FAF7EE" stroke="#222" stroke-width="1"/>
+        <polygon points="56,42 60,31 67,39" fill="#ECC063"/>
+      `;
+    } else {
+      // 8-division overlap graphic: yellow object ball at center-top, white cue overlapping by n/8
+      const r = 26;
+      const objX = 68, objY = 58;
+      // 0/8 => completely left (gap = 2r), 8/8 => center overlap (dx = 0)
+      const shift = (1 - thick.num / 8) * (2 * r);
+      const cueX = objX - shift;
+      thickSvg.innerHTML = `
+        <defs>
+          <radialGradient id="yBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF09A"/>
+            <stop offset="60%" stop-color="#F2C94C"/>
+            <stop offset="100%" stop-color="#B08412"/>
+          </radialGradient>
+        </defs>
+        <circle cx="${objX}" cy="${objY}" r="${r}" fill="url(#yBall)" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/>
+        <line x1="${objX - r}" y1="${objY - r - 6}" x2="${objX - r}" y2="${objY + r + 8}" stroke="rgba(255,255,255,0.35)" stroke-dasharray="2 3"/>
+        <line x1="${objX}" y1="${objY - r - 6}" x2="${objX}" y2="${objY + r + 8}" stroke="rgba(236,192,99,0.55)" stroke-dasharray="2 2"/>
+        <circle cx="${cueX}" cy="${objY + 14}" r="${r}" fill="rgba(250,247,238,0.88)" stroke="#16181A" stroke-width="1.4"/>
+        <line x1="${cueX}" y1="108" x2="${cueX}" y2="${objY + 14}" stroke="#ECC063" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="60" y="18" text-anchor="middle" fill="#ECC063" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">${thick.num} / 8</text>
+      `;
+    }
+    thickCap.textContent = thick.label;
+    thickSub.textContent = thick.sub;
+  }
+
+  // ---- Path utilities for animation ----
+  function pathLengths(pts) {
+    const segs = [];
+    let total = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const d = Math.hypot(px(b.x) - px(a.x), py(b.y) - py(a.y));
+      segs.push(d);
+      total += d;
+    }
+    return { segs, total };
+  }
+
+  function pointAlong(pts, t) {
+    const { segs, total } = pathLengths(pts);
+    if (total <= 0) return { x: px(pts[0].x), y: py(pts[0].y), segIdx: 0 };
+    let dist = clamp(t, 0, 1) * total;
+    for (let i = 0; i < segs.length; i++) {
+      if (dist <= segs[i] || i === segs.length - 1) {
+        const u = segs[i] > 0 ? clamp(dist / segs[i], 0, 1) : 1;
+        return {
+          x: px(pts[i].x) + (px(pts[i + 1].x) - px(pts[i].x)) * u,
+          y: py(pts[i].y) + (py(pts[i + 1].y) - py(pts[i].y)) * u,
+          segIdx: i
+        };
+      }
+      dist -= segs[i];
+    }
+    const last = pts[pts.length - 1];
+    return { x: px(last.x), y: py(last.y), segIdx: pts.length - 2 };
+  }
+
+  function polylineStr(pts, upToT = 1) {
+    if (pts.length < 2) return '';
+    if (upToT >= 0.999) return pts.map(p => `${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join(' ');
+    const { segs, total } = pathLengths(pts);
+    let rem = clamp(upToT, 0, 1) * total;
+    const out = [`${px(pts[0].x).toFixed(1)},${py(pts[0].y).toFixed(1)}`];
+    for (let i = 0; i < segs.length; i++) {
+      if (rem >= segs[i]) {
+        out.push(`${px(pts[i + 1].x).toFixed(1)},${py(pts[i + 1].y).toFixed(1)}`);
+        rem -= segs[i];
+      } else {
+        const u = segs[i] > 0 ? rem / segs[i] : 0;
+        const xx = px(pts[i].x) + (px(pts[i + 1].x) - px(pts[i].x)) * u;
+        const yy = py(pts[i].y) + (py(pts[i + 1].y) - py(pts[i].y)) * u;
+        out.push(`${xx.toFixed(1)},${yy.toFixed(1)}`);
+        break;
+      }
+    }
+    return out.join(' ');
+  }
+
+  // ---- Helper: crisp pill label inside table ----
+  function svgCallout(cx, cy, text, color, bg, stroke, fontSize = 15.5) {
+    // Estimate visual width (Korean chars ~1.0em, ASCII ~0.62em)
+    let ems = 0;
+    for (const ch of text) ems += ch.charCodeAt(0) > 127 ? 1.0 : 0.62;
+    const w = Math.max(46, Math.round(ems * fontSize + 16));
+    const h = Math.round(fontSize + 11);
+    const clampedX = clamp(cx, X0 + w / 2 + 4, X0 + TW - w / 2 - 4);
+    const clampedY = clamp(cy, Y0 + h / 2 + 4, Y0 + TH - h / 2 - 4);
+    return svgCalloutAt({ ax: clampedX, ay: clampedY, w, h }, text, color, bg, stroke, fontSize);
+  }
+
+  function svgCalloutAt(pos, text, color, bg, stroke, fontSize = 15.5) {
+    const { ax: clampedX, ay: clampedY, w, h } = pos;
+    return `
+      <rect x="${(clampedX - w / 2).toFixed(1)}" y="${(clampedY - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="${Math.round(h / 2)}" fill="${bg}" stroke="${stroke}" stroke-width="1.4"/>
+      <text x="${clampedX.toFixed(1)}" y="${(clampedY + 1).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${color}" font-size="${fontSize}" font-weight="700" font-family="Pretendard, sans-serif">${text}</text>
+    `;
+  }
+
+  // ---- Draw Billiard Table SVG ----
+  function renderTable() {
+    const s = getSys();
+    const d = s.compute(valsBySys[s.id]);
+    // Always show rail & table numbers so they're readable from step 1.
+    const showMarkers = true;
+    const showAim = stepIdx >= 2;
+    const showFullGhost = stepIdx >= 3;
+    const showMotion = stepIdx === 4;
+    const hasInbot = !!(d.markers && d.markers.some(m => m.pos === 'inbot'));
+
+    let svg = `
+      <defs>
+        <radialGradient id="clothLight" cx="50%" cy="46%" r="65%">
+          <stop offset="0%" stop-color="#1E6DA8"/>
+          <stop offset="72%" stop-color="#155384"/>
+          <stop offset="100%" stop-color="#0E3B61"/>
+        </radialGradient>
+        <linearGradient id="railWood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#452B1B"/>
+          <stop offset="50%" stop-color="#321E13"/>
+          <stop offset="100%" stop-color="#24150C"/>
+        </linearGradient>
+        <radialGradient id="cueBallG" cx="34%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="65%" stop-color="#ECE6D5"/>
+          <stop offset="100%" stop-color="#A8A08D"/>
+        </radialGradient>
+        <radialGradient id="yelBallG" cx="34%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFF3A0"/>
+          <stop offset="60%" stop-color="#F2C94C"/>
+          <stop offset="100%" stop-color="#A77A0F"/>
+        </radialGradient>
+        <radialGradient id="redBallG" cx="34%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FF9B9B"/>
+          <stop offset="58%" stop-color="#E04B4B"/>
+          <stop offset="100%" stop-color="#8C1D1D"/>
+        </radialGradient>
+        <filter id="ballSh" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="2" dy="3" stdDeviation="2.4" flood-color="rgba(0,0,0,0.48)"/>
+        </filter>
+      </defs>
+
+      <!-- Outer Wood Frame -->
+      <rect x="0" y="0" width="${VB_W}" height="${VB_H}" rx="16" fill="url(#railWood)"/>
+      <!-- Inner Cushion Bevel -->
+      <rect x="${X0 - 11}" y="${Y0 - 11}" width="${TW + 22}" height="${TH + 22}" rx="9" fill="#0B3050"/>
+      <!-- Playable Tournament Cloth -->
+      <rect x="${X0}" y="${Y0}" width="${TW}" height="${TH}" rx="4" fill="url(#clothLight)"/>
+
+      <!-- Subtle Guide Grid -->
+      <g stroke="rgba(255,255,255,0.085)" stroke-width="1">
+    `;
+    for (let i = 1; i < 8; i++) svg += `<line x1="${px(i)}" y1="${Y0}" x2="${px(i)}" y2="${Y0 + TH}"/>`;
+    for (let j = 1; j < 4; j++) svg += `<line x1="${X0}" y1="${py(j)}" x2="${X0 + TW}" y2="${py(j)}"/>`;
+    svg += `</g>`;
+
+    // Diamond inlays on wood frame (positioned snugly beside cushion bevel so big numbers sit cleanly outside)
+    svg += `<g fill="#F0EBDC" opacity="0.95">`;
+    for (let i = 0; i <= 8; i++) {
+      const x = px(i);
+      svg += `<polygon points="${x},44 ${x + 5},50 ${x},56 ${x - 5},50"/>`;
+      svg += `<polygon points="${x},436 ${x + 5},442 ${x},448 ${x - 5},442"/>`;
+    }
+    for (let j = 1; j <= 3; j++) {
+      const y = py(j);
+      svg += `<polygon points="44,${y} 50,${y - 5} 56,${y} 50,${y + 5}"/>`;
+      svg += `<polygon points="784,${y} 790,${y - 5} 796,${y} 790,${y + 5}"/>`;
+    }
+    svg += `</g>`;
+
+    // Center foot spot marks
+    svg += `
+      <circle cx="${px(2)}" cy="${py(2)}" r="2.8" fill="rgba(255,255,255,0.38)"/>
+      <circle cx="${px(4)}" cy="${py(2)}" r="2.8" fill="rgba(255,255,255,0.38)"/>
+      <circle cx="${px(6)}" cy="${py(2)}" r="2.8" fill="rgba(255,255,255,0.38)"/>
+    `;
+
+    // Step 1 highlight: target 3C zone + obj2
+    if (d.c3Target) {
+      const c3x = px(d.c3Target.x), c3y = py(d.c3Target.y);
+      svg += `<circle cx="${c3x}" cy="${c3y}" r="${stepIdx === 0 ? 17 : 12}" fill="rgba(103,213,255,0.22)" stroke="#67D5FF" stroke-width="${stepIdx === 0 ? 3 : 2}"/>`;
+    }
+
+    // Optional reference zero-english dashed path (Half / Cross-table)
+    if (d.refPath && showAim) {
+      svg += `<polyline points="${polylineStr(d.refPath)}" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2" stroke-dasharray="5 6"/>`;
+    }
+
+    // Optional mirror symmetry helper line (1:1 / 1:2 Bank)
+    if (d.auxLine && showMarkers) {
+      svg += `<line x1="${px(d.auxLine[0].x)}" y1="${py(d.auxLine[0].y)}" x2="${px(d.auxLine[1].x)}" y2="${py(d.auxLine[1].y)}" stroke="rgba(103,213,255,0.55)" stroke-width="2" stroke-dasharray="4 5"/>`;
+    }
+
+    // Optional 1st object ball travel path (Kiss-avoidance)
+    if (d.obj1Path && showAim) {
+      svg += `<polyline points="${polylineStr(d.obj1Path)}" fill="none" stroke="#F2C94C" stroke-width="2.6" stroke-dasharray="5 5" opacity="0.9"/>`;
+    }
+    if (d.kissPoint && showAim) {
+      const kx = px(d.kissPoint.x), ky = py(d.kissPoint.y);
+      svg += `
+        <circle cx="${kx}" cy="${ky}" r="18" fill="rgba(224,75,75,0.26)" stroke="#FF6B6B" stroke-width="2.5"/>
+        <text x="${kx}" y="${ky + 1}" text-anchor="middle" dominant-baseline="middle" fill="#FFD1D1" font-size="18" font-weight="800">✕</text>
+      `;
+    }
+
+    // Aim line (step 2+)
+    if (showAim) {
+      if (d.obj1) {
+        svg += `<line x1="${px(d.cue.x)}" y1="${py(d.cue.y)}" x2="${px(d.obj1.x)}" y2="${py(d.obj1.y)}" stroke="#ECC063" stroke-width="3.2" stroke-dasharray="7 5"/>`;
+      } else {
+        svg += `<line x1="${px(d.cue.x)}" y1="${py(d.cue.y)}" x2="${px(d.c1Target.x)}" y2="${py(d.c1Target.y)}" stroke="#ECC063" stroke-width="3.2" stroke-dasharray="7 5"/>`;
+      }
+      svg += `<circle cx="${px(d.c1Target.x)}" cy="${py(d.c1Target.y)}" r="13" fill="rgba(236,192,99,0.24)" stroke="#ECC063" stroke-width="2.6"/>`;
+    }
+
+    // Full preview dashed trajectory (step 3+)
+    if (showFullGhost) {
+      svg += `<polyline points="${polylineStr(d.path)}" fill="none" stroke="rgba(250,247,238,0.45)" stroke-width="2.3" stroke-dasharray="6 6"/>`;
+    }
+
+    // Animated solid trail (step 4) — five-and-half stops at the red ball (animPath)
+    const animPts = d.animPath || d.path;
+    if (showMotion) {
+      svg += `<polyline points="${polylineStr(animPts, animT)}" fill="none" stroke="#ECC063" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>`;
+    }
+
+    // High-contrast point markers with rounded pill backdrops (always visible!)
+    if (showMarkers && d.markers) {
+      d.markers.forEach(m => {
+        let tx = px(m.x), ty = py(m.y);
+        const isInbot = m.pos === 'inbot';
+        const fSize = isInbot ? 18 : 20;
+        const txtLen = String(m.text).length;
+        const pw = txtLen <= 1 ? (isInbot ? 26 : 30) : (isInbot ? 36 : 38);
+        const ph = isInbot ? 25 : 27;
+
+        let fill = '#FFFFFF';
+        let bg = 'rgba(12, 18, 26, 0.90)';
+        let stroke = 'rgba(255, 255, 255, 0.36)';
+        if (m.role === 'C1') {
+          fill = '#FFE38A';
+          bg = 'rgba(36, 26, 10, 0.92)';
+          stroke = 'rgba(236, 192, 99, 0.78)';
+        } else if (m.role === 'C3') {
+          fill = '#94ECFF';
+          bg = 'rgba(8, 28, 46, 0.92)';
+          stroke = 'rgba(103, 213, 255, 0.78)';
+        }
+
+        if (m.pos === 'top') {
+          ty = 23;
+          tx = clamp(tx, pw / 2 + 4, VB_W - pw / 2 - 4);
+        } else if (m.pos === 'bot') {
+          ty = 469;
+          tx = clamp(tx, pw / 2 + 4, VB_W - pw / 2 - 4);
+        } else if (m.pos === 'left') {
+          tx = 23;
+          ty = clamp(ty, ph / 2 + 4, VB_H - ph / 2 - 4);
+        } else if (m.pos === 'right') {
+          tx = VB_W - 23;
+          ty = clamp(ty, ph / 2 + 4, VB_H - ph / 2 - 4);
+        } else if (isInbot) {
+          ty = Y0 + TH - 19;
+          tx = clamp(tx, X0 + pw / 2 + 2, X0 + TW - pw / 2 - 2);
+        }
+
+        svg += `
+          <rect x="${(tx - pw / 2).toFixed(1)}" y="${(ty - ph / 2).toFixed(1)}" width="${pw}" height="${ph}" rx="7" fill="${bg}" stroke="${stroke}" stroke-width="1.3"/>
+          <text x="${tx.toFixed(1)}" y="${(ty + 1).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${fill}" font-size="${fSize}" font-weight="800" font-family="JetBrains Mono, monospace">${m.text}</text>
+        `;
+      });
+    }
+
+
+    // Draw Object 2 (Red Ball)
+    if (d.obj2) {
+      const rx = px(d.obj2.x), ry = py(d.obj2.y);
+      const glowAt = d.animPath ? 0.9 : 0.72;
+      const hitGlow = showMotion && animT > glowAt;
+      if (hitGlow) {
+        svg += `<circle cx="${rx}" cy="${ry}" r="23" fill="none" stroke="#4FD18B" stroke-width="3" opacity="${clamp(1 - (animT - glowAt) * 3, 0, 1).toFixed(2)}"/>`;
+      }
+      svg += `<circle cx="${rx}" cy="${ry}" r="${BR}" fill="url(#redBallG)" filter="url(#ballSh)"/>`;
+    }
+
+    // Draw Object 1 (Yellow Ball)
+    if (d.obj1) {
+      const yx = px(d.obj1.x), yy = py(d.obj1.y);
+      if (showMotion && animT > 0.16 && animT < 0.42) {
+        svg += `<circle cx="${yx}" cy="${yy}" r="${BR + 5 + (animT - 0.16) * 45}" fill="none" stroke="#F2C94C" stroke-width="2.4" opacity="${clamp(1 - (animT - 0.16) * 3.8, 0, 1).toFixed(2)}"/>`;
+      }
+      svg += `<circle cx="${yx}" cy="${yy}" r="${BR}" fill="url(#yelBallG)" filter="url(#ballSh)"/>`;
+    }
+
+    // Cue Ball (animated on step 4, parked at origin otherwise)
+    let cuePos = { x: px(d.cue.x), y: py(d.cue.y) };
+    if (showMotion && animT > 0) {
+      cuePos = pointAlong(animPts, animT);
+      svg += `<circle cx="${px(d.cue.x)}" cy="${py(d.cue.y)}" r="${BR}" fill="none" stroke="rgba(250,247,238,0.40)" stroke-dasharray="3 3"/>`;
+    }
+    svg += `<circle cx="${cuePos.x}" cy="${cuePos.y}" r="${BR}" fill="url(#cueBallG)" filter="url(#ballSh)"/>`;
+    svg += `<circle cx="${cuePos.x + 3.6}" cy="${cuePos.y - 3.2}" r="2.3" fill="#E04B4B" opacity="0.82"/>`;
+
+    // Departure highlight ring
+    if (stepIdx === 1) {
+      svg += `<circle cx="${px(d.cue.x)}" cy="${py(d.cue.y)}" r="20" fill="none" stroke="#FAF7EE" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+    }
+
+    // Cushion bounce dots on step 4
+    if (showMotion && animT > 0.05) {
+      const { segs, total } = pathLengths(animPts);
+      let acc = 0;
+      for (let i = 0; i < segs.length - 1; i++) {
+        acc += segs[i];
+        const frac = acc / total;
+        if (animT >= frac) {
+          const bp = animPts[i + 1];
+          const age = animT - frac;
+          if (age < 0.16) {
+            svg += `<circle cx="${px(bp.x)}" cy="${py(bp.y)}" r="${8 + age * 90}" fill="none" stroke="#ECC063" stroke-width="2.2" opacity="${(1 - age / 0.16).toFixed(2)}"/>`;
+          }
+        }
+      }
+    }
+
+    // Render crisp callout pill badges LAST so they sit cleanly above lines & never clip
+    // (placed with simple collision avoidance against each other, the cue, and in-rail number pills)
+    const occupiedPills = [];
+    // 공(목적구) 위에 라벨 알약이 겹치지 않도록 공 영역도 피해 배치합니다.
+    if (d.obj1) occupiedPills.push({ x: px(d.obj1.x) - 16, y: py(d.obj1.y) - 16, w: 32, h: 32 });
+    if (d.obj2) occupiedPills.push({ x: px(d.obj2.x) - 16, y: py(d.obj2.y) - 16, w: 32, h: 32 });
+    (d.markers || []).forEach(m => {
+      if (m.pos !== 'inbot') return;
+      const pw = String(m.text).length <= 1 ? 26 : 36;
+      const ph = 25;
+      const tx = clamp(px(m.x), X0 + pw / 2 + 2, X0 + TW - pw / 2 - 2);
+      const ty = Y0 + TH - 19;
+      occupiedPills.push({ x: tx - pw / 2, y: ty - ph / 2, w: pw, h: ph });
+    });
+    const placePill = (cx, cy, text, fontSize) => {
+      let ems = 0;
+      for (const ch of text) ems += ch.charCodeAt(0) > 127 ? 1.0 : 0.62;
+      const w = Math.max(46, Math.round(ems * fontSize + 16));
+      const h = Math.round(fontSize + 11);
+      const mg = 5;
+      const into = cy < Y0 + TH / 2 ? 1 : -1; // 테이블 안쪽 방향
+      const vStep = h + mg;
+      // 1st choice: preferred spot · then step inward · then slide along the rail · then combos
+      const offs = [
+        [0, 0],
+        [0, into * vStep],
+        [w + mg, 0], [-(w + mg), 0],
+        [w + mg, into * vStep], [-(w + mg), into * vStep],
+        [0, -into * vStep],
+        [0, into * 2 * vStep],
+        [(w + mg) * 1.5, into * vStep], [-(w + mg) * 1.5, into * vStep],
+        [0, -into * 2 * vStep],
+        [0, into * 3 * vStep]
+      ];
+      let best = null, bestOverlap = Infinity;
+      for (const [dx, dy] of offs) {
+        const ax = clamp(cx + dx, X0 + w / 2 + 4, X0 + TW - w / 2 - 4);
+        const ay = clamp(cy + dy, Y0 + h / 2 + 4, Y0 + TH - h / 2 - 4);
+        const rx1 = ax - w / 2 - mg, ry1 = ay - h / 2 - mg, rx2 = ax + w / 2 + mg, ry2 = ay + h / 2 + mg;
+        let overlap = 0;
+        for (const o of occupiedPills) {
+          const ox = Math.min(rx2, o.x + o.w) - Math.max(rx1, o.x);
+          const oy = Math.min(ry2, o.y + o.h) - Math.max(ry1, o.y);
+          if (ox > 0 && oy > 0) overlap += ox * oy;
+        }
+        if (overlap === 0) { best = { ax, ay, w, h }; break; }
+        if (overlap < bestOverlap) { bestOverlap = overlap; best = { ax, ay, w, h }; }
+      }
+      occupiedPills.push({ x: best.ax - best.w / 2, y: best.ay - best.h / 2, w: best.w, h: best.h });
+      return best;
+    };
+    // 출발 pill first (anchored to the cue ball), then 3C / 1C avoid it and the cue ball
+    {
+      const ox = px(d.cue.x), oy = py(d.cue.y);
+      const ly = d.cue.y > 3.2 ? Y0 + TH - 54 : oy + 34;
+      const txt = `출발 ${d.oLabel}`;
+      const pass = placePill(ox, ly, txt, 15.5);
+      svg += svgCalloutAt(pass, txt, '#FFFFFF', 'rgba(12,18,26,0.92)', 'rgba(255,255,255,0.48)', 15.5);
+    }
+    occupiedPills.push({ x: px(d.cue.x) - 14, y: py(d.cue.y) - 14, w: 28, h: 28 });
+    if (d.c3Target) {
+      const c3x = px(d.c3Target.x), c3y = py(d.c3Target.y);
+      let ly = d.c3Target.y < 1 ? c3y + 34 : d.c3Target.y > 3.2 ? Y0 + TH - 54 : c3y - 34;
+      const txt = `${d.c3Prefix || '3C'}: ${d.c3Label}`;
+      const pass = placePill(c3x, ly, txt, 15.5);
+      svg += svgCalloutAt(pass, txt, '#94ECFF', 'rgba(8,28,46,0.92)', 'rgba(103,213,255,0.75)', 15.5);
+    }
+    if (showAim && d.c1Target) {
+      const c1x = px(d.c1Target.x), c1y = py(d.c1Target.y);
+      let ly = d.c1Target.y < 0.8 ? c1y + 34 : d.c1Target.y > 3.2 ? c1y - 34 : c1y - 34;
+      const txt = `${d.c1Prefix || '1C'}: ${d.c1Label}`;
+      const pass = placePill(c1x, ly, txt, 15.5);
+      svg += svgCalloutAt(pass, txt, '#FFE38A', 'rgba(36,26,10,0.92)', 'rgba(236,192,99,0.75)', 15.5);
+    }
+
+    tableSvg.innerHTML = svg;
+  }
+
+  // ---- Step Dots & Copy ----
+  function renderSteps(d) {
+    const labels = ['목표', '출발', '계산', '당점', '실행'];
+    stepDots.innerHTML = '';
+    d.steps.forEach((st, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'step-pill' + (idx === stepIdx ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(idx === stepIdx));
+      b.innerHTML = `<span class="snum">${idx + 1}</span><span>${labels[idx] || (idx + 1)}</span>`;
+      b.addEventListener('click', () => {
+        stopPlay();
+        stepIdx = idx;
+        animT = idx === 4 ? 0.01 : 0;
+        renderSteps(d);
+        renderTable();
+        if (idx === 4) startShotAnim(false);
+      });
+      stepDots.appendChild(b);
+    });
+
+    const cur = d.steps[stepIdx] || d.steps[0];
+    stepTitle.textContent = cur.title;
+    stepBody.textContent = cur.body;
+    prevStepBtn.disabled = stepIdx === 0;
+    nextStepBtn.disabled = stepIdx === d.steps.length - 1;
+  }
+
+  // ---- Sliders / Presets / Combos ----
+  function renderControls(s, d) {
+    rangeHint.textContent = `${s.sliders.length}개 조절`;
+
+    // Presets
+    presetRow.innerHTML = '';
+    s.presets.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const active = Object.keys(p.vals).every(k => valsBySys[s.id][k] === p.vals[k]);
+      b.className = 'preset-btn' + (active ? ' active' : '');
+      b.textContent = p.label;
+      b.addEventListener('click', () => {
+        valsBySys[s.id] = { ...valsBySys[s.id], ...p.vals };
+        renderStage(false);
+      });
+      presetRow.appendChild(b);
+    });
+
+    // Sliders
+    sliderArea.innerHTML = '';
+    s.sliders.forEach(sl => {
+      const wrap = document.createElement('div');
+      wrap.className = 'slider-row';
+      const val = valsBySys[s.id][sl.key];
+      const lbl = document.createElement('div');
+      lbl.className = 'slider-label';
+      lbl.innerHTML = `<span>${sl.label}</span><strong class="mono">${val}${sl.unit}</strong>`;
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = sl.min;
+      input.max = sl.max;
+      input.step = sl.step;
+      input.value = val;
+      input.setAttribute('aria-label', sl.label);
+      input.addEventListener('input', () => {
+        valsBySys[s.id][sl.key] = Number(input.value);
+        lbl.querySelector('strong').textContent = `${input.value}${sl.unit}`;
+        const nd = s.compute(valsBySys[s.id]);
+        formulaLive.textContent = nd.formulaText;
+        warnBox.innerHTML = nd.warn ? `<div class="warn-banner">${nd.warn}</div>` : '';
+        renderTipSvg(nd.tip);
+        renderThickSvg(nd.thick);
+        renderSteps(nd);
+        renderCombos(s, nd);
+        renderTable();
+      });
+      wrap.appendChild(lbl);
+      wrap.appendChild(input);
+      sliderArea.appendChild(wrap);
+    });
+
+    renderCombos(s, d);
+    warnBox.innerHTML = d.warn ? `<div class="warn-banner">${d.warn}</div>` : '';
+  }
+
+  function renderCombos(s, d) {
+    comboArea.innerHTML = '';
+    if (!d.combos || d.combos.length === 0) return;
+    const head = document.createElement('div');
+    head.style.cssText = 'font-size:0.82rem;color:var(--muted);margin-top:8px;';
+    head.textContent = '두께 + 팁 조합 선택 (키스 피하기):';
+    comboArea.appendChild(head);
+    const grid = document.createElement('div');
+    grid.className = 'combo-grid';
+    d.combos.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const active = d.chosenCombo && d.chosenCombo.thick === c.thick;
+      b.className = 'combo-btn' + (active ? ' active' : '');
+      b.textContent = `${c.thick}/8 + ${c.tip}팁`;
+      b.addEventListener('click', () => {
+        valsBySys[s.id].chosenThick = c.thick;
+        renderStage(false);
+      });
+      grid.appendChild(b);
+    });
+    comboArea.appendChild(grid);
+  }
+
+  // ---- Main Stage Render ----
+  function renderStage(resetScroll) {
+    const s = getSys();
+    const d = s.compute(valsBySys[s.id]);
+
+    stageTitle.textContent = s.name;
+    stageSub.textContent = `${s.en} · ${s.tag}`;
+    formulaMain.textContent = s.formulaLabel;
+    formulaLive.textContent = d.formulaText;
+    updateStageBadges();
+    renderSteps(d);
+    renderControls(s, d);
+    renderTipSvg(d.tip);
+    renderThickSvg(d.thick);
+    renderTable();
+
+    notesList.innerHTML = s.notes.map(n => `
+      <div class="kv-row">
+        <strong>${n.title}</strong>
+        <span>${n.text}</span>
+      </div>
+    `).join('');
+
+    if (resetScroll) animT = stepIdx === 4 ? 1 : 0;
+  }
+
+  // ---- Playback & Shot Animation ----
+  function stopPlay() {
+    isPlaying = false;
+    playBtn.textContent = '▶ 재생';
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
+  }
+
+  function startShotAnim(autoLoop) {
+    if (rafId) cancelAnimationFrame(rafId);
+    animT = 0;
+    lastFrame = performance.now();
+    let prevSeg = -1;
+    const durMs = 2600 / speed;
+
+    function tick(now) {
+      const dt = now - lastFrame;
+      lastFrame = now;
+      animT = clamp(animT + dt / durMs, 0, 1);
+
+      const s = getSys();
+      const d = s.compute(valsBySys[s.id]);
+      const p = pointAlong(d.path, animT);
+      if (p.segIdx !== prevSeg && p.segIdx >= 0) {
+        if (prevSeg !== -1) playClick(720 + p.segIdx * 80, 0.04, 0.12);
+        else playClick(1100, 0.035, 0.10);
+        prevSeg = p.segIdx;
+      }
+
+      renderTable();
+
+      if (animT < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+        if (autoLoop && isPlaying) {
+          stepTimer = setTimeout(() => {
+            if (!isPlaying) return;
+            stopPlay();
+          }, 900);
+        }
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startSequencePlay() {
+    stopPlay();
+    isPlaying = true;
+    playBtn.textContent = '⏸ 정지';
+    stepIdx = 0;
+    animT = 0;
+
+    function advance() {
+      if (!isPlaying) return;
+      const d = getSys().compute(valsBySys[activeId]);
+      renderSteps(d);
+      renderTable();
+      if (stepIdx < 4) {
+        stepTimer = setTimeout(() => {
+          stepIdx++;
+          advance();
+        }, Math.round(1500 / speed));
+      } else {
+        startShotAnim(true);
+      }
+    }
+    advance();
+  }
+
+  // ---- Wire global buttons ----
+  onlyFavTopBtn.addEventListener('click', () => {
+    onlyFavTop = !onlyFavTop;
+    activeCategory = onlyFavTop ? 'fav' : 'all';
+    onlyFavTopBtn.classList.toggle('active', onlyFavTop);
+    onlyFavTopBtn.setAttribute('aria-pressed', String(onlyFavTop));
+    renderCategories();
+    renderList();
+  });
+
+  soundToggleBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundToggleBtn.classList.toggle('active', soundOn);
+    soundToggleBtn.setAttribute('aria-pressed', String(soundOn));
+    soundToggleBtn.textContent = soundOn ? '🔊 타구음' : '🔇 타구음';
+    if (soundOn) playClick(980, 0.05, 0.12);
+  });
+
+  stageFavBtn.addEventListener('click', () => {
+    toggleFav(activeId);
+    updateStageBadges();
+    renderList();
+  });
+
+  stageDoneBtn.addEventListener('click', () => {
+    toggleDone(activeId);
+    updateStageBadges();
+    renderList();
+  });
+
+  prevStepBtn.addEventListener('click', () => {
+    stopPlay();
+    if (stepIdx > 0) {
+      stepIdx--;
+      animT = 0;
+      renderSteps(getSys().compute(valsBySys[activeId]));
+      renderTable();
+    }
+  });
+
+  nextStepBtn.addEventListener('click', () => {
+    stopPlay();
+    if (stepIdx < 4) {
+      stepIdx++;
+      animT = stepIdx === 4 ? 0.01 : 0;
+      renderSteps(getSys().compute(valsBySys[activeId]));
+      renderTable();
+      if (stepIdx === 4) startShotAnim(false);
+    }
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) stopPlay();
+    else startSequencePlay();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    stopPlay();
+    stepIdx = 0;
+    animT = 0;
+    renderSteps(getSys().compute(valsBySys[activeId]));
+    renderTable();
+  });
+
+  document.querySelectorAll('.speed-seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.speed-seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      speed = Number(btn.dataset.speed) || 1;
+    });
+  });
+
+  let lastWasMobile = isMobileLayout();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobileLayout();
+    if (nowMobile !== lastWasMobile) {
+      lastWasMobile = nowMobile;
+      renderList();
+      renderStage(false);
+    }
+  });
+
+  // ---- Init ----
+  renderCategories();
+  renderList();
+  renderStage(true);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "580cfad00ea64cfabad4d2936efe3135"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

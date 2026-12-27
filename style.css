@@ -17,6 +17,7 @@
   --teal: #0a6b7c;
   --brass: #a8621b;
   --sky: #2f6fd8;
+  --felt: #1c7a55;
   --link: #b3260f;
   --shadow: 0 1px 0 rgba(22, 19, 15, .06), 0 12px 28px -20px rgba(22, 19, 15, .55);
   --radius: 16px;
@@ -41,6 +42,7 @@
     --teal: #3fc4d6;
   --brass: #f0b25e;
     --sky: #7db4ff;
+    --felt: #4cc492;
     --link: #ff8a70;
     --shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 14px 30px -20px rgba(0, 0, 0, .9);
   }
@@ -281,7 +283,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, #d2260f 0 20%, #7b3ba8 20% 40%, #0a6b7c 40% 60%, #a8621b 60% 80%, #2f6fd8 80% 100%);
+  background: linear-gradient(90deg, #d2260f 0 16.66%, #7b3ba8 16.66% 33.33%, #0a6b7c 33.33% 50%, #a8621b 50% 66.66%, #2f6fd8 66.66% 83.33%, #1c7a55 83.33% 100%);
 }
 
 .panel-label {
@@ -326,6 +328,7 @@ a { color: inherit; }
 .mini-fishing { --c: var(--teal); }
 .mini-guitar { --c: var(--brass); }
 .mini-solar { --c: var(--sky); }
+.mini-billiard { --c: var(--felt); }
 
 .mini .stamp {
   flex: none;
@@ -397,7 +400,7 @@ a { color: inherit; }
 
 .svc-grid {
   display: grid;
-  /* 5개 서비스: 위 줄 3개(정보 모음) + 아래 줄 2개(도구 앱) = 3+2 배치 */
+  /* 6개 서비스: 한 줄 3개 × 두 줄 = 3×2 균형 그리드 */
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
   margin-top: 24px;
@@ -422,7 +425,7 @@ a { color: inherit; }
 .svc-fishing { --c: #0a6b7c; --c-soft: #d8eef2; }
 .svc-guitar { --c: #a8621b; --c-soft: #f7e7cf; }
 .svc-solar { --c: #2f6fd8; --c-soft: #dfe9fb; }
-.svc:nth-child(4), .svc:nth-child(5) { grid-column: span 3; }
+.svc-billiard { --c: #1c7a55; --c-soft: #d8efe2; }
 
 @media (prefers-color-scheme: dark) {
   .svc-sale { --c: #ff6a50; --c-soft: #3a1d14; }
@@ -430,6 +433,7 @@ a { color: inherit; }
   .svc-fishing { --c: #3fc4d6; --c-soft: #11313a; }
   .svc-guitar { --c: #f0b25e; --c-soft: #3a2a16; }
   .svc-solar { --c: #7db4ff; --c-soft: #16243f; }
+  .svc-billiard { --c: #5bd1a0; --c-soft: #16342a; }
 }
 
 .svc-top {
@@ -755,7 +759,7 @@ a { color: inherit; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .svc-grid { grid-template-columns: minmax(0, 1fr); }
-  .svc, .svc:nth-child(4), .svc:nth-child(5) { grid-column: auto; }
+  .svc { grid-column: auto; }
   .prin-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
