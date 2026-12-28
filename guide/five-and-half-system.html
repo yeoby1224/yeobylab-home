@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지 — 여비랩 가이드</title>
+<meta name="description" content="3쿠션 파이브앤하프 시스템의 눈금 읽는 법과 공식 1C = S − C3, 예시 5건, 짧은 각·긴 각 보정, 당점(회전) 변화를 공개 표준 원리만으로 정리한 여비랩 가이드입니다.">
+<meta name="keywords" content="3쿠션, 파이브앤하프, 파이브앤하프 시스템, 3쿠션 계산, 1쿠션, 3쿠션 수, 당점, 3쿠션 시스템">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16130f">
+<link rel="canonical" href="https://yeobylab.com/guide/five-and-half-system.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="여비랩 YeobyLab">
+<meta property="og:title" content="3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지 — 여비랩 가이드">
+<meta property="og:description" content="3쿠션 파이브앤하프 시스템의 눈금 읽는 법과 공식 1C = S − C3, 예시 5건, 짧은 각·긴 각 보정, 당점(회전) 변화를 공개 표준 원리만으로 정리한 여비랩 가이드입니다.">
+<meta property="og:url" content="https://yeobylab.com/guide/five-and-half-system.html">
+<meta property="og:image" content="https://yeobylab.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="여비랩 가이드 — 3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="3쿠션 시스템">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지 — 여비랩 가이드">
+<meta name="twitter:description" content="3쿠션 파이브앤하프 시스템의 눈금 읽는 법과 공식 1C = S − C3, 예시 5건, 짧은 각·긴 각 보정, 당점(회전) 변화를 공개 표준 원리만으로 정리한 여비랩 가이드입니다.">
+<meta name="twitter:image" content="https://yeobylab.com/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guide.css">
+<meta name="google-adsense-account" content="ca-pub-3521026582414894">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3521026582414894" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지",
+      "description": "3쿠션 파이브앤하프 시스템의 눈금 읽는 법과 공식 1C = S − C3, 예시 5건, 짧은 각·긴 각 보정, 당점(회전) 변화를 공개 표준 원리만으로 정리한 여비랩 가이드입니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yeobylab.com/guide/five-and-half-system.html"
+      },
+      "url": "https://yeobylab.com/guide/five-and-half-system.html",
+      "articleSection": "3쿠션 시스템",
+      "keywords": "3쿠션, 파이브앤하프, 파이브앤하프 시스템, 3쿠션 계산, 1쿠션, 3쿠션 수, 당점, 3쿠션 시스템",
+      "author": {
+        "@type": "Organization",
+        "name": "여비랩 YeobyLab",
+        "url": "https://yeobylab.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "여비랩 YeobyLab",
+        "url": "https://yeobylab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://yeobylab.com/apple-touch-icon.png"
+        }
+      },
+      "image": "https://yeobylab.com/og-image.png",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "여비랩 가이드",
+        "url": "https://yeobylab.com/guide/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "여비랩",
+          "item": "https://yeobylab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://yeobylab.com/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지",
+          "item": "https://yeobylab.com/guide/five-and-half-system.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#doc">본문 바로가기</a>
+
+<header class="masthead">
+  <div class="wrap head-row">
+    <a class="brand" href="../index.html" aria-label="여비랩 홈">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#211c16"/>
+        <path d="M18 17 L32 33" stroke="#e8452c" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M46 17 L32 33" stroke="#9a63cf" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M32 33 L32 48" stroke="#1fa3b7" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="18" cy="17" r="4.6" fill="#e8452c"/>
+        <circle cx="46" cy="17" r="4.6" fill="#9a63cf"/>
+        <circle cx="32" cy="49" r="4.6" fill="#1fa3b7"/>
+        <rect x="14" y="56.5" width="36" height="3.4" rx="1.7" fill="#b98a2e"/>
+      </svg>
+      <span class="brand-name">여비랩</span>
+      <span class="brand-en">YeobyLab</span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="../about.html">서비스 소개</a>
+      <a href="index.html" aria-current="page">가이드</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="mailto:lsyibbo@gmail.com">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head guide-head">
+    <p class="crumb"><a href="../index.html">여비랩</a> / <a href="index.html">가이드</a> / 3쿠션 시스템</p>
+    <p class="cat-badge cat-billiard">3쿠션 시스템</p>
+    <h1>3쿠션 파이브앤하프 시스템 원리와 계산법: 짧은 각·긴 각 실전 보정까지</h1>
+    <p class="lead">장→단→장 3쿠션의 대표 기준선인 파이브앤하프 시스템의 눈금 읽기와 공식 1C = S − C3, 짧은 각·긴 각에서의 보정과 당점 변화를 예시로 정리했습니다.</p>
+    <p class="guide-meta"><span>발행·수정 2026-12-29</span><span>읽기 약 9분</span><span>여비랩 가이드</span></p>
+  </div>
+
+  <div class="wrap">
+    <article class="doc guide-doc" id="doc">
+<div class="callout">
+        <strong>핵심 요약</strong>
+        <ul>
+          <li>파이브앤하프 시스템은 장쿠션 → 단쿠션 → 장쿠션으로 돌아가는 3쿠션의 대표 기준선이며, 공식은 <strong>1C = S − C3</strong>입니다.</li>
+          <li><strong>S</strong>는 출발 수구 수(긴 쿠션 1포인트당 5, 짧은 쿠션 1포인트당 10), <strong>C3</strong>는 목표 3쿠션 수(장쿠션 1포인트당 10), <strong>1C</strong>는 겨냥할 1쿠션 수입니다.</li>
+          <li>출발 수 50을 기준으로 짧은 각은 조금 짧아지고 긴 각은 조금 길어지는 경향이 있어, 구간에 따라 보정하고 당점을 1~3팁으로 조절합니다.</li>
+          <li>계산은 기하학적 기준선일 뿐이므로 실제 당구대에서는 쿠션 탄력·천 상태·스트로크 세기에 따른 차이를 경험으로 맞춰야 합니다.</li>
+        </ul>
+      </div>
+
+      <h2>1. 파이브앤하프가 기준선으로 불리는 이유</h2>
+      <p>3쿠션에는 여러 시스템이 있지만, 입문자가 가장 먼저 익히는 것이 파이브앤하프 시스템입니다. 공이 긴 쿠션(장쿠션)에서 출발해 짧은 쿠션(단쿠션)을 지나 반대쪽 장쿠션에 닿는, 흔히 “장→단→장”으로 부르는 기본 궤적을 숫자로 정리한 기준선이기 때문입니다. 목표로 삼을 3쿠션 지점과 내 공의 출발 위치만 읽으면 1쿠션에서 어느 포인트를 겨냥해야 하는지 뺄셈 한 번으로 나오므로, 다른 시스템의 비교 기준이 되기도 합니다.</p>
+      <p>여기서 3쿠션은 “세 번째로 맞히는 쿠션”이라는 뜻이고, 그 뒤 공은 4쿠션 방향으로 진행해 목적구(2적구)에 닿습니다. 즉 파이브앤하프는 1쿠션과 3쿠션을 정해 주는 계산이고, 실제 득점은 3쿠션 이후의 4쿠션 라인 위에 목적구가 놓여 있을 때 이뤄집니다. 그래서 계산이 맞아도 4쿠션 방향과 목적구 위치가 어긋나면 득점이 안 되므로, 목적구를 먼저 보고 3쿠션 지점을 정하는 순서가 중요합니다.</p>
+
+      <h2>2. 눈금 읽기: S, C3, 1C</h2>
+      <p>파이브앤하프의 눈금은 쿠션마다 숫자를 세는 간격이 다릅니다. 출발 수구 수 <strong>S</strong>는 긴 쿠션에서 1포인트(다이아몬드 한 칸)당 5, 짧은 쿠션에서 1포인트당 10으로 세며, 70 이상 구간은 반 포인트당 10으로 세분합니다. 3쿠션 수 <strong>C3</strong>는 장쿠션에서 1포인트당 10입니다. 1쿠션 수 <strong>1C</strong>는 위쪽 장쿠션의 포인트 숫자를 그대로 씁니다.</p>
+      <p>한 가지 실전에서 자주 놓치는 점은 <strong>프레임 포인트와 레일 포인트</strong>의 차이입니다. 1쿠션은 쿠션 위에 그려진 흰 점(프레임 포인트)을 겨냥해 상상하지만, 3쿠션은 공이 실제로 닿는 쿠션 날(레일)에서 읽습니다. 같은 “30”이라도 보는 위치가 조금 다르므로 자신의 당점 기준을 하나로 통일해 두는 것이 좋습니다.</p>
+
+      <h2>3. 공식 1C = S − C3와 예시 5건</h2>
+      <p>공식은 <strong>1쿠션 수 = 출발 수구 수 − 3쿠션 수</strong>, 즉 1C = S − C3입니다. 예를 들어 출발 수가 50이고 3쿠션 목표가 20이면 1쿠션은 50 − 20 = 30이 됩니다. 아래 다섯 예시로 구간별 감각을 잡아 보세요.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">출발 수 S</th><th scope="col">3쿠션 수 C3</th><th scope="col">1쿠션 수 1C</th><th scope="col">구간 성격</th><th scope="col">당점·메모</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>50</td><td>20</td><td><strong>30</strong></td><td>기본 기준선</td><td>상단 2팁 부근, 직사각형 대대에서 가장 잘 맞는 구간</td></tr>
+            <tr><td>40</td><td>20</td><td><strong>20</strong></td><td>짧은 각</td><td>4쿠션으로 갈수록 0.5~1포인트 짧아지기 쉬움</td></tr>
+            <tr><td>30</td><td>20</td><td><strong>10</strong></td><td>회전각(작은 출발 수)</td><td>회전을 1~1.5팁으로 줄여 부드럽게</td></tr>
+            <tr><td>60</td><td>40</td><td><strong>20</strong></td><td>긴 각</td><td>출발 수 60 초과 구간, 4쿠션으로 갈수록 조금 길어지기 쉬움</td></tr>
+            <tr><td>70</td><td>30</td><td><strong>40</strong></td><td>코너 출발</td><td>상단 2.5~3팁, 반 포인트 눈금 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">여비랩 3쿠션 시스템 노트의 파이브앤하프 프리셋과 같은 값입니다. 숫자를 바꾸면 1쿠션·3쿠션 목표와 궤적이 다시 계산됩니다.</p>
+
+      <h2>4. 짧은 각·긴 각 보정과 주의 구간</h2>
+      <p>계산값을 그대로 믿기보다 구간에 따라 보정하는 것이 실전입니다. 출발 수가 <strong>40 미만</strong>이면 작은 오차에도 4쿠션 쪽 도착이 0.5~1포인트 짧아지기 쉬워 목적구 쪽으로 살짝 길게 잡습니다. 출발 수 <strong>50 부근</strong>이 직사각형 대대에서 계산과 가장 잘 맞고, <strong>60을 넘으면</strong> 4쿠션으로 갈수록 조금 길게 늘어지는 경향이 있습니다. 1쿠션 수가 <strong>0보다 작으면</strong> 출발 수를 높이거나 3쿠션 목표를 낮춰야 하고, <strong>65를 넘으면</strong> 각이 매우 커져 실제 샷에서는 짧아지기 쉽습니다.</p>
+      <p>또 하나, 파이브앤하프는 쿠션이 직각으로 만나는 대대를 전제로 합니다. 쿠션이 부드럽거나 천이 무거운 대대에서는 반사가 달라지고, 쿠션에 깊게 파고들면 공이 미끄러져 계산보다 짧아집니다. 같은 대대에서 같은 당점으로 여러 번 쳐서 “내 대대의 보정값”을 찾아 두는 것이 정석입니다.</p>
+
+      <h2>5. 당점(회전) 변화와 스트로크</h2>
+      <p>파이브앤하프는 빼기 계산이므로 당점이 흔들리면 결과가 크게 달라집니다. 보통 출발 수 30 이하이거나 3쿠션 수가 10 이하인 작은 구간에서는 회전을 1~1.5팁으로 줄이고, 출발 수 30~70의 기본 구간은 상단 2~2.5팁, 출발 수 70 이상이면서 3쿠션 수 30 이상인 구간은 2.5~3팁을 기준으로 잡습니다. 회전을 많이 줄수록 쿠션 반사가 무회전에 가까워져 계산이 단순해지고, 회전을 늘릴수록 반사가 열려 길어집니다.</p>
+      <p>스트로크는 끊어 치지 말고 부드럽게 밀어 주는 팔로우스루가 기본입니다. 세게 쳐서 쿠션에 파고들게 하면 반사각이 흐트러지고, 너무 약하게 치면 3쿠션 전에 멈출 수 있습니다. “필요한 만큼만, 일정하게”가 핵심입니다.</p>
+
+      <h2>6. 시뮬레이터로 연습하는 순서</h2>
+      <p>여비랩 3쿠션 시스템 노트의 파이브앤하프 항목은 <strong>목표 → 출발 → 계산 → 당점 → 샷</strong>의 5단계로 궤적을 보여 줍니다. 출발 수와 3쿠션 수를 바꾸면 1쿠션 겨냥점과 4쿠션 방향, 당점 가이드가 실시간으로 다시 계산되므로, 숫자를 하나씩 바꿔 가며 “1쿠션이 어떻게 움직이는지”를 눈으로 익히면 좋습니다. 시뮬레이터의 궤적은 공식의 포인트 관계를 보여 주는 기하학적 근사이며, 실제 대대에서는 천 상태와 스트로크 세기에 따라 도착 지점이 달라진다는 점을 함께 기억하세요.</p>
+
+      <h2 class="faq-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <h3>Q. 1쿠션 수가 0보다 작거나 65를 넘으면 어떻게 하나요?</h3>
+        <p>0보다 작다는 것은 출발 수에 비해 3쿠션 목표가 너무 멀다는 뜻이므로 출발 수를 높이거나 3쿠션 목표를 줄입니다. 65를 넘으면 각이 매우 큰 상태라 실제 샷에서 짧아지기 쉬우니, 다른 시스템이나 당점 조정을 검토합니다.</p>
+        <h3>Q. 당점은 몇 팁이 정답인가요?</h3>
+        <p>정답은 없고 구간 기준이 있습니다. 작은 각(출발 30 이하 또는 3쿠션 10 이하)은 1~1.5팁, 기본 구간은 2~2.5팁, 큰 각(출발 70 이상에 3쿠션 30 이상)은 2.5~3팁을 출발점으로 삼고, 내 대대에 맞게 미세 조정합니다.</p>
+        <h3>Q. 시뮬레이터와 실제 당구대의 결과가 다른 이유는 무엇인가요?</h3>
+        <p>시뮬레이터는 공식의 포인트 관계를 보여 주는 기하학적 근사입니다. 실제 대대에서는 쿠션 탄력, 천의 상태, 습도, 스트로크 세기와 당점 정확도가 반사에 영향을 주므로, 계산값을 기준으로 삼고 보정값을 경험으로 익히는 것이 중요합니다.</p>
+      </div>
+
+      <a class="tool-card" href="https://yeobylab.com/billiard/" target="_blank" rel="noopener">
+        <span class="tool-kicker">여비랩 도구</span>
+        <strong>3쿠션 시스템 노트</strong>
+        <span class="tool-desc">파이브앤하프를 포함한 공개 표준 3쿠션 시스템 16종을 당구대 시뮬레이션으로 5단계씩 익히고, 숫자를 바꾸면 궤적·당점·두께 가이드가 바로 다시 계산됩니다.</span>
+        <em>파이브앤하프 연습하기 →</em>
+      </a>
+
+      <nav class="related" aria-label="다른 가이드 글">
+        <h2>함께 보면 좋은 가이드</h2>
+        <ul>
+          <li><a href="plus-and-plus-two-system.html">플러스·플러스 투 시스템 비교 가이드: 계산 공식과 선택 기준<small>단→장→장 계열과의 차이와 선택법</small></a></li>
+          <li><a href="no-english-and-kiss-avoidance.html">무회전 장장단(베이스 40)·1·2뱅크와 키스 회피 기초 원리<small>회전 없는 기준선과 키스 피하기</small></a></li>
+        </ul>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name">여비랩<span>YEBOYLAB</span></p>
+      <p class="foot-desc">흩어진 생활 정보를 찾기 쉽게 모아 정리합니다.</p>
+    </div>
+    <nav class="foot-nav" aria-label="여비랩 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../about.html">서비스 소개</a>
+      <a href="index.html">가이드</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="mailto:lsyibbo@gmail.com">문의</a>
+    </nav>
+    <nav class="foot-nav" aria-label="서비스 바로가기">
+      <a href="https://sale.yeobylab.com" target="_blank" rel="noopener">세일모아</a>
+      <a href="https://culture.yeobylab.com" target="_blank" rel="noopener">문화모아</a>
+      <a href="https://fishing.yeobylab.com" target="_blank" rel="noopener">전국 바다낚시·금지구역 지도</a>
+      <a href="https://guitar.yeobylab.com" target="_blank" rel="noopener">기타 코드·타브 연습</a>
+      <a href="https://solar.yeobylab.com" target="_blank" rel="noopener">태양계 실시간 지도</a>
+      <a href="https://yeobylab.com/billiard/" target="_blank" rel="noopener">3쿠션 시스템 노트</a>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <p>© 2026 YeobyLab · 여비랩</p>
+    <p>여비랩은 각 기관·기업과 제휴 관계가 없는 독립 정보 모음 서비스입니다. 정보의 최종 확인은 각 공식 페이지에서 해 주세요.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "580cfad00ea64cfabad4d2936efe3135"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
